@@ -88,6 +88,17 @@ jobs:
           # rendu disparaît le lecteur ne sait plus ce qui manque au catalogue.
           grep -q 'non listé' _site/assets/js/charges-utiles.js \
             || { echo "décompte des objets non listés absent de charges-utiles.js" ; exit 1 ; }
+          # Les pages de détail par lanceur sont rendues au build : si le
+          # regroupement par LV_Type casse, l'explorateur publierait des liens
+          # morts et le classement des lanceurs des liens vides.
+          test -d _site/lanceurs || { echo "dossier _site/lanceurs absent" ; exit 1 ; }
+          launcher_pages=$(ls _site/lanceurs/fusee-*.html | wc -l)
+          test "$launcher_pages" -ge 50 \
+            || { echo "pages de lanceur insuffisantes : $launcher_pages" ; exit 1 ; }
+          grep -q 'lanceurs/fusee-' _site/classements/lanceurs.html \
+            || { echo "liens vers les pages de lanceur absents de classements/lanceurs.html" ; exit 1 ; }
+          grep -q 'launcherCell' _site/assets/js/explorer.js \
+            || { echo "rendu du lien de lanceur absent de explorer.js" ; exit 1 ; }
           echo "--- poids ---"
           du -sh _site
           du -h _site/data/launches.json _site/data/charges-utiles.json
@@ -141,6 +152,24 @@ jobs:
               print(f"vols avec charges utiles mais sans destination ({len(orphan)}) : "
                     + ", ".join(orphan[:10]))
               failures.append(f"{len(orphan)} vol(s) sans destination malgré des charges utiles")
+
+          # Chaque lancement porte le slug de sa page de détail (`lvs`) : un slug
+          # manquant, ou un slug sans page rendue, casserait le lien de la colonne
+          # « Lanceur » de l'explorateur.
+          without_slug = [item["t"] for item in launches if not item.get("lvs")]
+          pages = {
+              path.stem[len("fusee-"):]
+              for path in Path("_site/lanceurs").glob("fusee-*.html")
+          }
+          dangling = sorted({item["lvs"] for item in launches if item.get("lvs")} - pages)
+          print(f"pages de lanceur : {len(pages)}")
+          if without_slug:
+              print(f"lancements sans slug de lanceur ({len(without_slug)}) : "
+                    + ", ".join(without_slug[:10]))
+              failures.append(f"{len(without_slug)} lancement(s) sans slug de lanceur")
+          if dangling:
+              print(f"slugs sans page de détail ({len(dangling)}) : " + ", ".join(dangling[:10]))
+              failures.append(f"{len(dangling)} slug(s) de lanceur sans page rendue")
 
           # Marqueur d'équipage : le GCAT l'encode dans le 2e caractère du champ
           # `Type`. Un total dans la fourchette ne suffit pas — une règle qui
