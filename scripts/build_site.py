@@ -22,6 +22,10 @@ qui alimentent `charges-utiles.html`, où chaque charge utile porte en plus son
 **statut actuel** (`Status` de `satcat.tsv`) et ses **noms alternatifs** du
 catalogue (`PLName`, nom d'usage de `psatcat.tsv`).
 
+Une page de détail est rendue par valeur distincte de `LV_Type`
+(`lanceurs/fusee-<slug>.html`) : caractéristiques dérivées des tirs et liste
+complète de ceux-ci (voir `sitebuild/launchers.py`).
+
 Aucune donnée n'est envoyée sur le réseau : le script lit data/gcat/*.tsv.
 """
 
@@ -37,6 +41,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from sitebuild.constants import RANKINGS, REPO_ROOT, SITE_URL
 from sitebuild.gcat import Translator, read_gcat_tsv
+from sitebuild.launchers import build_launcher_pages
 from sitebuild.launches import build_launches
 from sitebuild.payloads import attach_payloads, read_payloads
 from sitebuild.rendering import (
@@ -94,10 +99,17 @@ def main() -> int:
     stats = launch_stats(launches)
     stats["payloads"] = len(payloads)
 
+    # Pages de détail par lanceur : un regroupement par `LV_Type` à l'identique.
+    rockets, slug_collisions = build_launcher_pages(launches)
+    slug_of = {rocket["name"]: rocket["slug"] for rocket in rockets}
+    for collision in slug_collisions:
+        print(f"::warning::slug de lanceur en collision — {collision}")
+
     print(
         f"statuts : succès {stats['successes']}, échec {stats['failures']}, "
         f"inconnu {stats['unknown']}"
     )
+    print(f"pages de lanceur : {len(rockets)}")
     report_codes(dataset, "Launch_Code")
     report_codes(dataset, "LVState")
     report_orbits(payloads)
@@ -189,6 +201,12 @@ def main() -> int:
         rows = aggregate(
             launches, spec["key"], ranking["order"], spec.get("code"), spec.get("detail")
         )
+        # Le classement des lanceurs renvoie vers les pages de détail : le slug
+        # est celui du regroupement par `LV_Type`, donc la page de classement et
+        # la page de détail parlent exactement des mêmes tirs.
+        if ranking["slug"] == "lanceurs":
+            for row in rows:
+                row["slug"] = slug_of.get(row["name"], "")
         limit = ranking.get("limit")
         render(
             env, "rankings.html", out_dir / "classements" / f"{ranking['slug']}.html",
@@ -204,8 +222,18 @@ def main() -> int:
             for row in rows[:10]:
                 print(f"  {row['name']} — {row['detail'] or 'sans nom long'} [{row['code']}]")
 
+    # Une page par lanceur, dans un sous-dossier : `root` remonte d'un cran.
+    for rocket in rockets:
+        page_path = f"lanceurs/fusee-{rocket['slug']}.html"
+        render(
+            env, "fusee.html", out_dir / page_path,
+            root="../", page_path=page_path, active="rankings",
+            rocket=rocket, **base,
+        )
+
     # Explorateur : une entrée par lancement, colonnes utiles seulement.
     # `s` et `a` portent les libellés, `sc` et `ac` les codes GCAT d'origine.
+    # `lv` est le libellé du lanceur et `lvs` le slug de sa page de détail.
     # `dc` garde les codes d'orbite bruts derrière `dd` (libellé de destination).
     # `cr` vaut 1 pour un vol habité, 0 sinon.
     payload = {
@@ -219,6 +247,7 @@ def main() -> int:
                 "k": item["sort"],
                 "y": item["year"],
                 "lv": item["launcher"],
+                "lvs": slug_of.get(item["launcher"], ""),
                 "s": item["site"],
                 "sc": item["site_code"],
                 "a": item["agency"],
@@ -293,6 +322,7 @@ def main() -> int:
 
     pages = ["", "launches.html", "charges-utiles.html", "objets.html", "classements/index.html"]
     pages += [f"classements/{ranking['slug']}.html" for ranking in RANKINGS]
+    pages += [f"lanceurs/fusee-{rocket['slug']}.html" for rocket in rockets]
     urls = "".join(f"  <url><loc>{SITE_URL}/{page}</loc></url>\n" for page in pages)
     (out_dir / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -304,7 +334,10 @@ def main() -> int:
     size = sum(path.stat().st_size for path in out_dir.rglob("*") if path.is_file())
     json_size = (out_dir / "data" / "launches.json").stat().st_size
     payload_size = (out_dir / "data" / "charges-utiles.json").stat().st_size
-    print(f"{stats['launches']} lancements, {stats['objects']} objets, {len(pages)} page(s)")
+    print(
+        f"{stats['launches']} lancements, {stats['objects']} objets, "
+        f"{len(pages)} page(s) dont {len(rockets)} page(s) de lanceur"
+    )
     print(
         f"_site/ : {size / 1024:.0f} Ko ; explorateur : {json_size / 1024:.0f} Ko ; "
         f"charges utiles : {payload_size / 1024:.0f} Ko"
