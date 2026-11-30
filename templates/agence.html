@@ -10,7 +10,7 @@
       <p class="page-sub">
         {% if agency.first_year %}
         En activité de {{ agency.first_year }} à {{ agency.last_year }}{% if agency.active_years %}
-        ({{ agency.active_years }} ans de première à dernière tentative){% endif %} —
+        ({{ agency.active_years }} an(s) de la première à la dernière tentative){% endif %} —
         {% endif %}
         {{ agency.attempts | int_fr }} tentative(s) de lancement orbital recensée(s)
         dans <code>launchlog.tsv</code>.
@@ -150,10 +150,10 @@
     </div>
 
     <p class="note">
-      regroupement sur le champ <code>Agency</code> à l'identique : aucune entité n'est
-      fusionnée, donc l'URSS et la Russie restent deux pages, comme elles restent deux lignes
-      du <a href="{{ root }}classements/agences.html">classement des agences</a>. Les noms
-      viennent d'<code>orgs.tsv</code>, la table de référence du GCAT ; le nom complet du
+      le regroupement se fait sur le champ <code>Agency</code> à l'identique : aucune entité
+      n'est fusionnée, donc l'URSS et la Russie restent deux pages, comme elles restent deux
+      lignes du <a href="{{ root }}classements/agences.html">classement des agences</a>. Les
+      noms viennent d'<code>orgs.tsv</code>, la table de référence du GCAT ; le nom complet du
       catalogue et le code brut sont rappelés au survol. Les tirs sont ceux de
       <code>launchlog.tsv</code> (l'explorateur les liste un par un), et le tableau des
       lanceurs suit le même découpage que les pages de lanceur : chaque nom mène à la page
