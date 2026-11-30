@@ -43,6 +43,7 @@ Conséquences directes :
 | `classements/agences.html` | agences et opérateurs de lancement |
 | `classements/pays.html` | pays de l'engin porteur (`LVState`) |
 | `lanceurs/fusee-<slug>.html` | page d'un lanceur : caractéristiques dérivées et liste de ses tirs |
+| `agences/agence-<slug>.html` | page d'une agence : caractéristiques dérivées et tableau de ses lanceurs |
 | `objets.html` | objets mis en orbite par décennie et par propriétaire |
 | `sitemap.xml`, `robots.txt` | générés au build |
 
@@ -266,6 +267,46 @@ Les noms de lanceur de l'explorateur des lancements et du classement
 `classements/lanceurs.html` renvoient vers ces pages ; `launches.json` porte pour cela le
 champ `lvs` (slug du lanceur) à côté de `lv` (libellé).
 
+### Pages d'agence
+
+Chaque code d'agence du GCAT — le champ `Agency` de `launchlog.tsv`, 136 codes sur le
+millésime courant — a sa page de détail, `agences/agence-<slug>.html`, rendue au build par
+`scripts/sitebuild/agencies.py` :
+
+- **regroupement par code, pas par libellé** : aucune entité n'est fusionnée, donc l'URSS et
+  la Russie restent deux pages, comme elles restent deux lignes dans
+  `classements/agences.html` ;
+- **libellé** : le nom affiché est la traduction du code par `orgs.tsv` (`Translator.org`),
+  jamais un nom écrit à la main. Le code brut et le nom complet du catalogue restent dans
+  l'infobulle de l'en-tête ; un code absent de la table de référence s'affiche tel quel et le
+  journal du build le signale en `::warning::` ;
+- **slug** : même règle que pour les lanceurs — minuscules, accents retirés, tout caractère
+  hors `a-z0-9` servant de séparateur (`Centre national d'études spatiales` →
+  `centre-national-d-etudes-spatiales`, `NASA/USAF` → `nasa-usaf`). Deux codes qui se
+  réduiraient au même slug reçoivent un suffixe numérique, et chaque collision est signalée
+  en `::warning::` : une page ne doit jamais en écraser une autre en silence ;
+- **synthèse** : tentatives, taux de réussite (succès / (succès + échecs), les codes `NS`,
+  `NF` et `XS` restant hors du dénominateur), objets lancés et **masse lancée** — somme des
+  masses **connues** des charges utiles mises en orbite par ses tirs. Le `0` de remplissage
+  du GCAT reste une absence : une agence dont aucune masse n'est connue affiche « — », et la
+  note dit sur combien de vols la somme porte ;
+- **caractéristiques** : premier et dernier lancement (dates du GCAT, vagues comprises — jamais
+  complétées), répartition succès / échecs / indéterminés, lanceur, site et destination les
+  plus fréquents — comptés **sur les vols**, pas sur les objets, pour qu'une mission à sept
+  charges utiles ne pèse pas sept fois ;
+- **tableau des lanceurs** : un regroupement par `LV_Type` à l'identique, repris des pages de
+  lanceur (mêmes slugs, donc mêmes tirs comptés), avec tentatives, succès, échecs, taux,
+  objets et premier / dernier vol. Chaque nom mène à la page du lanceur.
+
+Le classement `classements/agences.html` et la colonne « Agence » de l'explorateur renvoient
+vers ces pages ; `launches.json` porte pour cela le champ `ags` (slug de l'agence) à côté de
+`a` (libellé) et `ac` (code GCAT). Une ligne de classement qui agrège plusieurs codes n'a pas
+de page unique : elle reste du texte simple plutôt qu'un lien vers l'une d'elles.
+
+`.github/workflows/check-build.yml` verrouille l'ensemble : le dossier `_site/agences`
+doit exister avec au moins 50 pages, chaque `ags` du JSON doit désigner une page rendue, et
+les pages doivent réellement porter leurs cartes de synthèse et l'infobulle du code `Agency`.
+
 ### Correction des vaisseaux habités précoces
 
 Pour les 22 premiers vaisseaux habités, le champ `Mass` du GCAT ne donne pas la masse du
@@ -336,6 +377,7 @@ Les règles détaillées, la couverture des tables de référence et les sources
 │   ├── launches.html           # explorateur des lancements
 │   ├── charges-utiles.html     # catalogue des charges utiles
 │   ├── fusee.html              # page de détail d'un lanceur
+│   ├── agence.html             # page de détail d'une agence
 │   ├── objets.html             # vue objets
 │   ├── rankings_index.html     # index des classements
 │   └── rankings.html           # gabarit d'une page de classement
@@ -352,6 +394,8 @@ Les règles détaillées, la couverture des tables de référence et les sources
 │   │   ├── launches.py         # lancements : issue, code représentatif
 │   │   ├── launchers.py        # pages de lanceur : slug, regroupement par LV_Type,
 │   │   │                       # caractéristiques dérivées
+│   │   ├── agencies.py         # pages d'agence : slug, regroupement par code Agency,
+│   │   │                       # caractéristiques dérivées et tableau des lanceurs
 │   │   ├── payloads.py         # charges utiles : masse (corrections NSSDCA), statut, noms,
 │   │   │                       # destination, vol habité
 │   │   ├── stats.py            # agrégations, classements, faits marquants

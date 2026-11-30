@@ -1,0 +1,169 @@
+{% extends "layout.html" %}
+{% block title %}{{ agency.name }} — SpaceHistory{% endblock %}
+{% block description %}{{ agency.name }} : {{ agency.attempts | int_fr }} tentatives de lancement orbital{% if agency.first_year %} de {{ agency.first_year }} à {{ agency.last_year }}{% endif %}, taux de réussite {{ agency.rate | pct }} d'après le GCAT.{% endblock %}
+{% block content %}
+
+  <section class="wrap">
+    <div class="page-head">
+      <p class="kicker">Agence · <span class="mono">Agency</span> du GCAT</p>
+      <h1 class="page-title">{{ agency.name }}</h1>
+      <p class="page-sub">
+        {% if agency.first_year %}
+        En activité de {{ agency.first_year }} à {{ agency.last_year }}{% if agency.active_years %}
+        ({{ agency.active_years }} an(s) de la première à la dernière tentative){% endif %} —
+        {% endif %}
+        {{ agency.attempts | int_fr }} tentative(s) de lancement orbital recensée(s)
+        dans <code>launchlog.tsv</code>.
+      </p>
+      <ul class="head-facts">
+        <li>
+          <span class="dim">Code GCAT</span>
+          {# Le code du champ `Agency` reste visible au survol, avec le nom complet
+             que lui donne orgs.tsv : le libellé affiché est une traduction de la
+             table de référence, jamais un nom écrit à la main. #}
+          <span class="pill" title="Champ Agency de launchlog.tsv : {{ agency.code }}{% if agency.detail %} — {{ agency.detail }} (orgs.tsv){% endif %}">{{ agency.code }}</span>
+        </li>
+        <li><span class="dim">Premier lancement</span> <b class="mono">{{ agency.first_date }}</b></li>
+        <li><span class="dim">Dernier lancement</span> <b class="mono">{{ agency.last_date }}</b></li>
+        <li><a class="name-link" href="{{ root }}classements/agences.html">Toutes les agences →</a></li>
+      </ul>
+    </div>
+
+    <div class="kpis" style="margin-top:clamp(22px,3vw,34px)">
+      <div class="kpi">
+        <span class="kpi-label">Tirs orbitaux</span>
+        <strong class="kpi-value">{{ agency.attempts | int_fr }}</strong>
+        <span class="kpi-note">échecs compris, un tir = un <span class="mono">Launch_Tag</span></span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Taux de réussite</span>
+        <strong class="kpi-value">{{ agency.rate | pct }}</strong>
+        <span class="kpi-note">{{ agency.successes | int_fr }} succès sur {{ (agency.successes + agency.failures) | int_fr }} issues connues</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Objets lancés</span>
+        <strong class="kpi-value">{{ agency.objects | int_fr }}</strong>
+        <span class="kpi-note">toutes pièces confondues, débris compris</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Masse lancée</span>
+        <strong class="kpi-value">{{ agency.mass | mass }}</strong>
+        <span class="kpi-note">
+          {% if agency.mass_launches %}
+          somme des masses connues de {{ agency.mass_launches | int_fr }} vol(s)
+          {% else %}
+          aucune masse connue au catalogue
+          {% endif %}
+        </span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Caractéristiques</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">dérivées des tirs</span>
+    </div>
+    <div class="kpis kpi-compact">
+      <div class="kpi">
+        <span class="kpi-label">Premier lancement</span>
+        <strong class="kpi-value">{{ agency.first_date }}</strong>
+        <span class="kpi-note">{{ agency.first_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Dernier lancement</span>
+        <strong class="kpi-value">{{ agency.last_date }}</strong>
+        <span class="kpi-note">{{ agency.last_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Succès / échecs</span>
+        <strong class="kpi-value">{{ agency.successes | int_fr }} / {{ agency.failures | int_fr }}</strong>
+        <span class="kpi-note">
+          {% if agency.unknown %}
+          + {{ agency.unknown | int_fr }} indéterminé(s), exclus du taux
+          {% else %}
+          aucune issue indéterminée
+          {% endif %}
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Lanceur le plus utilisé</span>
+        <strong class="kpi-value">
+          {% if agency.top_rocket_slug %}
+          <a href="{{ root }}lanceurs/fusee-{{ agency.top_rocket_slug }}.html">{{ agency.top_rocket }}</a>
+          {% else %}
+          {{ agency.top_rocket or '—' }}
+          {% endif %}
+        </strong>
+        <span class="kpi-note">{{ agency.top_rocket_count | int_fr }} tir(s)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Site le plus utilisé</span>
+        <strong class="kpi-value"{% if agency.top_site_code %} title="Code GCAT : {{ agency.top_site_code }}"{% endif %}>{{ agency.top_site or '—' }}</strong>
+        <span class="kpi-note">{{ agency.top_site_count | int_fr }} tir(s)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Destination la plus fréquente</span>
+        <strong class="kpi-value">{{ agency.top_destination or '—' }}</strong>
+        <span class="kpi-note">{{ agency.top_destination_count | int_fr }} vol(s)</span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Les lanceurs de l'agence</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">du plus utilisé au moins utilisé</span>
+    </div>
+
+    <div class="table-wrap tall">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Lanceur</th>
+            <th class="num">Tentatives</th>
+            <th class="num">Succès</th>
+            <th class="num">Échecs</th>
+            <th class="num">Taux</th>
+            <th class="num">Objets</th>
+            <th class="num">Premier vol</th>
+            <th class="num">Dernier vol</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rocket in agency.rockets %}
+          <tr>
+            <td{% if rocket.unknown %} title="{{ rocket.unknown | int_fr }} tir(s) au statut indéterminé, exclus du taux"{% endif %}>
+              {% if rocket.slug %}
+              <a class="name-link" href="{{ root }}lanceurs/fusee-{{ rocket.slug }}.html">{{ rocket.name }}</a>
+              {% else %}
+              {{ rocket.name }}
+              {% endif %}
+            </td>
+            <td class="num">{{ rocket.attempts | int_fr }}</td>
+            <td class="num">{{ rocket.successes | int_fr }}</td>
+            <td class="num">{{ rocket.failures | int_fr }}</td>
+            <td class="num">{{ rocket.rate | pct }}</td>
+            <td class="num">{{ rocket.objects | int_fr }}</td>
+            <td class="num mono dim">{{ rocket.first_date }}</td>
+            <td class="num mono dim">{{ rocket.last_date }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      le regroupement se fait sur le champ <code>Agency</code> à l'identique : aucune entité
+      n'est fusionnée, donc l'URSS et la Russie restent deux pages, comme elles restent deux
+      lignes du <a href="{{ root }}classements/agences.html">classement des agences</a>. Les
+      noms viennent d'<code>orgs.tsv</code>, la table de référence du GCAT ; le nom complet du
+      catalogue et le code brut sont rappelés au survol. Les tirs sont ceux de
+      <code>launchlog.tsv</code> (l'explorateur les liste un par un), et le tableau des
+      lanceurs suit le même découpage que les pages de lanceur : chaque nom mène à la page
+      qui compte exactement ces tirs.
+      Le taux de réussite exclut du dénominateur les tirs au statut indéterminé
+      (<code>NS</code>, <code>NF</code>, <code>XS</code>). La « masse lancée » est la somme
+      des masses de charges utiles <em>connues</em> mises en orbite par l'agence : le
+      <code>0</code> de remplissage du GCAT est tenu pour inconnu, et une agence dont aucune
+      masse n'est connue affiche « — » plutôt qu'un zéro trompeur.
+    </p>
+  </section>
+
+{% endblock %}

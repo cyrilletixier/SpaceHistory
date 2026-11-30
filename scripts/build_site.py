@@ -24,7 +24,10 @@ catalogue (`PLName`, nom d'usage de `psatcat.tsv`).
 
 Une page de détail est rendue par valeur distincte de `LV_Type`
 (`lanceurs/fusee-<slug>.html`) : caractéristiques dérivées des tirs et liste
-complète de ceux-ci (voir `sitebuild/launchers.py`).
+complète de ceux-ci (voir `sitebuild/launchers.py`). Les agences suivent la
+même logique, groupée par code `Agency` : `agences/agence-<slug>.html` donne
+leurs caractéristiques et le tableau de leurs lanceurs, avec le libellé
+traduit par `orgs.tsv` et le code brut en infobulle (`sitebuild/agencies.py`).
 
 Aucune donnée n'est envoyée sur le réseau : le script lit data/gcat/*.tsv.
 """
@@ -39,6 +42,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from sitebuild.agencies import build_agency_pages
 from sitebuild.constants import RANKINGS, REPO_ROOT, SITE_URL
 from sitebuild.gcat import Translator, read_gcat_tsv
 from sitebuild.launchers import build_launcher_pages
@@ -105,11 +109,26 @@ def main() -> int:
     for collision in slug_collisions:
         print(f"::warning::slug de lanceur en collision — {collision}")
 
+    # Pages de détail par agence : regroupement par code `Agency`, avec la table
+    # de slugs des lanceurs en entrée pour que le tableau d'une agence renvoie
+    # vers les pages de lanceur qui comptent exactement ces tirs.
+    agencies, agency_collisions = build_agency_pages(launches, slug_of)
+    agency_slug_of = {agency["code"]: agency["slug"] for agency in agencies}
+    for collision in agency_collisions:
+        print(f"::warning::slug d'agence en collision — {collision}")
+    unresolved = [agency["code"] for agency in agencies if agency["name"] == agency["code"]]
+    if unresolved:
+        print(
+            "::warning::agence(s) sans libellé dans orgs.tsv, affichée(s) sous leur code — "
+            + ", ".join(unresolved[:10])
+        )
+
     print(
         f"statuts : succès {stats['successes']}, échec {stats['failures']}, "
         f"inconnu {stats['unknown']}"
     )
     print(f"pages de lanceur : {len(rockets)}")
+    print(f"pages d'agence : {len(agencies)}")
     report_codes(dataset, "Launch_Code")
     report_codes(dataset, "LVState")
     report_orbits(payloads)
@@ -207,6 +226,14 @@ def main() -> int:
         if ranking["slug"] == "lanceurs":
             for row in rows:
                 row["slug"] = slug_of.get(row["name"], "")
+        # Idem pour les agences, avec le slug du regroupement par code : une
+        # ligne qui agrège plusieurs codes n'a pas de page unique, elle reste
+        # donc du texte simple plutôt qu'un lien vers l'une d'elles.
+        elif ranking["slug"] == "agences":
+            for row in rows:
+                codes = [code.strip() for code in row["code"].split(",") if code.strip()]
+                slugs = {agency_slug_of[code] for code in codes if code in agency_slug_of}
+                row["slug"] = slugs.pop() if len(slugs) == 1 else ""
         limit = ranking.get("limit")
         render(
             env, "rankings.html", out_dir / "classements" / f"{ranking['slug']}.html",
@@ -231,9 +258,19 @@ def main() -> int:
             rocket=rocket, **base,
         )
 
+    # Une page par agence, même sous-dossier relatif.
+    for agency in agencies:
+        page_path = f"agences/agence-{agency['slug']}.html"
+        render(
+            env, "agence.html", out_dir / page_path,
+            root="../", page_path=page_path, active="rankings",
+            agency=agency, **base,
+        )
+
     # Explorateur : une entrée par lancement, colonnes utiles seulement.
     # `s` et `a` portent les libellés, `sc` et `ac` les codes GCAT d'origine.
-    # `lv` est le libellé du lanceur et `lvs` le slug de sa page de détail.
+    # `lv` est le libellé du lanceur et `lvs` le slug de sa page de détail ;
+    # `ags` est celui de sa page d'agence.
     # `dc` garde les codes d'orbite bruts derrière `dd` (libellé de destination).
     # `cr` vaut 1 pour un vol habité, 0 sinon.
     payload = {
@@ -252,6 +289,7 @@ def main() -> int:
                 "sc": item["site_code"],
                 "a": item["agency"],
                 "ac": item["agency_code"],
+                "ags": agency_slug_of.get(item["agency_code"], ""),
                 "o": item["objects"],
                 "n": " · ".join(item["names"][:8])[:140],
                 "pc": item["payload_count"],
@@ -323,6 +361,7 @@ def main() -> int:
     pages = ["", "launches.html", "charges-utiles.html", "objets.html", "classements/index.html"]
     pages += [f"classements/{ranking['slug']}.html" for ranking in RANKINGS]
     pages += [f"lanceurs/fusee-{rocket['slug']}.html" for rocket in rockets]
+    pages += [f"agences/agence-{agency['slug']}.html" for agency in agencies]
     urls = "".join(f"  <url><loc>{SITE_URL}/{page}</loc></url>\n" for page in pages)
     (out_dir / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -336,7 +375,8 @@ def main() -> int:
     payload_size = (out_dir / "data" / "charges-utiles.json").stat().st_size
     print(
         f"{stats['launches']} lancements, {stats['objects']} objets, "
-        f"{len(pages)} page(s) dont {len(rockets)} page(s) de lanceur"
+        f"{len(pages)} page(s) dont {len(rockets)} page(s) de lanceur "
+        f"et {len(agencies)} page(s) d'agence"
     )
     print(
         f"_site/ : {size / 1024:.0f} Ko ; explorateur : {json_size / 1024:.0f} Ko ; "

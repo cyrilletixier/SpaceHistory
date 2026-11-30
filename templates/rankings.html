@@ -30,8 +30,12 @@
             <td{% if row.tip %} title="{{ row.tip }}"{% endif %}>
               {# Un nom de lanceur mène à sa page de détail : le slug vient du
                  même regroupement par `LV_Type`, donc les deux pages comptent
-                 exactement les mêmes tirs. #}
-              {% if row.slug %}
+                 exactement les mêmes tirs. Un nom d'agence mène de même à sa
+                 page, le slug venant du regroupement par code `Agency` ; une
+                 ligne qui agrège plusieurs codes n'en a pas, et reste du texte. #}
+              {% if row.slug and rk.slug == 'agences' %}
+              <a class="name-link" href="{{ root }}agences/agence-{{ row.slug }}.html">{{ row.name }}</a>
+              {% elif row.slug %}
               <a class="name-link" href="{{ root }}lanceurs/fusee-{{ row.slug }}.html">{{ row.name }}</a>
               {% else %}
               {{ row.name }}
@@ -68,6 +72,12 @@
       {% if rk.slug == 'lanceurs' %}
       Chaque nom de lanceur mène à sa page de détail, avec ses caractéristiques dérivées et
       la liste de ses tirs.
+      {% endif %}
+      {% if rk.slug == 'agences' %}
+      Chaque nom d'agence mène à sa page de détail
+      (<code>agences/agence-…</code>) : caractéristiques dérivées des tirs et tableau de ses
+      lanceurs, chaque lanceur renvoyant à sa propre page. Le regroupement se fait sur le code
+      <code>Agency</code> à l'identique, sans fusion d'entités.
       {% endif %}
       {% if rk.source_hint %}{{ rk.source_hint | safe }} {% endif %}
       <a href="{{ root }}classements/index.html">Tous les classements</a>.

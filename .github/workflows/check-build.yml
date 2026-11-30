@@ -99,6 +99,24 @@ jobs:
             || { echo "liens vers les pages de lanceur absents de classements/lanceurs.html" ; exit 1 ; }
           grep -q 'launcherCell' _site/assets/js/explorer.js \
             || { echo "rendu du lien de lanceur absent de explorer.js" ; exit 1 ; }
+          # Les pages de détail par agence suivent la même logique, groupées par
+          # code `Agency` : sans elles, le classement des agences et la colonne
+          # « Agence » de l'explorateur publieraient des liens morts.
+          test -d _site/agences || { echo "dossier _site/agences absent" ; exit 1 ; }
+          agency_pages=$(ls _site/agences/agence-*.html | wc -l)
+          test "$agency_pages" -ge 50 \
+            || { echo "pages d'agence insuffisantes : $agency_pages" ; exit 1 ; }
+          grep -q 'agences/agence-' _site/classements/agences.html \
+            || { echo "liens vers les pages d'agence absents de classements/agences.html" ; exit 1 ; }
+          grep -q 'agencyCell' _site/assets/js/explorer.js \
+            || { echo "rendu du lien d'agence absent de explorer.js" ; exit 1 ; }
+          # Une page d'agence porte ses cartes de synthèse et le tableau de ses
+          # lanceurs ; un template cassé produirait une page vide mais non vide
+          # au sens de `test -s`, d'où ces deux contrôles de contenu.
+          grep -q 'class="kpis"' _site/agences/*.html \
+            || { echo "cartes de synthèse absentes des pages d'agence" ; exit 1 ; }
+          grep -q 'Champ Agency de launchlog.tsv' _site/agences/*.html \
+            || { echo "infobulle du code Agency absente des pages d'agence" ; exit 1 ; }
           echo "--- poids ---"
           du -sh _site
           du -h _site/data/launches.json _site/data/charges-utiles.json
@@ -170,6 +188,32 @@ jobs:
           if dangling:
               print(f"slugs sans page de détail ({len(dangling)}) : " + ", ".join(dangling[:10]))
               failures.append(f"{len(dangling)} slug(s) de lanceur sans page rendue")
+
+          # Même contrôle pour les agences (`ags`) : le lien de la colonne
+          # « Agence » et celui du classement doivent désigner une page rendue.
+          # Un champ `Agency` vide laisse la cellule en texte simple : on tolère
+          # donc une poignée de manquants, pas une régression du calcul.
+          without_ags = [item["t"] for item in launches if not item.get("ags")]
+          agency_pages = {
+              path.stem[len("agence-"):]
+              for path in Path("_site/agences").glob("agence-*.html")
+          }
+          dangling_agencies = sorted(
+              {item["ags"] for item in launches if item.get("ags")} - agency_pages
+          )
+          print(f"pages d'agence : {len(agency_pages)}")
+          if total and len(without_ags) / total > 0.02:
+              print(f"lancements sans slug d'agence ({len(without_ags)}) : "
+                    + ", ".join(without_ags[:10]))
+              failures.append(
+                  f"{len(without_ags)} lancement(s) sans slug d'agence "
+                  f"({100 * len(without_ags) / total:.1f} % du total)"
+              )
+          if dangling_agencies:
+              print("slugs d'agence sans page rendue : " + ", ".join(dangling_agencies[:10]))
+              failures.append(
+                  f"{len(dangling_agencies)} slug(s) d'agence sans page rendue"
+              )
 
           # Marqueur d'équipage : le GCAT l'encode dans le 2e caractère du champ
           # `Type`. Un total dans la fourchette ne suffit pas — une règle qui

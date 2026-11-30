@@ -388,8 +388,8 @@ code {
   font-size: 0.95rem;
 }
 
-/* Faits alignés sous le titre d'une page de détail (lanceur) : code GCAT,
-   premier et dernier vol, retour au classement. */
+/* Faits alignés sous le titre d'une page de détail (lanceur, agence) : code
+   GCAT, premier et dernier vol, retour au classement. */
 .head-facts {
   display: flex;
   flex-wrap: wrap;
@@ -495,8 +495,9 @@ code {
   overflow-y: auto;
 }
 
-/* Une liste de tirs par lanceur n'est pas un échantillon : elle EST la page,
-   elle ne défile donc pas dans une boîte de 74vh. */
+/* Une liste de tirs par lanceur, ou de lanceurs par agence, n'est pas un
+   échantillon : elle EST la page, elle ne défile donc pas dans une boîte de
+   74vh. */
 .table-wrap.tall { max-height: none; }
 
 .data-table {
@@ -583,12 +584,22 @@ code {
 
 /* ------------------------------------------------------------------- liens */
 
-/* Nom cliquable (lanceur dans une table, mission vers ses charges utiles) :
-   souligné d'un filet discret, accent au survol, pour ne pas casser la densité
-   des tableaux où tout le texte est déjà de la même couleur. */
+/* Nom cliquable (lanceur dans une table, agence, mission vers ses charges
+   utiles) : souligné d'un filet discret, accent au survol, pour ne pas casser
+   la densité des tableaux où tout le texte est déjà de la même couleur. */
 .name-link { border-bottom: 1px solid var(--line); }
 
 .name-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Valeur de KPI cliquable (lanceur le plus utilisé d'une agence) : la valeur
+   est un libellé, pas un nombre — le filet du lien se cale sous le texte et
+   l'accent n'apparaît qu'au survol, comme pour les noms des tableaux. */
+.kpi-value a {
+  border-bottom: 1px solid var(--line);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.kpi-value a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* --------------------------------------------------------------- pagination */
 
