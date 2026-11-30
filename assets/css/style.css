@@ -281,6 +281,16 @@ code {
 
 .kpi-note { font-family: var(--mono); font-size: 10.5px; color: var(--dim); }
 
+/* ----------------------------------------------------- kpis de second rang */
+
+/* Une grille de caractéristiques n'affiche pas des totaux mais des libellés :
+   un nom de site ou une destination tient en plusieurs mots, la valeur doit
+   donc tenir sur la largeur d'une cellule au lieu de déborder. */
+.kpi-compact .kpi-value {
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  line-height: 1.15;
+}
+
 /* ------------------------------------------------------------------- cartes */
 
 .cards {
@@ -378,6 +388,24 @@ code {
   font-size: 0.95rem;
 }
 
+/* Faits alignés sous le titre d'une page de détail (lanceur) : code GCAT,
+   premier et dernier vol, retour au classement. */
+.head-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.head-facts b { color: var(--fg); font-weight: 500; }
+
 /* ------------------------------------------------------------------ filtres */
 
 .controls {
@@ -467,6 +495,10 @@ code {
   overflow-y: auto;
 }
 
+/* Une liste de tirs par lanceur n'est pas un échantillon : elle EST la page,
+   elle ne défile donc pas dans une boîte de 74vh. */
+.table-wrap.tall { max-height: none; }
+
 .data-table {
   width: 100%;
   border-collapse: collapse;
@@ -548,6 +580,15 @@ code {
   border-color: rgba(255, 90, 77, 0.42);
   background: rgba(255, 90, 77, 0.08);
 }
+
+/* ------------------------------------------------------------------- liens */
+
+/* Nom cliquable (lanceur dans une table, mission vers ses charges utiles) :
+   souligné d'un filet discret, accent au survol, pour ne pas casser la densité
+   des tableaux où tout le texte est déjà de la même couleur. */
+.name-link { border-bottom: 1px solid var(--line); }
+
+.name-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* --------------------------------------------------------------- pagination */
 
