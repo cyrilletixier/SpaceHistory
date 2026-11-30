@@ -9,6 +9,10 @@
    d'objets puis celui des charges utiles. Les noms restent dans `n`, pour la
    recherche.
 
+   `lv` est le nom du lanceur et `lvs` le slug de sa page de détail : le nom
+   affiché renvoie vers lanceurs/fusee-<slug>.html, page rendue au build à
+   partir du même regroupement — les deux vues comptent donc les mêmes tirs.
+
    `cr` vaut 1 pour un vol habité. Le marqueur vient du GCAT (2e caractère du
    champ `Type` des charges utiles), pas d'une liste tenue à la main : le build
    l'a déjà agrégé au vol, le navigateur se contente de filtrer et d'afficher.
@@ -149,6 +153,16 @@ function crewedCell(item) {
   return `<span class="pill ok" title="${esc(tip)}">habité</span>`;
 }
 
+/* Cellule « lanceur » : le nom mène à la page de détail du lanceur, rendue au
+   build (lanceurs/fusee-<slug>.html) à partir du même regroupement par
+   `LV_Type`. Sans slug — nom vide — la cellule reste du texte simple. */
+function launcherCell(item) {
+  const label = esc(item.lv) || '—';
+  if (!item.lvs) return label;
+  const url = `lanceurs/fusee-${encodeURIComponent(item.lvs)}.html`;
+  return `<a class="name-link" href="${url}" title="Caractéristiques et liste des tirs de ce lanceur">${label}</a>`;
+}
+
 /* Cellule « objets / charges utiles » : les deux compteurs d'un même tir dans
    une seule cellule, cliquable vers la page filtrée sur le vol. Le nombre
    d'objets du vol (étages, débris compris) vient d'`o`, celui des charges
@@ -196,7 +210,7 @@ function render() {
       <td class="mono">${esc(item.d)}</td>
       <td>${esc(item.t)}</td>
       <td>${crewedCell(item)}</td>
-      <td>${esc(item.lv) || '—'}</td>
+      <td>${launcherCell(item)}</td>
       <td${item.sc ? ` title="Code GCAT : ${esc(item.sc)}"` : ''}>${esc(item.s) || '—'}</td>
       <td class="dim"${item.ac ? ` title="Code GCAT : ${esc(item.ac)}"` : ''}>${esc(item.a) || '—'}</td>
       <td class="num">${objectsCell(item)}</td>

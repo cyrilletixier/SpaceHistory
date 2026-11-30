@@ -78,6 +78,8 @@
             <th><button type="button" data-sort="date">Date</button></th>
             <th><button type="button" data-sort="tag">Mission / tag</button></th>
             <th><button type="button" data-sort="crewed">Habité</button></th>
+            {# Le nom de la colonne est écrit ici, mais son contenu — et le lien
+               vers la page du lanceur — sont rendus par explorer.js. #}
             <th><button type="button" data-sort="launcher">Lanceur</button></th>
             <th><button type="button" data-sort="site">Site</button></th>
             <th><button type="button" data-sort="agency">Agence</button></th>
@@ -101,7 +103,7 @@
       {% if stats.unknown %}
       Les {{ stats.unknown | int_fr }} lancements portant un autre code (<code>NS</code>,
       <code>NF</code>, <code>XS</code>) restent en « inconnu » : ce ne sont pas des issues
-      orbitales, et les ranger d'autorité dans une colonne fausserait les taux.
+      orbitales, et les ranger d'autorité dans une colonne fausse les taux.
       {% endif %}
       Sites, agences et pays sont nommés d'après <code>sites.tsv</code> et <code>orgs.tsv</code>,
       avec le code GCAT en infobulle.
@@ -110,6 +112,11 @@
     </p>
 
     <p class="note">
+      <strong>Lanceur</strong> : le nom de chaque ligne mène à la page de détail du lanceur
+      (<code>lanceurs/fusee-…</code>), qui donne ses caractéristiques dérivées — premier et
+      dernier vol, répartition des issues, vols habités, destination la plus fréquente, site
+      le plus utilisé — et la liste complète de ses tirs. Le regroupement se fait sur
+      <code>LV_Type</code> à l'identique, sans recomposition de familles.
       <strong>Objets / charges utiles</strong> : les deux compteurs d'un même tir partagent
       une colonne — objets lancés, puis charges utiles après la barre oblique. Un clic sur
       l'ensemble renvoie vers la page des charges utiles filtrée sur le vol
