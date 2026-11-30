@@ -42,6 +42,7 @@ Conséquences directes :
 | `classements/sites.html` | bases de tir les plus actives |
 | `classements/agences.html` | agences et opérateurs de lancement |
 | `classements/pays.html` | pays de l'engin porteur (`LVState`) |
+| `lanceurs/fusee-<slug>.html` | page d'un lanceur : caractéristiques dérivées et liste de ses tirs |
 | `objets.html` | objets mis en orbite par décennie et par propriétaire |
 | `sitemap.xml`, `robots.txt` | générés au build |
 
@@ -234,6 +235,37 @@ fourchette 340–400, et sept vols de référence (Apollo 6 et 7, Buran, Shenzho
 Dragon Demo-1, Shenzhou 12) doivent être marqués dans le bon sens. Un déplacement de
 l'encodage rendrait ces contrôles rouges plutôt que de vider silencieusement le filtre.
 
+### Pages de lanceur
+
+Chaque valeur distincte de `LV_Type` — le lanceur, tel que le GCAT le nomme — a sa page de
+détail, `lanceurs/fusee-<slug>.html`, rendue au build par `scripts/sitebuild/launchers.py` :
+
+- **regroupement à l'identique** : ni fusion de familles, ni recomposition de versions —
+  `Soyouz-U` et `Soyouz-FG` restent deux pages, comme URSS et Russie restent deux États dans
+  les classements. Le GCAT ne publie **pas** de table de libellés pour les lanceurs : le nom
+  affiché est celui du champ, sans traduction, et le code (identique) est rappelé en
+  infobulle. Rien n'est donc inventé ;
+- **slug** : nom en minuscules, accents retirés, tout caractère hors `a-z0-9` servant de
+  séparateur (`Soyouz 2.1a` → `soyouz-21a`). Aucun slug n'est écrit à la main : il est
+  recalculé à chaque build. Une collision entre deux libellés est résolue par un suffixe
+  numérique et signalée en `::warning::` dans le journal, pour qu'une page n'en écrase pas
+  une autre en silence ;
+- **caractéristiques dérivées des tirs**, avec les règles déjà appliquées ailleurs :
+  premier et dernier vol (dates du GCAT, vagues comprises — jamais complétées), répartition
+  succès / échecs / indéterminés, nombre de vols habités (2e caractère de `Type` = `H`,
+  agrégé par vol), destination la plus fréquente (familles d'orbite, la plus proche gagnant
+  à égalité) et site le plus utilisé — comptés **sur les vols**, pas sur les objets, pour
+  qu'une mission à sept charges utiles ne pèse pas sept fois ;
+- **taux de réussite** : succès / (succès + échecs), les statuts indéterminés (`NS`, `NF`,
+  `XS`) restant hors du dénominateur, comme dans les classements ;
+- **masse maximale** : la plus lourde somme de masses **connues** mise en orbite par un seul
+  tir de ce lanceur. Une masse inconnue reste une absence : elle ne peut pas gagner ce
+  maximum et ne le tire pas vers zéro.
+
+Les noms de lanceur de l'explorateur des lancements et du classement
+`classements/lanceurs.html` renvoient vers ces pages ; `launches.json` porte pour cela le
+champ `lvs` (slug du lanceur) à côté de `lv` (libellé).
+
 ### Correction des vaisseaux habités précoces
 
 Pour les 22 premiers vaisseaux habités, le champ `Mass` du GCAT ne donne pas la masse du
@@ -303,6 +335,7 @@ Les règles détaillées, la couverture des tables de référence et les sources
 │   ├── home.html               # page projet
 │   ├── launches.html           # explorateur des lancements
 │   ├── charges-utiles.html     # catalogue des charges utiles
+│   ├── fusee.html              # page de détail d'un lanceur
 │   ├── objets.html             # vue objets
 │   ├── rankings_index.html     # index des classements
 │   └── rankings.html           # gabarit d'une page de classement
@@ -317,6 +350,8 @@ Les règles détaillées, la couverture des tables de référence et les sources
 │   │   ├── constants.py        # chemins, familles d'orbites, définition des classements
 │   │   ├── gcat.py             # lecture des TSV, traduction des codes, dates
 │   │   ├── launches.py         # lancements : issue, code représentatif
+│   │   ├── launchers.py        # pages de lanceur : slug, regroupement par LV_Type,
+│   │   │                       # caractéristiques dérivées
 │   │   ├── payloads.py         # charges utiles : masse (corrections NSSDCA), statut, noms,
 │   │   │                       # destination, vol habité
 │   │   ├── stats.py            # agrégations, classements, faits marquants

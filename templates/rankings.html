@@ -28,7 +28,14 @@
           {% for row in rows %}
           <tr>
             <td{% if row.tip %} title="{{ row.tip }}"{% endif %}>
+              {# Un nom de lanceur mène à sa page de détail : le slug vient du
+                 même regroupement par `LV_Type`, donc les deux pages comptent
+                 exactement les mêmes tirs. #}
+              {% if row.slug %}
+              <a class="name-link" href="{{ root }}lanceurs/fusee-{{ row.slug }}.html">{{ row.name }}</a>
+              {% else %}
               {{ row.name }}
+              {% endif %}
               {# Un sigle seul ne dit rien : le nom développé du GCAT s'affiche
                  dessous, sans jamais remplacer le libellé du catalogue. #}
               {% if rk.show_detail_line and row.detail_one and row.detail_one != row.name %}
@@ -58,6 +65,10 @@
       « Part » = part des tentatives dans le total des {{ stats.launches | int_fr }} lancements.
       « Objets » = nombre d'objets lancés sur ces tentatives. Taux calculé sur les seules
       issues connues.
+      {% if rk.slug == 'lanceurs' %}
+      Chaque nom de lanceur mène à sa page de détail, avec ses caractéristiques dérivées et
+      la liste de ses tirs.
+      {% endif %}
       {% if rk.source_hint %}{{ rk.source_hint | safe }} {% endif %}
       <a href="{{ root }}classements/index.html">Tous les classements</a>.
     </p>
