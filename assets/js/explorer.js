@@ -12,6 +12,8 @@
    `lv` est le nom du lanceur et `lvs` le slug de sa page de détail : le nom
    affiché renvoie vers lanceurs/fusee-<slug>.html, page rendue au build à
    partir du même regroupement — les deux vues comptent donc les mêmes tirs.
+   De même, `a` est le libellé de l'agence et `ags` le slug de sa page
+   (agences/agence-<slug>.html), calculé au build sur le code `Agency`.
 
    `cr` vaut 1 pour un vol habité. Le marqueur vient du GCAT (2e caractère du
    champ `Type` des charges utiles), pas d'une liste tenue à la main : le build
@@ -163,6 +165,18 @@ function launcherCell(item) {
   return `<a class="name-link" href="${url}" title="Caractéristiques et liste des tirs de ce lanceur">${label}</a>`;
 }
 
+/* Cellule « agence » : même principe, avec la page d'agence rendue au build
+   (agences/agence-<slug>.html) à partir du code `Agency` — donc la même entité
+   que la ligne du classement des agences, jamais une fusion de codes. Le
+   libellé reste la traduction d'`orgs.tsv` ; un code non résolu s'affiche tel
+   quel, et sans slug la cellule reste du texte simple. */
+function agencyCell(item) {
+  const label = esc(item.a) || '—';
+  if (!item.ags) return label;
+  const url = `agences/agence-${encodeURIComponent(item.ags)}.html`;
+  return `<a class="name-link" href="${url}" title="Caractéristiques de cette agence et tableau de ses lanceurs">${label}</a>`;
+}
+
 /* Cellule « objets / charges utiles » : les deux compteurs d'un même tir dans
    une seule cellule, cliquable vers la page filtrée sur le vol. Le nombre
    d'objets du vol (étages, débris compris) vient d'`o`, celui des charges
@@ -212,7 +226,7 @@ function render() {
       <td>${crewedCell(item)}</td>
       <td>${launcherCell(item)}</td>
       <td${item.sc ? ` title="Code GCAT : ${esc(item.sc)}"` : ''}>${esc(item.s) || '—'}</td>
-      <td class="dim"${item.ac ? ` title="Code GCAT : ${esc(item.ac)}"` : ''}>${esc(item.a) || '—'}</td>
+      <td class="dim"${item.ac ? ` title="Code GCAT : ${esc(item.ac)}"` : ''}>${agencyCell(item)}</td>
       <td class="num">${objectsCell(item)}</td>
       <td class="num">${massCell(item)}</td>
       <td>${destinationCell(item)}</td>
