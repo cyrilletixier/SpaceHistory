@@ -1,0 +1,171 @@
+{% extends "layout.html" %}
+{% block title %}{{ rocket.name }} — SpaceHistory{% endblock %}
+{% block description %}{{ rocket.name }} : {{ rocket.attempts | int_fr }} tentatives de lancement orbital{% if rocket.first_year %} de {{ rocket.first_year }} à {{ rocket.last_year }}{% endif %}, taux de réussite {{ rocket.rate | pct }} d'après le GCAT.{% endblock %}
+{% block content %}
+
+  <section class="wrap">
+    <div class="page-head">
+      <p class="kicker">Lanceur · <span class="mono">LV_Type</span> du GCAT</p>
+      <h1 class="page-title">{{ rocket.name }}</h1>
+      <p class="page-sub">
+        {% if rocket.first_year %}
+        En service de {{ rocket.first_year }} à {{ rocket.last_year }} —
+        {% endif %}
+        {{ rocket.attempts | int_fr }} tentative(s) de lancement orbital recensée(s)
+        dans <code>launchlog.tsv</code>.
+      </p>
+      <ul class="head-facts">
+        <li>
+          <span class="dim">Code GCAT</span>
+          {# Le GCAT ne publie pas de table de libellés pour les lanceurs : le nom
+             affiché est celui du champ, et le code reste visible au survol. #}
+          <span class="pill" title="Champ LV_Type de launchlog.tsv : {{ rocket.code }}">{{ rocket.code }}</span>
+        </li>
+        <li><span class="dim">Premier vol</span> <b class="mono">{{ rocket.first_date }}</b></li>
+        <li><span class="dim">Dernier vol</span> <b class="mono">{{ rocket.last_date }}</b></li>
+        <li><a class="name-link" href="{{ root }}classements/lanceurs.html">Tous les lanceurs →</a></li>
+      </ul>
+    </div>
+
+    <div class="kpis" style="margin-top:clamp(22px,3vw,34px)">
+      <div class="kpi">
+        <span class="kpi-label">Tirs orbitaux</span>
+        <strong class="kpi-value">{{ rocket.attempts | int_fr }}</strong>
+        <span class="kpi-note">échecs compris, un tir = un <span class="mono">Launch_Tag</span></span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Taux de réussite</span>
+        <strong class="kpi-value">{{ rocket.rate | pct }}</strong>
+        <span class="kpi-note">{{ rocket.successes | int_fr }} succès sur {{ (rocket.successes + rocket.failures) | int_fr }} issues connues</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Objets lancés</span>
+        <strong class="kpi-value">{{ rocket.objects | int_fr }}</strong>
+        <span class="kpi-note">toutes pièces confondues, débris compris</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Masse maximale</span>
+        <strong class="kpi-value">{{ rocket.max_mass | mass }}</strong>
+        <span class="kpi-note">
+          {% if rocket.max_mass_tag %}
+          charges utiles connues du vol {{ rocket.max_mass_tag }}
+          {% else %}
+          aucune masse connue au catalogue
+          {% endif %}
+        </span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Caractéristiques</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">dérivées des tirs</span>
+    </div>
+    <div class="kpis kpi-compact">
+      <div class="kpi">
+        <span class="kpi-label">Premier vol</span>
+        <strong class="kpi-value">{{ rocket.first_date }}</strong>
+        <span class="kpi-note">{{ rocket.first_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Dernier vol</span>
+        <strong class="kpi-value">{{ rocket.last_date }}</strong>
+        <span class="kpi-note">{{ rocket.last_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Succès / échecs</span>
+        <strong class="kpi-value">{{ rocket.successes | int_fr }} / {{ rocket.failures | int_fr }}</strong>
+        <span class="kpi-note">
+          {% if rocket.unknown %}
+          + {{ rocket.unknown | int_fr }} indéterminé(s), exclus du taux
+          {% else %}
+          aucune issue indéterminée
+          {% endif %}
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Vols habités</span>
+        <strong class="kpi-value">{{ rocket.crewed | int_fr }}</strong>
+        <span class="kpi-note">
+          {% if rocket.crewed %}
+          2e caractère du champ <span class="mono">Type</span> = H
+          {% else %}
+          aucun vol habité
+          {% endif %}
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Destination la plus fréquente</span>
+        <strong class="kpi-value">{{ rocket.top_destination or '—' }}</strong>
+        <span class="kpi-note">{{ rocket.top_destination_count | int_fr }} vol(s)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Site le plus utilisé</span>
+        <strong class="kpi-value"{% if rocket.top_site_code %} title="Code GCAT : {{ rocket.top_site_code }}"{% endif %}>{{ rocket.top_site or '—' }}</strong>
+        <span class="kpi-note">{{ rocket.top_site_count | int_fr }} tir(s)</span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Les {{ rocket.attempts | int_fr }} tir(s)</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">du plus récent au plus ancien</span>
+    </div>
+
+    <div class="table-wrap tall">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Mission / tag</th>
+            <th>Site</th>
+            <th>Agence</th>
+            <th class="num">Objets</th>
+            <th class="num">Masse en orbite</th>
+            <th>Destination</th>
+            <th>Statut</th>
+            <th>Hab.</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in rocket.rows %}
+          <tr>
+            <td class="mono">{{ item.date }}</td>
+            <td><a class="name-link" href="{{ root }}charges-utiles.html?vol={{ item.tag | urlencode }}" title="Charges utiles de ce vol dans le catalogue">{{ item.tag }}</a></td>
+            <td{% if item.site_code %} title="Code GCAT : {{ item.site_code }}"{% endif %}>{{ item.site or '—' }}</td>
+            <td class="muted"{% if item.agency_code %} title="Code GCAT : {{ item.agency_code }}"{% endif %}>{{ item.agency or '—' }}</td>
+            <td class="num">{{ item.objects | int_fr }}</td>
+            <td class="num">{{ item.mass_kg | mass }}</td>
+            <td{% if item.destination_codes %} title="Codes GCAT : {{ item.destination_codes }}"{% endif %}>{{ item.destination or '—' }}</td>
+            <td>
+              {% if item.status == 'succès' %}<span class="pill ok">succès</span>
+              {% elif item.status == 'échec' %}<span class="pill ko">échec</span>
+              {% else %}<span class="pill">indéterminé</span>{% endif %}
+              {% if item.state %} <span class="mono dim">{{ item.state }}</span>{% endif %}
+            </td>
+            <td>
+              {% if item.crewed %}
+              <span class="pill ok" title="Vol habité — GCAT : 2e caractère du champ Type">habité</span>
+              {% else %}
+              <span class="dim">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      Les tirs sont regroupés sur le champ <code>LV_Type</code> à l'identique : c'est le
+      découpage du GCAT, aucune famille n'est recomposée à la main, donc
+      <span class="mono">Soyouz-U</span> et <span class="mono">Soyouz-FG</span> restent deux
+      pages. Le GCAT ne fournit pas de table de libellés pour les lanceurs : le nom affiché
+      est celui du champ, et le code en infobulle le rappelle.
+      Le taux de réussite exclut du dénominateur les tirs au statut indéterminé
+      (<code>NS</code>, <code>NF</code>, <code>XS</code>) ; la « masse maximale » est la plus
+      lourde somme de charges utiles <em>connues</em> mise en orbite par un seul tir, une
+      masse inconnue restant une absence et non un zéro. Un vol est habité dès qu'une de ses
+      charges utiles porte le marqueur d'équipage du champ <code>Type</code>, échecs compris.
+    </p>
+  </section>
+
+{% endblock %}
