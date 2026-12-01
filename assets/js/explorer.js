@@ -35,7 +35,7 @@ let view = [];
 const $ = (id) => document.getElementById(id);
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  '&': '&', '<': '<', '>': '>', '"': '"', "'": ''',
 }[char]));
 
 /* Familles d'orbite d'un lancement : `dd` peut en contenir plusieurs. */
@@ -177,6 +177,28 @@ function agencyCell(item) {
   return `<a class="name-link" href="${url}" title="Caractéristiques de cette agence et tableau de ses lanceurs">${label}</a>`;
 }
 
+/* Cellule « site » : le nom mène à la page de détail du site, rendue au build
+   (sites/site-<slug>.html) à partir du code `Launch_Site`. Le libellé reste
+   la traduction de `sites.tsv` ; un code non résolu s'affiche tel quel, et
+   sans slug la cellule reste du texte simple. */
+function siteCell(item) {
+  const label = esc(item.s) || '—';
+  if (!item.ss) return label;
+  const url = `sites/site-${encodeURIComponent(item.ss)}.html`;
+  return `<a class="name-link" href="${url}" title="Caractéristiques et liste des tirs de ce site">${label}</a>`;
+}
+
+/* Cellule « pays » : le nom mène à la page de détail du pays, rendue au build
+   (pays/pays-<slug>.html) à partir du code `LVState`. Le libellé reste
+   la traduction d'`orgs.tsv` ; un code non résolu s'affiche tel quel, et
+   sans slug la cellule reste du texte simple. */
+function countryCell(item) {
+  const label = esc(item.c) || '—';
+  if (!item.cs) return label;
+  const url = `pays/pays-${encodeURIComponent(item.cs)}.html`;
+  return `<a class="name-link" href="${url}" title="Caractéristiques et liste des tirs de ce pays">${label}</a>`;
+}
+
 /* Cellule « objets / charges utiles » : les deux compteurs d'un même tir dans
    une seule cellule, cliquable vers la page filtrée sur le vol. Le nombre
    d'objets du vol (étages, débris compris) vient d'`o`, celui des charges
@@ -225,8 +247,9 @@ function render() {
       <td>${esc(item.t)}</td>
       <td>${crewedCell(item)}</td>
       <td>${launcherCell(item)}</td>
-      <td${item.sc ? ` title="Code GCAT : ${esc(item.sc)}"` : ''}>${esc(item.s) || '—'}</td>
+      <td${item.sc ? ` title="Code GCAT : ${esc(item.sc)}"` : ''}>${siteCell(item)}</td>
       <td class="dim"${item.ac ? ` title="Code GCAT : ${esc(item.ac)}"` : ''}>${agencyCell(item)}</td>
+      <td${item.cs ? ` title="Code GCAT : ${esc(item.cs)}"` : ''}>${countryCell(item)}</td>
       <td class="num">${objectsCell(item)}</td>
       <td class="num">${massCell(item)}</td>
       <td>${destinationCell(item)}</td>
