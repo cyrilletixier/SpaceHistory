@@ -28,15 +28,24 @@
           {% for row in rows %}
           <tr>
             <td{% if row.tip %} title="{{ row.tip }}"{% endif %}>
-              {# Un nom de lanceur mène à sa page de détail : le slug vient du
-                 même regroupement par `LV_Type`, donc les deux pages comptent
-                 exactement les mêmes tirs. Un nom d'agence mène de même à sa
-                 page, le slug venant du regroupement par code `Agency` ; une
-                 ligne qui agrège plusieurs codes n'en a pas, et reste du texte. #}
-              {% if row.slug and rk.slug == 'agences' %}
-              <a class="name-link" href="{{ root }}agences/agence-{{ row.slug }}.html">{{ row.name }}</a>
-              {% elif row.slug %}
+              {# Un nom mène à sa page de détail selon le type de classement.
+                 Le slug vient du même regroupement, donc les deux pages comptent
+                 exactement les mêmes tirs. #}
+              {% set slug_type = rk.slug_func %}
+              {% if row.slug %}
+              {% if slug_type == 'launcher' %}
               <a class="name-link" href="{{ root }}lanceurs/fusee-{{ row.slug }}.html">{{ row.name }}</a>
+              {% elif slug_type == 'agency' %}
+              <a class="name-link" href="{{ root }}agences/agence-{{ row.slug }}.html">{{ row.name }}</a>
+              {% elif slug_type == 'site' %}
+              <a class="name-link" href="{{ root }}sites/site-{{ row.slug }}.html">{{ row.name }}</a>
+              {% elif slug_type == 'country' %}
+              <a class="name-link" href="{{ root }}pays/pays-{{ row.slug }}.html">{{ row.name }}</a>
+              {% elif slug_type == 'family' %}
+              <a class="name-link" href="{{ root }}familles/famille-{{ row.slug }}.html">{{ row.name }}</a>
+              {% else %}
+              {{ row.name }}
+              {% endif %}
               {% else %}
               {{ row.name }}
               {% endif %}
@@ -78,6 +87,21 @@
       (<code>agences/agence-…</code>) : caractéristiques dérivées des tirs et tableau de ses
       lanceurs, chaque lanceur renvoyant à sa propre page. Le regroupement se fait sur le code
       <code>Agency</code> à l'identique, sans fusion d'entités.
+      {% endif %}
+      {% if rk.slug == 'sites' %}
+      Chaque nom de site mène à sa page de détail
+      (<code>sites/site-…</code>) : caractéristiques dérivées des tirs et liste complète.
+      Le regroupement se fait sur le code <code>Launch_Site</code> à l'identique.
+      {% endif %}
+      {% if rk.slug == 'pays' %}
+      Chaque nom de pays mène à sa page de détail
+      (<code>pays/pays-…</code>) : caractéristiques dérivées des tirs. Le regroupement se fait
+      sur le code <code>LVState</code> à l'identique, sans fusion d'entités (URSS ≠ Russie).
+      {% endif %}
+      {% if rk.slug == 'familles' %}
+      Chaque nom de famille mène à sa page de détail
+      (<code>familles/famille-…</code>) : caractéristiques dérivées et tableau des variantes
+      (<code>LV_Type</code>) avec liens vers leurs pages de lanceur.
       {% endif %}
       {% if rk.source_hint %}{{ rk.source_hint | safe }} {% endif %}
       <a href="{{ root }}classements/index.html">Tous les classements</a>.
