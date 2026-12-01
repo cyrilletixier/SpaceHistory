@@ -132,18 +132,6 @@ def main() -> int:
             + ", ".join(unresolved[:10])
         )
 
-    # Pages de détail par site : regroupement par code `Launch_Site`.
-    site_slugs = build_site_pages(launches, translator, out_dir, "../", env)
-    print(f"pages de site : {len(site_slugs)}")
-
-    # Pages de détail par pays : regroupement par code `LVState`.
-    country_slugs = build_country_pages(launches, translator, out_dir, "../", env)
-    print(f"pages de pays : {len(country_slugs)}")
-
-    # Pages de détail par famille de lanceur : regroupement par `LV_Family`.
-    family_slugs = build_family_pages(launches, slug_of, out_dir, "../", env)
-    print(f"pages de famille : {len(family_slugs)}")
-
     print(
         f"statuts : succès {stats['successes']}, échec {stats['failures']}, "
         f"inconnu {stats['unknown']}"
@@ -188,6 +176,18 @@ def main() -> int:
         "site_url": SITE_URL,
         "source_rows": len(dataset.rows),
     }
+
+    # Pages de détail par site : regroupement par code `Launch_Site`.
+    site_slugs = build_site_pages(launches, translator, out_dir, "../", env)
+    print(f"pages de site : {len(site_slugs)}")
+
+    # Pages de détail par pays : regroupement par code `LVState`.
+    country_slugs = build_country_pages(launches, translator, out_dir, "../", env)
+    print(f"pages de pays : {len(country_slugs)}")
+
+    # Pages de détail par famille de lanceur : regroupement par `LV_Family`.
+    family_slugs = build_family_pages(launches, slug_of, out_dir, "../", env)
+    print(f"pages de famille : {len(family_slugs)}")
 
     # Pages de premier niveau
     render(
@@ -249,13 +249,18 @@ def main() -> int:
             if slug_type == "launcher":
                 slug_func = lambda name: slug_of.get(name, "")
             elif slug_type == "agency":
-                slug_func = lambda name: agency_slug_of.get(name, "")  # Note: this is simplified
+                slug_func = lambda name: agency_slug_of.get(name, "")
             elif slug_type == "site":
-                slug_func = lambda name: site_slugs_map.get(name, "")
+                slug_func = lambda name: next((s for s in site_slugs if translator.site(
+                    next((item["site_code"] for item in launches if item.get("site") == s), "")
+                ) == name), "")
             elif slug_type == "country":
-                slug_func = lambda name: country_slugs_map.get(name, "")
+                slug_func = lambda name: next((s for s in country_slugs if translator.state(
+                    next((item["country_code"] for item in launches if item.get("country") == s), "")
+                ) == name), "")
             elif slug_type == "family":
-                slug_func = lambda name: family_slugs_map.get(name, "")
+                slug_func = lambda name: next((s for s in family_slugs if
+                    next((item["family_code"] for item in launches if item.get("family") == s), "") == name), "")
         rows = aggregate(
             launches, spec["key"], ranking["order"], spec.get("code"), spec.get("detail"),
             slug_func=slug_func
