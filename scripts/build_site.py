@@ -29,6 +29,12 @@ même logique, groupée par code `Agency` : `agences/agence-<slug>.html` donne
 leurs caractéristiques et le tableau de leurs lanceurs, avec le libellé
 traduit par `orgs.tsv` et le code brut en infobulle (`sitebuild/agencies.py`).
 
+Les sites de lancement sont rendus par code `Launch_Site` :
+`sites/site-<slug>.html` (voir `sitebuild/sites.py`). Les pays le sont par
+code `LVState` : `pays/pays-<slug>.html` (voir `sitebuild/countries.py`).
+Les familles de lanceurs le sont par `LV_Family` : `familles/famille-<slug>.html`
+(voir `sitebuild/families.py`).
+
 Aucune donnée n'est envoyée sur le réseau : le script lit data/gcat/*.tsv.
 """
 
@@ -44,6 +50,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from sitebuild.agencies import build_agency_pages
 from sitebuild.constants import RANKINGS, REPO_ROOT, SITE_URL
+from sitebuild.countries import build_country_pages
+from sitebuild.families import build_family_pages
 from sitebuild.gcat import Translator, read_gcat_tsv
 from sitebuild.launchers import build_launcher_pages
 from sitebuild.launches import build_launches
@@ -63,6 +71,7 @@ from sitebuild.reports import (
     report_orbits,
     report_payload_status,
 )
+from sitebuild.sites import build_site_pages
 from sitebuild.stats import (
     aggregate,
     build_highlights,
@@ -122,6 +131,18 @@ def main() -> int:
             "::warning::agence(s) sans libellé dans orgs.tsv, affichée(s) sous leur code — "
             + ", ".join(unresolved[:10])
         )
+
+    # Pages de détail par site : regroupement par code `Launch_Site`.
+    site_slugs = build_site_pages(launches, translator, out_dir, "../", env)
+    print(f"pages de site : {len(site_slugs)}")
+
+    # Pages de détail par pays : regroupement par code `LVState`.
+    country_slugs = build_country_pages(launches, translator, out_dir, "../", env)
+    print(f"pages de pays : {len(country_slugs)}")
+
+    # Pages de détail par famille de lanceur : regroupement par `LV_Family`.
+    family_slugs = build_family_pages(launches, slug_of, out_dir, "../", env)
+    print(f"pages de famille : {len(family_slugs)}")
 
     print(
         f"statuts : succès {stats['successes']}, échec {stats['failures']}, "
@@ -214,26 +235,31 @@ def main() -> int:
             "code": lambda item: item["country_code"],
             "detail": lambda item: item["country_detail"],
         },
+        "familles": {
+            "key": lambda item: item["family"],
+            "code": lambda item: item["family_code"],
+            "detail": lambda item: "",
+        },
     }
     for ranking in RANKINGS:
         spec = keys[ranking["slug"]]
+        slug_func = None
+        if ranking.get("slug_func"):
+            slug_type = ranking["slug_func"]
+            if slug_type == "launcher":
+                slug_func = lambda name: slug_of.get(name, "")
+            elif slug_type == "agency":
+                slug_func = lambda name: agency_slug_of.get(name, "")  # Note: this is simplified
+            elif slug_type == "site":
+                slug_func = lambda name: site_slugs_map.get(name, "")
+            elif slug_type == "country":
+                slug_func = lambda name: country_slugs_map.get(name, "")
+            elif slug_type == "family":
+                slug_func = lambda name: family_slugs_map.get(name, "")
         rows = aggregate(
-            launches, spec["key"], ranking["order"], spec.get("code"), spec.get("detail")
+            launches, spec["key"], ranking["order"], spec.get("code"), spec.get("detail"),
+            slug_func=slug_func
         )
-        # Le classement des lanceurs renvoie vers les pages de détail : le slug
-        # est celui du regroupement par `LV_Type`, donc la page de classement et
-        # la page de détail parlent exactement des mêmes tirs.
-        if ranking["slug"] == "lanceurs":
-            for row in rows:
-                row["slug"] = slug_of.get(row["name"], "")
-        # Idem pour les agences, avec le slug du regroupement par code : une
-        # ligne qui agrège plusieurs codes n'a pas de page unique, elle reste
-        # donc du texte simple plutôt qu'un lien vers l'une d'elles.
-        elif ranking["slug"] == "agences":
-            for row in rows:
-                codes = [code.strip() for code in row["code"].split(",") if code.strip()]
-                slugs = {agency_slug_of[code] for code in codes if code in agency_slug_of}
-                row["slug"] = slugs.pop() if len(slugs) == 1 else ""
         limit = ranking.get("limit")
         render(
             env, "rankings.html", out_dir / "classements" / f"{ranking['slug']}.html",
@@ -273,6 +299,16 @@ def main() -> int:
     # `ags` est celui de sa page d'agence.
     # `dc` garde les codes d'orbite bruts derrière `dd` (libellé de destination).
     # `cr` vaut 1 pour un vol habité, 0 sinon.
+    # `ss`, `cs`, `fs` sont les slugs des pages de site, pays, famille.
+    # Pour les slugs de site/pays/famille, on doit les calculer ici.
+    from sitebuild.sites import site_slug
+    from sitebuild.countries import country_slug
+    from sitebuild.families import family_slug
+
+    site_slugs_map = {translator.site(code): site_slug(code, translator) for code in set(item["site_code"] for item in launches if item.get("site_code"))}
+    country_slugs_map = {translator.state(code): country_slug(code, translator) for code in set(item["country_code"] for item in launches if item.get("country_code"))}
+    family_slugs_map = {name: family_slug(name) for name in set(item["family"] for item in launches if item.get("family"))}
+
     payload = {
         "source": "GCAT — launchlog.tsv (Jonathan McDowell)",
         "generated": manifest.get("generated_at"),
@@ -287,9 +323,14 @@ def main() -> int:
                 "lvs": slug_of.get(item["launcher"], ""),
                 "s": item["site"],
                 "sc": item["site_code"],
+                "ss": site_slugs_map.get(item["site"], ""),
                 "a": item["agency"],
                 "ac": item["agency_code"],
                 "ags": agency_slug_of.get(item["agency_code"], ""),
+                "c": item["country"],
+                "cs": country_slugs_map.get(item["country"], ""),
+                "f": item["family"],
+                "fs": family_slugs_map.get(item["family"], ""),
                 "o": item["objects"],
                 "n": " · ".join(item["names"][:8])[:140],
                 "pc": item["payload_count"],
@@ -300,7 +341,6 @@ def main() -> int:
                 "dc": item["destination_codes"],
                 "cr": 1 if item["crewed"] else 0,
                 "st": item["status"],
-                "c": item["state"],
             }
             for item in launches
         ],
@@ -362,6 +402,9 @@ def main() -> int:
     pages += [f"classements/{ranking['slug']}.html" for ranking in RANKINGS]
     pages += [f"lanceurs/fusee-{rocket['slug']}.html" for rocket in rockets]
     pages += [f"agences/agence-{agency['slug']}.html" for agency in agencies]
+    pages += [f"sites/site-{slug}.html" for slug in site_slugs]
+    pages += [f"pays/pays-{slug}.html" for slug in country_slugs]
+    pages += [f"familles/famille-{slug}.html" for slug in family_slugs]
     urls = "".join(f"  <url><loc>{SITE_URL}/{page}</loc></url>\n" for page in pages)
     (out_dir / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -376,7 +419,8 @@ def main() -> int:
     print(
         f"{stats['launches']} lancements, {stats['objects']} objets, "
         f"{len(pages)} page(s) dont {len(rockets)} page(s) de lanceur "
-        f"et {len(agencies)} page(s) d'agence"
+        f"et {len(agencies)} page(s) d'agence, {len(site_slugs)} page(s) de site, "
+        f"{len(country_slugs)} page(s) de pays, {len(family_slugs)} page(s) de famille"
     )
     print(
         f"_site/ : {size / 1024:.0f} Ko ; explorateur : {json_size / 1024:.0f} Ko ; "
