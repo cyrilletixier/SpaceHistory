@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -205,6 +206,37 @@ class Translator:
 
     def state_detail(self, code: str) -> str:
         return self.org_detail(code)
+
+    # ----------------------------------------------------------------------- #
+    # Slugification
+    # ----------------------------------------------------------------------- #
+
+    @staticmethod
+    def _slugify(text: str) -> str:
+        """Slug d'URL : minuscules, NFKD, non-alnum → tiret."""
+        folded = unicodedata.normalize("NFKD", (text or "").strip())
+        folded = "".join(char for char in folded if not unicodedata.combining(char))
+        slug_parts = []
+        for char in folded.lower():
+            if char.isalnum():
+                slug_parts.append(char)
+            elif slug_parts and slug_parts[-1] != "-":
+                slug_parts.append("-")
+        return "".join(slug_parts).strip("-")
+
+    def site_slug(self, code: str) -> str:
+        """Slug pour un code de site (base = libellé traduit)."""
+        label = self.site(code) or code
+        return self._slugify(label) or "site"
+
+    def country_slug(self, code: str) -> str:
+        """Slug pour un code de pays (base = libellé traduit)."""
+        label = self.state(code) or code
+        return self._slugify(label) or "pays"
+
+    def family_slug(self, name: str) -> str:
+        """Slug pour un nom de famille de lanceur (base = nom brut)."""
+        return self._slugify(name) or "famille"
 
     def report(self) -> None:
         """Trace la couverture des tables de référence, code par code."""
