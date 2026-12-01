@@ -50,6 +50,7 @@ jobs:
             classements/sites.html \
             classements/agences.html \
             classements/pays.html \
+            classements/familles.html \
             assets/css/style.css \
             assets/js/explorer.js \
             assets/js/charges-utiles.js ; do
@@ -58,7 +59,7 @@ jobs:
           # Garde-fou : un classement ajouté à RANKINGS sans page rendue, ou une
           # page vidée par un template cassé, ne doit pas passer la CI.
           expected=$(ls _site/classements/*.html | wc -l)
-          test "$expected" -ge 7 || { echo "pages de classement manquantes : $expected" ; exit 1 ; }
+          test "$expected" -ge 8 || { echo "pages de classement manquantes : $expected" ; exit 1 ; }
           # Les filtres d'équipage sont rendus par le JS : si le select a disparu
           # du template, le filtre est mort sans qu'aucune erreur ne le dise.
           for id in f-crewed note-crewed ; do
@@ -117,6 +118,31 @@ jobs:
             || { echo "cartes de synthèse absentes des pages d'agence" ; exit 1 ; }
           grep -q 'Champ Agency de launchlog.tsv' _site/agences/*.html \
             || { echo "infobulle du code Agency absente des pages d'agence" ; exit 1 ; }
+          # Les pages de détail par site : regroupement par Launch_Site.
+          test -d _site/sites || { echo "dossier _site/sites absent" ; exit 1 ; }
+          site_pages=$(ls _site/sites/site-*.html | wc -l)
+          test "$site_pages" -ge 20 \
+            || { echo "pages de site insuffisantes : $site_pages" ; exit 1 ; }
+          grep -q 'sites/site-' _site/classements/sites.html \
+            || { echo "liens vers les pages de site absents de classements/sites.html" ; exit 1 ; }
+          grep -q 'siteCell' _site/assets/js/explorer.js \
+            || { echo "rendu du lien de site absent de explorer.js" ; exit 1 ; }
+          # Les pages de détail par pays : regroupement par LVState.
+          test -d _site/pays || { echo "dossier _site/pays absent" ; exit 1 ; }
+          country_pages=$(ls _site/pays/pays-*.html | wc -l)
+          test "$country_pages" -ge 15 \
+            || { echo "pages de pays insuffisantes : $country_pages" ; exit 1 ; }
+          grep -q 'pays/pays-' _site/classements/pays.html \
+            || { echo "liens vers les pages de pays absents de classements/pays.html" ; exit 1 ; }
+          grep -q 'countryCell' _site/assets/js/explorer.js \
+            || { echo "rendu du lien de pays absent de explorer.js" ; exit 1 ; }
+          # Les pages de détail par famille : regroupement par LV_Family.
+          test -d _site/familles || { echo "dossier _site/familles absent" ; exit 1 ; }
+          family_pages=$(ls _site/familles/famille-*.html | wc -l)
+          test "$family_pages" -ge 10 \
+            || { echo "pages de famille insuffisantes : $family_pages" ; exit 1 ; }
+          grep -q 'familles/famille-' _site/classements/familles.html \
+            || { echo "liens vers les pages de famille absents de classements/familles.html" ; exit 1 ; }
           echo "--- poids ---"
           du -sh _site
           du -h _site/data/launches.json _site/data/charges-utiles.json
@@ -213,6 +239,75 @@ jobs:
               print("slugs d'agence sans page rendue : " + ", ".join(dangling_agencies[:10]))
               failures.append(
                   f"{len(dangling_agencies)} slug(s) d'agence sans page rendue"
+              )
+
+          # Contrôle des slugs de site (`ss`)
+          without_ss = [item["t"] for item in launches if not item.get("ss")]
+          site_pages = {
+              path.stem[len("site-"):]
+              for path in Path("_site/sites").glob("site-*.html")
+          }
+          dangling_sites = sorted(
+              {item["ss"] for item in launches if item.get("ss")} - site_pages
+          )
+          print(f"pages de site : {len(site_pages)}")
+          if total and len(without_ss) / total > 0.02:
+              print(f"lancements sans slug de site ({len(without_ss)}) : "
+                    + ", ".join(without_ss[:10]))
+              failures.append(
+                  f"{len(without_ss)} lancement(s) sans slug de site "
+                  f"({100 * len(without_ss) / total:.1f} % du total)"
+              )
+          if dangling_sites:
+              print("slugs de site sans page rendue : " + ", ".join(dangling_sites[:10]))
+              failures.append(
+                  f"{len(dangling_sites)} slug(s) de site sans page rendue"
+              )
+
+          # Contrôle des slugs de pays (`cs`)
+          without_cs = [item["t"] for item in launches if not item.get("cs")]
+          country_pages = {
+              path.stem[len("pays-"):]
+              for path in Path("_site/pays").glob("pays-*.html")
+          }
+          dangling_countries = sorted(
+              {item["cs"] for item in launches if item.get("cs")} - country_pages
+          )
+          print(f"pages de pays : {len(country_pages)}")
+          if total and len(without_cs) / total > 0.02:
+              print(f"lancements sans slug de pays ({len(without_cs)}) : "
+                    + ", ".join(without_cs[:10]))
+              failures.append(
+                  f"{len(without_cs)} lancement(s) sans slug de pays "
+                  f"({100 * len(without_cs) / total:.1f} % du total)"
+              )
+          if dangling_countries:
+              print("slugs de pays sans page rendue : " + ", ".join(dangling_countries[:10]))
+              failures.append(
+                  f"{len(dangling_countries)} slug(s) de pays sans page rendue"
+              )
+
+          # Contrôle des slugs de famille (`fs`)
+          without_fs = [item["t"] for item in launches if not item.get("fs")]
+          family_pages = {
+              path.stem[len("famille-"):]
+              for path in Path("_site/familles").glob("famille-*.html")
+          }
+          dangling_families = sorted(
+              {item["fs"] for item in launches if item.get("fs")} - family_pages
+          )
+          print(f"pages de famille : {len(family_pages)}")
+          if total and len(without_fs) / total > 0.02:
+              print(f"lancements sans slug de famille ({len(without_fs)}) : "
+                    + ", ".join(without_fs[:10]))
+              failures.append(
+                  f"{len(without_fs)} lancement(s) sans slug de famille "
+                  f"({100 * len(without_fs) / total:.1f} % du total)"
+              )
+          if dangling_families:
+              print("slugs de famille sans page rendue : " + ", ".join(dangling_families[:10]))
+              failures.append(
+                  f"{len(dangling_families)} slug(s) de famille sans page rendue"
               )
 
           # Marqueur d'équipage : le GCAT l'encode dans le 2e caractère du champ
