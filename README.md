@@ -42,8 +42,12 @@ Conséquences directes :
 | `classements/sites.html` | bases de tir les plus actives |
 | `classements/agences.html` | agences et opérateurs de lancement |
 | `classements/pays.html` | pays de l'engin porteur (`LVState`) |
+| `classements/familles.html` | familles de lanceurs (`LV_Family`) |
 | `lanceurs/fusee-<slug>.html` | page d'un lanceur : caractéristiques dérivées et liste de ses tirs |
 | `agences/agence-<slug>.html` | page d'une agence : caractéristiques dérivées et tableau de ses lanceurs |
+| `sites/site-<slug>.html` | page d'un site : caractéristiques dérivées et liste de ses tirs |
+| `pays/pays-<slug>.html` | page d'un pays : caractéristiques dérivées et liste de ses tirs |
+| `familles/famille-<slug>.html` | page d'une famille : caractéristiques dérivées et tableau de ses variantes |
 | `objets.html` | objets mis en orbite par décennie et par propriétaire |
 | `sitemap.xml`, `robots.txt` | générés au build |
 
@@ -307,6 +311,99 @@ de page unique : elle reste du texte simple plutôt qu'un lien vers l'une d'elle
 doit exister avec au moins 50 pages, chaque `ags` du JSON doit désigner une page rendue, et
 les pages doivent réellement porter leurs cartes de synthèse et l'infobulle du code `Agency`.
 
+### Pages de site
+
+Chaque code de site du GCAT — le champ `Launch_Site` de `launchlog.tsv` — a sa page de
+détail, `sites/site-<slug>.html`, rendue au build par `scripts/sitebuild/sites.py` :
+
+- **regroupement par code** : le regroupement se fait sur le **code** de site, pas sur son
+  libellé. Deux codes qui partagent un même nom (ex. Plesetsk : `GIK-1`, `GNIIP`, `GNIIP1`,
+  `GIK-5`…) restent des pages distinctes, comme ils restent des lignes distinctes dans
+  `classements/sites.html` ;
+- **libellé** : le nom affiché est la traduction du code par `sites.tsv` (`Translator.site`),
+  jamais un nom écrit à la main. Le code brut et le nom complet du catalogue restent dans
+  l'infobulle de l'en-tête ; un code absent de la table de référence s'affiche tel quel et le
+  journal du build le signale en `::warning::` ;
+- **slug** : calculé à partir du libellé traduit (plus lisible) — minuscules, accents retirés,
+  tout caractère hors `a-z0-9` servant de séparateur. Deux codes qui se réduiraient au même
+  slug reçoivent un suffixe numérique, et chaque collision est signalée en `::warning::` ;
+- **synthèse** : tentatives, taux de réussite, objets lancés, **masse lancée** (somme des
+  masses connues) ;
+- **caractéristiques** : premier et dernier tir, répartition succès / échecs / indéterminés,
+  lanceur, agence et destination les plus fréquents — comptés **sur les vols** ;
+- **liste complète des tirs** : du plus récent au plus ancien, avec liens vers les pages de
+  détail du lanceur, de l'agence, du pays et de la famille.
+
+Le classement `classements/sites.html` et la colonne « Site » de l'explorateur renvoient
+vers ces pages ; `launches.json` porte pour cela le champ `ss` (slug du site) à côté de
+`s` (libellé) et `sc` (code GCAT).
+
+### Pages de pays
+
+Chaque code de pays du GCAT — le champ `LVState` de `launchlog.tsv` — a sa page de
+détail, `pays/pays-<slug>.html`, rendue au build par `scripts/sitebuild/countries.py` :
+
+- **regroupement par code** : aucune entité n'est fusionnée, donc l'URSS (`SU`), la Russie
+  (`RU`) et l'Ukraine (`UA`) restent des pages distinctes, comme elles restent des lignes
+  distinctes dans `classements/pays.html` ;
+- **libellé** : le nom affiché est la traduction du code par `orgs.tsv` (`Translator.state`),
+  jamais un nom écrit à la main. Le code brut et le nom complet du catalogue restent dans
+  l'infobulle ;
+- **slug** : calculé à partir du libellé traduit — même règle que pour les sites ;
+- **synthèse** : tentatives, taux de réussite, objets lancés, **masse lancée** ;
+- **caractéristiques** : premier et dernier lancement, répartition succès / échecs /
+  indéterminés, site, lanceur et agence les plus fréquents — comptés **sur les vols** ;
+- **liste complète des tirs** : avec liens vers les pages de détail du lanceur, du site,
+  de l'agence et de la famille.
+
+Le classement `classements/pays.html` et la colonne « Pays » de l'explorateur renvoient
+vers ces pages ; `launches.json` porte pour cela le champ `cs` (slug du pays) à côté de
+`c` (libellé) et du code GCAT.
+
+### Pages de famille de lanceur
+
+Chaque valeur distincte de `LV_Family` du GCAT — la famille de lanceur, telle que le GCAT
+la nomme — a sa page de détail, `familles/famille-<slug>.html`, rendue au build par
+`scripts/sitebuild/families.py` :
+
+- **regroupement à l'identique** : aucune famille n'est recomposée à la main. Par convention
+  GCAT, « Ariane » couvre Ariane 1 à 4, et « Ariane5 » couvre Ariane 5 et 6 ;
+- **slug** : calculé à partir du nom de famille — minuscules, accents retirés, tout
+  caractère hors `a-z0-9` servant de séparateur ;
+- **synthèse** : tentatives, taux de réussite, objets lancés, **masse lancée** ;
+- **caractéristiques** : premier et dernier vol, répartition succès / échecs /
+  indéterminés, agence, site et destination les plus fréquents — comptés **sur les vols** ;
+- **tableau des variantes** : regroupement par `LV_Type` (les variantes de cette famille),
+  avec tentatives, succès, échecs, taux, objets et premier / dernier vol. Chaque variante
+  mène à sa page de lanceur (`lanceurs/fusee-<slug>.html`) ;
+- **liste complète des tirs** : avec liens vers les pages de détail de la variante, du site,
+  de l'agence et du pays.
+
+Le classement `classements/familles.html` renvoie vers ces pages.
+
+### Règles de slug (identiques pour toutes les entités)
+
+- **base** : libellé traduit (sites, pays, agences) ou nom brut (lanceurs, familles) ;
+- **normalisation** : NFKD (retrait des accents), minuscules ;
+- **séparateurs** : tout caractère hors `a-z0-9` devient un tiret ; tirets multiples
+  compressés ; tirets de début/fin supprimés ;
+- **collisions** : résolues par suffixe numérique (`-2`, `-3`…) ; chaque collision est
+  signalée dans le journal du build (`::warning::`).
+
+### Calcul des taux
+
+- **Dénominateur** = succès + échecs uniquement. Les statuts indéterminés (`NS`, `NF`, `XS`)
+  sont exclus.
+- **Taux** = 100 × succès / (succès + échecs). Affiché avec une décimale (`xx,x %`).
+- Si aucun tir n'a d'issue connue → « — ».
+
+### Gestion des masses
+
+- **Masse inconnue (0 dans le GCAT)** = absence, pas zéro. La somme ne porte que sur les
+  masses **connues**.
+- Une entité (lanceur, agence, site, pays, famille) sans aucune masse connue affiche « — ».
+- Le nombre de vols ayant contribué à la somme est indiqué en note (`masse_known_launches`).
+
 ### Correction des vaisseaux habités précoces
 
 Pour les 22 premiers vaisseaux habités, le champ `Mass` du GCAT ne donne pas la masse du
@@ -378,6 +475,9 @@ Les règles détaillées, la couverture des tables de référence et les sources
 │   ├── charges-utiles.html     # catalogue des charges utiles
 │   ├── fusee.html              # page de détail d'un lanceur
 │   ├── agence.html             # page de détail d'une agence
+│   ├── site.html               # page de détail d'un site
+│   ├── pays.html               # page de détail d'un pays
+│   ├── famille.html            # page de détail d'une famille
 │   ├── objets.html             # vue objets
 │   ├── rankings_index.html     # index des classements
 │   └── rankings.html           # gabarit d'une page de classement
@@ -396,6 +496,12 @@ Les règles détaillées, la couverture des tables de référence et les sources
 │   │   │                       # caractéristiques dérivées
 │   │   ├── agencies.py         # pages d'agence : slug, regroupement par code Agency,
 │   │   │                       # caractéristiques dérivées et tableau des lanceurs
+│   │   ├── sites.py            # pages de site : slug, regroupement par Launch_Site,
+│   │   │                       # caractéristiques dérivées
+│   │   ├── countries.py        # pages de pays : slug, regroupement par LVState,
+│   │   │                       # caractéristiques dérivées
+│   │   ├── families.py         # pages de famille : slug, regroupement par LV_Family,
+│   │   │                       # caractéristiques dérivées et tableau des variantes
 │   │   ├── payloads.py         # charges utiles : masse (corrections NSSDCA), statut, noms,
 │   │   │                       # destination, vol habité
 │   │   ├── stats.py            # agrégations, classements, faits marquants
