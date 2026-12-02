@@ -1,0 +1,131 @@
+{% extends "layout.html" %}
+{% block title %}{{ country.name }} — SpaceHistory{% endblock %}
+{% block description %}{{ country.name }} : {{ country.attempts | int_fr }} tentatives de lancement orbital{% if country.first_year %} de {{ country.first_year }} à {{ country.last_year }}{% endif %}, taux de réussite {{ country.rate | pct }} d'après le GCAT.{% endblock %}
+{% block content %}
+
+  <section class="wrap">
+    <div class="page-head">
+      <p class="kicker">Pays · <span class="mono">LVState</span> du GCAT</p>
+      <h1 class="page-title">{{ country.name }}</h1>
+      <p class="page-sub">
+        {% if country.first_year %}
+        Actif de {{ country.first_year }} à {{ country.last_year }} —
+        {% endif %}
+        {{ country.attempts | int_fr }} tentative(s) de lancement orbital recensée(s)
+        dans <code>launchlog.tsv</code>.
+      </p>
+      <ul class="head-facts">
+        <li>
+          <span class="dim">Code GCAT</span>
+          <span class="pill" title="Champ LVState de launchlog.tsv : {{ country.code }}{% if country.detail %} — {{ country.detail }} (orgs.tsv){% endif %}">{{ country.code }}</span>
+        </li>
+        <li><span class="dim">Premier lancement</span> <b class="mono">{{ country.first_date }}</b></li>
+        <li><span class="dim">Dernier lancement</span> <b class="mono">{{ country.last_date }}</b></li>
+        <li><a class="name-link" href="{{ root }}classements/pays.html">Tous les pays →</a></li>
+      </ul>
+    </div>
+
+    <div class="kpis" style="margin-top:clamp(22px,3vw,34px)">
+      <div class="kpi">
+        <span class="kpi-label">Tirs orbitaux</span>
+        <strong class="kpi-value">{{ country.attempts | int_fr }}</strong>
+        <span class="kpi-note">échecs compris, un tir = un <span class="mono">Launch_Tag</span></span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Taux de réussite</span>
+        <strong class="kpi-value">{{ country.rate | pct }}</strong>
+        <span class="kpi-note">{{ country.successes | int_fr }} succès sur {{ (country.successes + country.failures) | int_fr }} issues connues</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Objets lancés</span>
+        <strong class="kpi-value">{{ country.objects | int_fr }}</strong>
+        <span class="kpi-note">toutes pièces confondues, débris compris</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Masse maximale</span>
+        <strong class="kpi-value">{{ country.max_mass | mass }}</strong>
+        <span class="kpi-note">
+          {% if country.max_mass_tag %}
+          charges utiles connues du vol {{ country.max_mass_tag }}
+          {% else %}
+          aucune masse connue au catalogue
+          {% endif %}
+        </span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Caractéristiques</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">dérivées des tirs</span>
+    </div>
+    <div class="kpis kpi-compact">
+      <div class="kpi">
+        <span class="kpi-label">Premier lancement</span>
+        <strong class="kpi-value">{{ country.first_date }}</strong>
+        <span class="kpi-note">{{ country.first_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Dernier lancement</span>
+        <strong class="kpi-value">{{ country.last_date }}</strong>
+        <span class="kpi-note">{{ country.last_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Succès / échecs</span>
+        <strong class="kpi-value">{{ country.successes | int_fr }} / {{ country.failures | int_fr }}</strong>
+        <span class="kpi-note">
+          {% if country.unknown %}
+          + {{ country.unknown | int_fr }} indéterminé(s), exclus du taux
+          {% else %}
+          aucune issue indéterminée
+          {% endif %}
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Site le plus utilisé</span>
+        <strong class="kpi-value">
+          {% if country.top_site_slug %}
+          <a class="name-link" href="{{ root }}sites/site-{{ country.top_site_slug }}.html">{{ country.top_site }}</a>
+          {% else %}
+          {{ country.top_site or '—' }}
+          {% endif %}
+        </strong>
+        <span class="kpi-note">{{ country.top_site_count | int_fr }} tir(s)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Lanceur le plus utilisé</span>
+        <strong class="kpi-value">
+          {% if country.top_launcher_slug %}
+          <a class="name-link" href="{{ root }}lanceurs/fusee-{{ country.top_launcher_slug }}.html">{{ country.top_launcher }}</a>
+          {% else %}
+          {{ country.top_launcher or '—' }}
+          {% endif %}
+        </strong>
+        <span class="kpi-note">{{ country.top_launcher_count | int_fr }} tir(s)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Agence la plus active</span>
+        <strong class="kpi-value">
+          {% if country.top_agency_slug %}
+          <a class="name-link" href="{{ root }}agences/agence-{{ country.top_agency_slug }}.html">{{ country.top_agency }}</a>
+          {% else %}
+          {{ country.top_agency or '—' }}
+          {% endif %}
+        </strong>
+        <span class="kpi-note">{{ country.top_agency_count | int_fr }} tir(s)</span>
+      </div>
+    </div>
+
+    <p class="note">
+      Les tirs sont regroupés sur le champ <code>LVState</code> à l'identique : c'est le
+      pays de l'engin porteur, pas celui du satellite (<code>SatState</code>). Les noms
+      viennent de <code>orgs.tsv</code>, la table de référence du GCAT ; le nom complet
+      du catalogue et le code brut sont rappelés au survol. Aucune entité n'est fusionnée :
+      URSS, Russie et Ukraine restent des lignes distinctes.
+      Le taux de réussite exclut du dénominateur les tirs au statut indéterminé
+      (<code>NS</code>, <code>NF</code>, <code>XS</code>) ; la « masse maximale » est la plus
+      lourde somme de charges utiles <em>connues</em> mise en orbite par un seul tir, une
+      masse inconnue restant une absence et non un zéro.
+    </p>
+  </section>
+
+{% endblock %}
