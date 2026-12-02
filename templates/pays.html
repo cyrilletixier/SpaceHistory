@@ -136,6 +136,108 @@
     </div>
 
     <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Lanceurs les plus utilisés</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">par nombre de tirs</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Lanceur</th>
+            <th class="num">Tirs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if country.top_launchers %}
+          {% for launcher in country.top_launchers %}
+          <tr>
+            <td>
+              {% if launcher.code %}
+              <a class="name-link" href="{{ root }}lanceurs/fusee-{{ launcher.code | lower | replace(' ', '-') | replace('.', '') }}.html">{{ launcher.name }}</a>
+              {% else %}
+              {{ launcher.name }}
+              {% endif %}
+            </td>
+            <td class="num">{{ launcher.count | int_fr }}</td>
+          </tr>
+          {% endfor %}
+          {% else %}
+          <tr><td colspan="2" class="empty">Aucun lanceur</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Sites les plus utilisés</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">par nombre de tirs</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Site</th>
+            <th class="num">Tirs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if country.top_sites %}
+          {% for site in country.top_sites %}
+          <tr>
+            <td>
+              {% if site.code %}
+              <a class="name-link" href="{{ root }}sites/site-{{ site.code | lower | replace(' ', '-') | replace('.', '') }}.html">{{ site.name }}</a>
+              {% else %}
+              {{ site.name }}
+              {% endif %}
+            </td>
+            <td class="num">{{ site.count | int_fr }}</td>
+          </tr>
+          {% endfor %}
+          {% else %}
+          <tr><td colspan="2" class="empty">Aucun site</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Agences les plus actives</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">par nombre de tirs</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Agence</th>
+            <th class="num">Tirs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if country.top_agencies %}
+          {% for agency in country.top_agencies %}
+          <tr>
+            <td>
+              {% if agency.code %}
+              <a class="name-link" href="{{ root }}agences/agence-{{ agency.code | lower | replace(' ', '-') | replace('/', '-') }}.html">{{ agency.name }}</a>
+              {% else %}
+              {{ agency.name }}
+              {% endif %}
+            </td>
+            <td class="num">{{ agency.count | int_fr }}</td>
+          </tr>
+          {% endfor %}
+          {% else %}
+          <tr><td colspan="2" class="empty">Aucune agence</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
       <p class="kicker" style="margin:0">Les {{ country.attempts | int_fr }} tir(s)</p>
       <span class="mono dim" style="font-size:11px;letter-spacing:.14em">du plus récent au plus ancien</span>
     </div>
