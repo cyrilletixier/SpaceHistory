@@ -38,12 +38,15 @@ def aggregate(
     order: str = "attempts",
     code_func=None,
     detail_func=None,
+    slug_func=None,
 ) -> list[dict]:
     """Agrège les lancements selon une clé, avec taux et part du total.
 
     `code_func` et `detail_func` collectent les codes GCAT d'origine et les noms
     complets d'une ligne agrégée : ils forment l'infobulle, pour qu'un libellé
     traduit ne cache jamais sa source.
+    `slug_func` (optionnel) calcule le slug de la page de détail pour cette
+    entité (ex: lanceur, site, pays, agence, famille).
     """
     buckets: dict[str, dict] = {}
 
@@ -95,6 +98,11 @@ def aggregate(
         row["tip"] = " · ".join(tip)
         known = row["successes"] + row["failures"]
         row["rate"] = (100 * row["successes"] / known) if known else None
+        # Slug pour lien vers page de détail
+        if slug_func is not None:
+            row["slug"] = slug_func(row["name"])
+        else:
+            row["slug"] = ""
 
     if order == "attempts":
         rows.sort(key=lambda row: (-row["attempts"], row["name"].lower()))

@@ -55,7 +55,7 @@ def build_launches(dataset: Dataset, translator: Translator | None = None) -> li
         for name in (
             "Launch_Tag", "Launch_Date", "PLName", "Name", "LV_Type",
             "Launch_Site", "Launch_Pad", "Agency", "LVState", "Launch_Code",
-            "SatOwner",
+            "SatOwner", "LV_Family",
         )
     }
     cell = dataset.cell
@@ -69,7 +69,7 @@ def build_launches(dataset: Dataset, translator: Translator | None = None) -> li
             group = {
                 "tag": tag, "year": year, "date": label, "sort": sort_key,
                 "launcher": "", "site": "", "pad": "", "agency": "",
-                "country": "", "codes": [], "objects": 0, "names": [],
+                "country": "", "family": "", "codes": [], "objects": 0, "names": [],
                 "owners": Counter(), "_seen": set(),
             }
             groups[tag] = group
@@ -82,6 +82,7 @@ def build_launches(dataset: Dataset, translator: Translator | None = None) -> li
             ("pad", "Launch_Pad"),
             ("agency", "Agency"),
             ("country", "LVState"),
+            ("family", "LV_Family"),
         ):
             if not group[field]:
                 group[field] = cell(row, idx[column])
@@ -112,6 +113,7 @@ def build_launches(dataset: Dataset, translator: Translator | None = None) -> li
         group["site_code"] = group["site"]
         group["agency_code"] = group["agency"]
         group["country_code"] = group["country"]
+        group["family_code"] = group["family"]
         if translator is not None:
             group["site"] = translator.site(group["site_code"])
             group["site_detail"] = translator.site_detail(group["site_code"])
@@ -119,6 +121,7 @@ def build_launches(dataset: Dataset, translator: Translator | None = None) -> li
             group["agency_detail"] = translator.org_detail(group["agency_code"])
             group["country"] = translator.state(group["country_code"])
             group["country_detail"] = translator.state_detail(group["country_code"])
+            group["family"] = group["family_code"]  # pas de traduction pour les familles
         else:
             group["site_detail"] = ""
             group["agency_detail"] = ""

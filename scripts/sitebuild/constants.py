@@ -114,6 +114,7 @@ RANKINGS = [
         "order": "attempts",
         "show_period": True,
         "limit": 200,
+        "slug_func": "launcher",
     },
     {
         "slug": "sites",
@@ -125,6 +126,7 @@ RANKINGS = [
         "order": "attempts",
         "show_period": True,
         "limit": 120,
+        "slug_func": "site",
         "source_hint": "Les noms de sites viennent de <code>sites.tsv</code>, la table "
                        "de référence du GCAT. Un même nom peut recouvrir plusieurs "
                        "codes de sites ; le nom complet et les codes bruts "
@@ -142,6 +144,7 @@ RANKINGS = [
         "show_period": True,
         "show_detail_line": True,
         "limit": 200,
+        "slug_func": "agency",
         "source_hint": "Les noms d'organisations viennent de <code>orgs.tsv</code>, la "
                        "table de référence du GCAT. Beaucoup d'agences n'ont qu'un "
                        "sigle : le nom développé donné par le catalogue s'affiche "
@@ -158,9 +161,25 @@ RANKINGS = [
         "order": "attempts",
         "show_period": True,
         "limit": 120,
+        "slug_func": "country",
         "source_hint": "Le pays est celui de l'engin lanceur (<code>LVState</code>), pas "
                        "celui du propriétaire du satellite (<code>SatState</code>). Les "
                        "noms d'États viennent de <code>orgs.tsv</code> ; le code brut "
                        "s'affiche au survol.",
+    },
+    {
+        "slug": "familles",
+        "nav": "Familles",
+        "title": "Les familles de lanceurs",
+        "sub": "Regroupement des lanceurs par famille (champ LV_Family du GCAT), "
+               "avec leurs variantes (LV_Type) et taux de réussite.",
+        "name_label": "Famille",
+        "order": "attempts",
+        "show_period": True,
+        "limit": 100,
+        "slug_func": "family",
+        "source_hint": "Les familles viennent du champ <code>LV_Family</code> du GCAT. "
+                       "Par convention, « Ariane » couvre Ariane 1 à 4, et « Ariane5 » "
+                       "couvre Ariane 5 et 6. Aucune fusion n'est faite à la main.",
     },
 ]
