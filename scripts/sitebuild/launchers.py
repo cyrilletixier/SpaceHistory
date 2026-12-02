@@ -112,6 +112,9 @@ def describe_launcher(name: str, slug: str, group: list[dict]) -> dict:
     sites: Counter = Counter()
     site_codes: dict[str, str] = {}
     destinations: Counter = Counter()
+    countries: Counter = Counter()
+    country_codes: dict[str, str] = {}
+    families: Counter = Counter()
     for item in group:
         if item["site"]:
             sites[item["site"]] += 1
@@ -120,6 +123,11 @@ def describe_launcher(name: str, slug: str, group: list[dict]) -> dict:
             label = family.strip()
             if label:
                 destinations[label] += 1
+        if item["country"]:
+            countries[item["country"]] += 1
+            country_codes.setdefault(item["country"], item["country_code"])
+        if item["family"]:
+            families[item["family"]] += 1
 
     # Masse maximale : la plus lourde somme **connue** d'un seul tir. Un vol dont
     # aucune masse n'est connue ne peut pas gagner ce maximum, et ne le tire pas
@@ -128,6 +136,8 @@ def describe_launcher(name: str, slug: str, group: list[dict]) -> dict:
     heaviest = max(masses, key=lambda pair: pair[0]) if masses else None
     top_site, top_site_count = _most_common(sites)
     top_destination, top_destination_count = _nearest_orbit(destinations)
+    top_country, top_country_count = _most_common(countries)
+    top_family, top_family_count = _most_common(families)
 
     years = [item["year"] for item in group if item["year"]]
 
@@ -155,6 +165,13 @@ def describe_launcher(name: str, slug: str, group: list[dict]) -> dict:
         "top_site_count": top_site_count,
         "top_destination": top_destination,
         "top_destination_count": top_destination_count,
+        "country": top_country,
+        "country_code": country_codes.get(top_country, ""),
+        "country_slug": launcher_slug(top_country) if top_country else "",
+        "country_count": top_country_count,
+        "family": top_family,
+        "family_slug": launcher_slug(top_family) if top_family else "",
+        "family_count": top_family_count,
         "rows": list(reversed(ordered)),
     }
 
