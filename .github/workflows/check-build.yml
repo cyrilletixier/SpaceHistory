@@ -50,6 +50,7 @@ jobs:
             classements/sites.html \
             classements/agences.html \
             classements/pays.html \
+            classements/familles.html \
             assets/css/style.css \
             assets/js/explorer.js \
             assets/js/charges-utiles.js ; do
@@ -58,7 +59,7 @@ jobs:
           # Garde-fou : un classement ajouté à RANKINGS sans page rendue, ou une
           # page vidée par un template cassé, ne doit pas passer la CI.
           expected=$(ls _site/classements/*.html | wc -l)
-          test "$expected" -ge 7 || { echo "pages de classement manquantes : $expected" ; exit 1 ; }
+          test "$expected" -ge 8 || { echo "pages de classement manquantes : $expected" ; exit 1 ; }
           # Les filtres d'équipage sont rendus par le JS : si le select a disparu
           # du template, le filtre est mort sans qu'aucune erreur ne le dise.
           for id in f-crewed note-crewed ; do
@@ -117,6 +118,39 @@ jobs:
             || { echo "cartes de synthèse absentes des pages d'agence" ; exit 1 ; }
           grep -q 'Champ Agency de launchlog.tsv' _site/agences/*.html \
             || { echo "infobulle du code Agency absente des pages d'agence" ; exit 1 ; }
+          # Les pages de détail par site : même logique que lanceurs/agences.
+          test -d _site/sites || { echo "dossier _site/sites absent" ; exit 1 ; }
+          site_pages=$(ls _site/sites/site-*.html | wc -l)
+          test "$site_pages" -ge 20 \
+            || { echo "pages de site insuffisantes : $site_pages" ; exit 1 ; }
+          grep -q 'sites/site-' _site/classements/sites.html \
+            || { echo "liens vers les pages de site absents de classements/sites.html" ; exit 1 ; }
+          grep -q 'class="kpis"' _site/sites/*.html \
+            || { echo "cartes de synthèse absentes des pages de site" ; exit 1 ; }
+          grep -q 'Champ Launch_Site de launchlog.tsv' _site/sites/*.html \
+            || { echo "infobulle du code Launch_Site absente des pages de site" ; exit 1 ; }
+          # Les pages de détail par pays.
+          test -d _site/pays || { echo "dossier _site/pays absent" ; exit 1 ; }
+          country_pages=$(ls _site/pays/pays-*.html | wc -l)
+          test "$country_pages" -ge 10 \
+            || { echo "pages de pays insuffisantes : $country_pages" ; exit 1 ; }
+          grep -q 'pays/pays-' _site/classements/pays.html \
+            || { echo "liens vers les pages de pays absents de classements/pays.html" ; exit 1 ; }
+          grep -q 'class="kpis"' _site/pays/*.html \
+            || { echo "cartes de synthèse absentes des pages de pays" ; exit 1 ; }
+          grep -q 'Champ LVState de launchlog.tsv' _site/pays/*.html \
+            || { echo "infobulle du code LVState absente des pages de pays" ; exit 1 ; }
+          # Les pages de détail par famille de lanceurs.
+          test -d _site/familles || { echo "dossier _site/familles absent" ; exit 1 ; }
+          family_pages=$(ls _site/familles/famille-*.html | wc -l)
+          test "$family_pages" -ge 5 \
+            || { echo "pages de famille insuffisantes : $family_pages" ; exit 1 ; }
+          grep -q 'familles/famille-' _site/classements/familles.html \
+            || { echo "liens vers les pages de famille absents de classements/familles.html" ; exit 1 ; }
+          grep -q 'class="kpis"' _site/familles/*.html \
+            || { echo "cartes de synthèse absentes des pages de famille" ; exit 1 ; }
+          grep -q 'Champ LV_Family de lv.tsv' _site/familles/*.html \
+            || { echo "infobulle du code LV_Family absente des pages de famille" ; exit 1 ; }
           echo "--- poids ---"
           du -sh _site
           du -h _site/data/launches.json _site/data/charges-utiles.json
