@@ -170,10 +170,11 @@ def build_site_pages(
     root: str = "",
     launcher_slugs: dict[str, str] | None = None,
     agency_slugs: dict[str, str] | None = None,
-) -> list[str]:
+) -> tuple[list[dict], list[str]]:
     """Génère les pages de détail des sites de lancement.
 
-    Retourne la liste des slugs générés.
+    Retourne (pages, collisions) où pages est la liste des objets de stats
+    (avec slug) et collisions la liste des messages de collision.
     """
     from jinja2 import Environment, FileSystemLoader, select_autoescape
     from pathlib import Path
@@ -193,8 +194,6 @@ def build_site_pages(
 
     # Slugs avec résolution de collisions
     mapping, collisions = site_slugs(labels)
-    for collision in collisions:
-        print(f"::warning::slug de site en collision — {collision}")
 
     # Préparer l'environnement Jinja
     templates_dir = Path(__file__).resolve().parent.parent / "templates"
@@ -205,7 +204,7 @@ def build_site_pages(
         lstrip_blocks=True,
     )
 
-    slugs = []
+    pages = []
     for code, group in by_code.items():
         slug = mapping[code]
         stats = describe_site(launches, code, traducteur)
@@ -230,6 +229,6 @@ def build_site_pages(
             ),
             encoding="utf-8",
         )
-        slugs.append(slug)
+        pages.append(stats)
 
-    return slugs
+    return pages, collisions
