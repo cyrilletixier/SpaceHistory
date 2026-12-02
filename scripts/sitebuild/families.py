@@ -181,10 +181,11 @@ def build_family_pages(
     launcher_slugs: dict[str, str] | None = None,
     agency_slugs: dict[str, str] | None = None,
     site_slugs: dict[str, str] | None = None,
-) -> list[str]:
+) -> tuple[list[dict], list[str]]:
     """Génère les pages de détail des familles de lanceurs.
 
-    Retourne la liste des slugs générés.
+    Retourne (pages, collisions) où pages est la liste des objets de stats
+    (avec slug) et collisions la liste des messages de collision.
     """
     from jinja2 import Environment, FileSystemLoader, select_autoescape
     from pathlib import Path
@@ -198,8 +199,6 @@ def build_family_pages(
 
     # Slugs avec résolution de collisions
     mapping, collisions = family_slugs(list(by_family.keys()))
-    for collision in collisions:
-        print(f"::warning::slug de famille en collision — {collision}")
 
     # Préparer l'environnement Jinja
     templates_dir = Path(__file__).resolve().parent.parent / "templates"
@@ -210,7 +209,7 @@ def build_family_pages(
         lstrip_blocks=True,
     )
 
-    slugs = []
+    pages = []
     for family, group in by_family.items():
         slug = mapping[family]
         stats = describe_family(launches, family, traducteur)
@@ -238,6 +237,6 @@ def build_family_pages(
             ),
             encoding="utf-8",
         )
-        slugs.append(slug)
+        pages.append(stats)
 
-    return slugs
+    return pages, collisions
