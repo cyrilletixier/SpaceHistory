@@ -163,4 +163,37 @@ RANKINGS = [
                        "noms d'États viennent de <code>orgs.tsv</code> ; le code brut "
                        "s'affiche au survol.",
     },
+    {
+        "slug": "familles",
+        "nav": "Familles",
+        "title": "Les familles de lanceurs",
+        "sub": "Regroupement des variantes de lanceurs par famille (LV_Family du "
+               "GCAT) : tentatives, taux de réussite et variantes (LV_Type).",
+        "name_label": "Famille",
+        "order": "attempts",
+        "show_period": True,
+        "limit": 100,
+        "source_hint": "La famille vient de <code>lv.tsv</code> (champ LV_Family), table "
+                       "de référence du GCAT qui regroupe les variantes d'un même "
+                       "lanceur. Le nom affiché est celui du champ, sans traduction.",
+    },
 ]
+
+
+def family_slug(name: str) -> str:
+    """Slug d'URL d'un nom de famille : minuscules, séparateurs → tirets.
+
+    Les accents sont retirés (NFKD) et tout caractère hors `a-z0-9` sert de
+    séparateur : `R-7 (Sputnik)` → `r-7-sputnik`.
+    """
+    import unicodedata
+    ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789"
+    folded = unicodedata.normalize("NFKD", (name or "").strip())
+    folded = "".join(char for char in folded if not unicodedata.combining(char))
+    slug: list[str] = []
+    for char in folded.lower():
+        if char in ALPHABET:
+            slug.append(char)
+        elif slug and slug[-1] != "-":
+            slug.append("-")
+    return "".join(slug).strip("-")
