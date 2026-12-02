@@ -26,7 +26,7 @@ const fmt = new Intl.NumberFormat('fr-FR');
 
 const state = {
   q: '', yMin: null, yMax: null, launcher: '', site: '', destination: '',
-  crewed: '', status: '', sort: 'date', dir: -1, page: 1, pageSize: 50,
+  country: '', crewed: '', status: '', sort: 'date', dir: -1, page: 1, pageSize: 50,
 };
 
 let launches = [];
@@ -47,6 +47,7 @@ function sortValue(item, key) {
     case 'launcher': return (item.lv || '').toLowerCase();
     case 'site': return (item.s || '').toLowerCase();
     case 'agency': return (item.a || '').toLowerCase();
+    case 'country': return (item.c || '').toLowerCase();
     case 'objects': return item.o;
     case 'mass': return item.m || -1;
     case 'destination': return (item.dd || '').toLowerCase();
@@ -60,6 +61,7 @@ function matches(item) {
   if (state.yMin && (!item.y || item.y < state.yMin)) return false;
   if (state.yMax && (!item.y || item.y > state.yMax)) return false;
   if (state.site && item.s !== state.site) return false;
+  if (state.country && item.c !== state.country) return false;
   if (state.status && item.st !== state.status) return false;
   if (state.destination && !destinationsOf(item).includes(state.destination)) return false;
   if (state.crewed === '1' && !item.cr) return false;
@@ -289,6 +291,11 @@ function fillControls() {
   const select = $('f-site');
   for (const site of sites) select.append(new Option(site, site));
 
+  const countries = [...new Set(launches.map((item) => item.c).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'fr'));
+  const countrySelect = $('f-country');
+  for (const country of countries) countrySelect.append(new Option(country, country));
+
   const destinations = [...new Set(launches.flatMap(destinationsOf))]
     .sort((a, b) => a.localeCompare(b, 'fr'));
   const destinationSelect = $('f-destination');
@@ -328,6 +335,12 @@ function bind() {
     apply();
   });
 
+  $('f-country').addEventListener('change', (event) => {
+    state.country = event.target.value;
+    state.page = 1;
+    apply();
+  });
+
   $('f-destination').addEventListener('change', (event) => {
     state.destination = event.target.value;
     state.page = 1;
@@ -355,13 +368,14 @@ function bind() {
   $('f-reset').addEventListener('click', () => {
     Object.assign(state, {
       q: '', yMin: null, yMax: null, launcher: '', site: '', destination: '',
-      crewed: '', status: '', page: 1,
+      country: '', crewed: '', status: '', page: 1,
     });
     $('f-query').value = '';
     $('f-year-min').value = '';
     $('f-year-max').value = '';
     $('f-launcher').value = '';
     $('f-site').value = '';
+    $('f-country').value = '';
     $('f-destination').value = '';
     $('f-crewed').value = '';
     $('f-status').value = '';
