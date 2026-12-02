@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% block title %}Lancements — SpaceHistory{% endblock %}
-{% block description %}Les {{ stats.launches | int_fr }} tentatives de lancement orbital recensées depuis 1957, avec filtres par année, lanceur, site, statut et vol habité, masse en orbite et destination.{% endblock %}
+{% block description %}Les {{ stats.launches | int_fr }} tentatives de lancement orbital recensées depuis 1957, avec filtres par année, lanceur, site, pays, statut et vol habité, masse en orbite et destination.{% endblock %}
 {% block content %}
 
   <section class="wrap">
@@ -30,6 +30,10 @@
       <label class="field">
         <span>Site</span>
         <select id="f-site"><option value="">tous</option></select>
+      </label>
+      <label class="field">
+        <span>Pays</span>
+        <select id="f-country"><option value="">tous</option></select>
       </label>
       <label class="field">
         <span>Destination</span>
