@@ -1,0 +1,87 @@
+name: Preview site
+
+# Déploie un site de prévisualisation pour les branches feature/* et les PR
+# vers main. Cela permet de tester les modifications sans affecter le site
+# de production (publié via pages.yml sur main).
+#
+# Le workflow :
+#   1. Récupère les données GCAT fraîches (fetch_gcat.py)
+#   2. Construit le site pré-calculé (build_site.py)
+#   3. Publie sur GitHub Pages avec un URL de preview unique par run
+#
+# URL de preview disponible dans le résumé du workflow (onglet Actions).
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: preview-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build preview site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install build dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch GCAT data
+        run: python3 scripts/fetch_gcat.py --out data/gcat
+
+      - name: Build pre-computed site
+        run: python3 scripts/build_site.py --data data/gcat --out _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          retention-days: 1
+
+  deploy:
+    name: Deploy preview
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Summary
+        if: always()
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          TRIGGER: ${{ github.event_name }}
+          REF: ${{ github.ref_name }}
+        run: |
+          echo '### Preview GitHub Pages' >> "$GITHUB_STEP_SUMMARY"
+          echo "- URL : $PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Déclencheur : \`$TRIGGER\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Référence : \`$REF\`" >> "$GITHUB_STEP_SUMMARY"
