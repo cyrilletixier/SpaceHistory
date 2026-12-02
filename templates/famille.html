@@ -1,0 +1,160 @@
+{% extends "layout.html" %}
+{% block title %}{{ family.name }} — SpaceHistory{% endblock %}
+{% block description %}{{ family.name }} : {{ family.attempts | int_fr }} tentatives de lancement orbital{% if family.first_year %} de {{ family.first_year }} à {{ family.last_year }}{% endif %}, taux de réussite {{ family.rate | pct }} d'après le GCAT.{% endblock %}
+{% block content %}
+
+  <section class="wrap">
+    <div class="page-head">
+      <p class="kicker">Famille de lanceurs · <span class="mono">LV_Family</span> du GCAT</p>
+      <h1 class="page-title">{{ family.name }}</h1>
+      <p class="page-sub">
+        {% if family.first_year %}
+        En service de {{ family.first_year }} à {{ family.last_year }} —
+        {% endif %}
+        {{ family.attempts | int_fr }} tentative(s) de lancement orbital recensée(s)
+        dans <code>launchlog.tsv</code>.
+      </p>
+      <ul class="head-facts">
+        <li>
+          <span class="dim">Code GCAT</span>
+          <span class="pill" title="Champ LV_Family de lv.tsv : {{ family.code }}">{{ family.code }}</span>
+        </li>
+        <li><span class="dim">Premier vol</span> <b class="mono">{{ family.first_date }}</b></li>
+        <li><span class="dim">Dernier vol</span> <b class="mono">{{ family.last_date }}</b></li>
+        <li><a class="name-link" href="{{ root }}classements/familles.html">Toutes les familles →</a></li>
+      </ul>
+    </div>
+
+    <div class="kpis" style="margin-top:clamp(22px,3vw,34px)">
+      <div class="kpi">
+        <span class="kpi-label">Tirs orbitaux</span>
+        <strong class="kpi-value">{{ family.attempts | int_fr }}</strong>
+        <span class="kpi-note">échecs compris, un tir = un <span class="mono">Launch_Tag</span></span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Taux de réussite</span>
+        <strong class="kpi-value">{{ family.rate | pct }}</strong>
+        <span class="kpi-note">{{ family.successes | int_fr }} succès sur {{ (family.successes + family.failures) | int_fr }} issues connues</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Objets lancés</span>
+        <strong class="kpi-value">{{ family.objects | int_fr }}</strong>
+        <span class="kpi-note">toutes pièces confondues, débris compris</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Masse maximale</span>
+        <strong class="kpi-value">{{ family.max_mass | mass }}</strong>
+        <span class="kpi-note">
+          {% if family.max_mass_tag %}
+          charges utiles connues du vol {{ family.max_mass_tag }}
+          {% else %}
+          aucune masse connue au catalogue
+          {% endif %}
+        </span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Caractéristiques</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">dérivées des tirs</span>
+    </div>
+    <div class="kpis kpi-compact">
+      <div class="kpi">
+        <span class="kpi-label">Premier vol</span>
+        <strong class="kpi-value">{{ family.first_date }}</strong>
+        <span class="kpi-note">{{ family.first_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Dernier vol</span>
+        <strong class="kpi-value">{{ family.last_date }}</strong>
+        <span class="kpi-note">{{ family.last_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Succès / échecs</span>
+        <strong class="kpi-value">{{ family.successes | int_fr }} / {{ family.failures | int_fr }}</strong>
+        <span class="kpi-note">
+          {% if family.unknown %}
+          + {{ family.unknown | int_fr }} indéterminé(s), exclus du taux
+          {% else %}
+          aucune issue indéterminée
+          {% endif %}
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Variantes (LV_Type)</span>
+        <strong class="kpi-value">{{ family.variants | length }}</strong>
+        <span class="kpi-note">
+          {% for variant in family.variants[:3] %}
+          {{ variant.name }} ({{ variant.count }}){% if not loop.last %}, {% endif %}
+          {% endfor %}
+          {% if family.variants | length > 3 %}…{% endif %}
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Site le plus utilisé</span>
+        <strong class="kpi-value">
+          {% if family.top_site_slug %}
+          <a class="name-link" href="{{ root }}sites/site-{{ family.top_site_slug }}.html">{{ family.top_site }}</a>
+          {% else %}
+          {{ family.top_site or '—' }}
+          {% endif %}
+        </strong>
+        <span class="kpi-note">{{ family.top_site_count | int_fr }} tir(s)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Agence la plus active</span>
+        <strong class="kpi-value">
+          {% if family.top_agency_slug %}
+          <a class="name-link" href="{{ root }}agences/agence-{{ family.top_agency_slug }}.html">{{ family.top_agency }}</a>
+          {% else %}
+          {{ family.top_agency or '—' }}
+          {% endif %}
+        </strong>
+        <span class="kpi-note">{{ family.top_agency_count | int_fr }} tir(s)</span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Variantes de la famille (LV_Type)</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">du plus utilisé au moins utilisé</span>
+    </div>
+
+    <div class="table-wrap tall">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Variante</th>
+            <th class="num">Tentatives</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for variant in family.variants %}
+          <tr>
+            <td>
+              {% if variant.slug %}
+              <a class="name-link" href="{{ root }}lanceurs/fusee-{{ variant.slug }}.html">{{ variant.name }}</a>
+              {% else %}
+              {{ variant.name }}
+              {% endif %}
+            </td>
+            <td class="num">{{ variant.count | int_fr }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      Les tirs sont regroupés sur le champ <code>LV_Family</code> du fichier <code>lv.tsv</code>
+      du GCAT : ce regroupement rassemble les variantes d'un même lanceur (ex: les versions
+      Soyouz-U, Soyouz-FG, Soyouz-2.1a appartiennent à la famille "Soyouz"). Le GCAT ne
+      fournit pas de table de libellés pour les familles : le nom affiché est celui du champ,
+      et le code en infobulle le rappelle.
+      Le taux de réussite exclut du dénominateur les tirs au statut indéterminé
+      (<code>NS</code>, <code>NF</code>, <code>XS</code>) ; la « masse maximale » est la plus
+      lourde somme de charges utiles <em>connues</em> mise en orbite par un seul tir, une
+      masse inconnue restant une absence et non un zéro.
+    </p>
+  </section>
+
+{% endblock %}
