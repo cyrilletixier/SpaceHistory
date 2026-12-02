@@ -1,0 +1,123 @@
+{% extends "layout.html" %}
+{% block title %}{{ site.name }} — SpaceHistory{% endblock %}
+{% block description %}{{ site.name }} : {{ site.attempts | int_fr }} tentatives de lancement orbital{% if site.first_year %} de {{ site.first_year }} à {{ site.last_year }}{% endif %}, taux de réussite {{ site.rate | pct }} d'après le GCAT.{% endblock %}
+{% block content %}
+
+  <section class="wrap">
+    <div class="page-head">
+      <p class="kicker">Site de lancement · <span class="mono">Launch_Site</span> du GCAT</p>
+      <h1 class="page-title">{{ site.name }}</h1>
+      <p class="page-sub">
+        {% if site.first_year %}
+        En service de {{ site.first_year }} à {{ site.last_year }} —
+        {% endif %}
+        {{ site.attempts | int_fr }} tentative(s) de lancement orbital recensée(s)
+        dans <code>launchlog.tsv</code>.
+      </p>
+      <ul class="head-facts">
+        <li>
+          <span class="dim">Code GCAT</span>
+          <span class="pill" title="Champ Launch_Site de launchlog.tsv : {{ site.code }}{% if site.detail %} — {{ site.detail }} (sites.tsv){% endif %}">{{ site.code }}</span>
+        </li>
+        <li><span class="dim">Premier vol</span> <b class="mono">{{ site.first_date }}</b></li>
+        <li><span class="dim">Dernier vol</span> <b class="mono">{{ site.last_date }}</b></li>
+        <li><a class="name-link" href="{{ root }}classements/sites.html">Tous les sites →</a></li>
+      </ul>
+    </div>
+
+    <div class="kpis" style="margin-top:clamp(22px,3vw,34px)">
+      <div class="kpi">
+        <span class="kpi-label">Tirs orbitaux</span>
+        <strong class="kpi-value">{{ site.attempts | int_fr }}</strong>
+        <span class="kpi-note">échecs compris, un tir = un <span class="mono">Launch_Tag</span></span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Taux de réussite</span>
+        <strong class="kpi-value">{{ site.rate | pct }}</strong>
+        <span class="kpi-note">{{ site.successes | int_fr }} succès sur {{ (site.successes + site.failures) | int_fr }} issues connues</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Objets lancés</span>
+        <strong class="kpi-value">{{ site.objects | int_fr }}</strong>
+        <span class="kpi-note">toutes pièces confondues, débris compris</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Masse maximale</span>
+        <strong class="kpi-value">{{ site.max_mass | mass }}</strong>
+        <span class="kpi-note">
+          {% if site.max_mass_tag %}
+          charges utiles connues du vol {{ site.max_mass_tag }}
+          {% else %}
+          aucune masse connue au catalogue
+          {% endif %}
+        </span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Caractéristiques</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">dérivées des tirs</span>
+    </div>
+    <div class="kpis kpi-compact">
+      <div class="kpi">
+        <span class="kpi-label">Premier vol</span>
+        <strong class="kpi-value">{{ site.first_date }}</strong>
+        <span class="kpi-note">{{ site.first_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Dernier vol</span>
+        <strong class="kpi-value">{{ site.last_date }}</strong>
+        <span class="kpi-note">{{ site.last_tag }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Succès / échecs</span>
+        <strong class="kpi-value">{{ site.successes | int_fr }} / {{ site.failures | int_fr }}</strong>
+        <span class="kpi-note">
+          {% if site.unknown %}
+          + {{ site.unknown | int_fr }} indéterminé(s), exclus du taux
+          {% else %}
+          aucune issue indéterminée
+          {% endif %}
+        </span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Lanceur le plus utilisé</span>
+        <strong class="kpi-value">
+          {% if site.top_launcher_slug %}
+          <a class="name-link" href="{{ root }}lanceurs/fusee-{{ site.top_launcher_slug }}.html">{{ site.top_launcher }}</a>
+          {% else %}
+          {{ site.top_launcher or '—' }}
+          {% endif %}
+        </strong>
+        <span class="kpi-note">{{ site.top_launcher_count | int_fr }} tir(s)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Agence la plus active</span>
+        <strong class="kpi-value">
+          {% if site.top_agency_slug %}
+          <a class="name-link" href="{{ root }}agences/agence-{{ site.top_agency_slug }}.html">{{ site.top_agency }}</a>
+          {% else %}
+          {{ site.top_agency or '—' }}
+          {% endif %}
+        </strong>
+        <span class="kpi-note">{{ site.top_agency_count | int_fr }} tir(s)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Destination la plus fréquente</span>
+        <strong class="kpi-value">{{ site.top_destination or '—' }}</strong>
+        <span class="kpi-note">{{ site.top_destination_count | int_fr }} vol(s)</span>
+      </div>
+    </div>
+
+    <p class="note">
+      Les tirs sont regroupés sur le champ <code>Launch_Site</code> à l'identique : c'est le
+      découpage du GCAT. Les noms viennent de <code>sites.tsv</code>, la table de référence
+      du GCAT ; le nom complet du catalogue et le code brut sont rappelés au survol.
+      Le taux de réussite exclut du dénominateur les tirs au statut indéterminé
+      (<code>NS</code>, <code>NF</code>, <code>XS</code>) ; la « masse maximale » est la plus
+      lourde somme de charges utiles <em>connues</em> mise en orbite par un seul tir, une
+      masse inconnue restant une absence et non un zéro.
+    </p>
+  </section>
+
+{% endblock %}
