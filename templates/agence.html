@@ -117,6 +117,7 @@
         <thead>
           <tr>
             <th>Lanceur</th>
+            <th>Pays</th>
             <th class="num">Tentatives</th>
             <th class="num">Succès</th>
             <th class="num">Échecs</th>
@@ -134,6 +135,15 @@
               <a class="name-link" href="{{ root }}lanceurs/fusee-{{ rocket.slug }}.html">{{ rocket.name }}</a>
               {% else %}
               {{ rocket.name }}
+              {% endif %}
+            </td>
+            <td>
+              {% if rocket.country_slug %}
+              <a class="name-link" href="{{ root }}classements/pays/{{ rocket.country_slug }}.html">{{ rocket.country }}</a>
+              {% elif rocket.country %}
+              {{ rocket.country }}
+              {% else %}
+              —
               {% endif %}
             </td>
             <td class="num">{{ rocket.attempts | int_fr }}</td>
