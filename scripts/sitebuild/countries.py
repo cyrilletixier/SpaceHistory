@@ -105,6 +105,18 @@ def _nearest_orbit(counter: Counter) -> tuple[str, int]:
     return label, count
 
 
+def _top_items(counter: Counter, codes: dict[str, str], limit: int = 10) -> list[dict]:
+    """Retourne les N éléments les plus fréquents avec leur code et décompte."""
+    result = []
+    for label, count in counter.most_common(limit):
+        result.append({
+            "name": label,
+            "code": codes.get(label, ""),
+            "count": count,
+        })
+    return result
+
+
 def describe_country(
     launches: list[dict], country_code: str, slug: str, translator: Translator
 ) -> dict:
@@ -152,6 +164,11 @@ def describe_country(
     top_agency, top_agency_count = _most_common(agencies)
     top_destination, top_destination_count = _nearest_orbit(destinations)
 
+    # Top N pour les tableaux
+    top_launchers = _top_items(launchers, launcher_codes)
+    top_sites = _top_items(sites, site_codes)
+    top_agencies = _top_items(agencies, agency_codes)
+
     return {
         "code": country_code,
         "name": translator.state(country_code) or country_code,
@@ -184,6 +201,9 @@ def describe_country(
         "top_agency_count": top_agency_count,
         "top_destination": top_destination,
         "top_destination_count": top_destination_count,
+        "top_launchers": top_launchers,
+        "top_sites": top_sites,
+        "top_agencies": top_agencies,
         "rows": list(reversed(ordered)),
     }
 
