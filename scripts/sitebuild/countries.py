@@ -184,10 +184,11 @@ def build_country_pages(
     launcher_slugs: dict[str, str] | None = None,
     agency_slugs: dict[str, str] | None = None,
     site_slugs: dict[str, str] | None = None,
-) -> list[str]:
+) -> tuple[list[dict], list[str]]:
     """Génère les pages de détail des pays.
 
-    Retourne la liste des slugs générés.
+    Retourne (pages, collisions) où pages est la liste des objets de stats
+    (avec slug) et collisions la liste des messages de collision.
     """
     from jinja2 import Environment, FileSystemLoader, select_autoescape
     from pathlib import Path
@@ -207,8 +208,6 @@ def build_country_pages(
 
     # Slugs avec résolution de collisions
     mapping, collisions = country_slugs(labels)
-    for collision in collisions:
-        print(f"::warning::slug de pays en collision — {collision}")
 
     # Préparer l'environnement Jinja
     templates_dir = Path(__file__).resolve().parent.parent / "templates"
@@ -219,7 +218,7 @@ def build_country_pages(
         lstrip_blocks=True,
     )
 
-    slugs = []
+    pages = []
     for code, group in by_code.items():
         slug = mapping[code]
         stats = describe_country(launches, code, traducteur)
@@ -246,6 +245,6 @@ def build_country_pages(
             ),
             encoding="utf-8",
         )
-        slugs.append(slug)
+        pages.append(stats)
 
-    return slugs
+    return pages, collisions
