@@ -122,6 +122,12 @@ def describe_rocket(name: str, slug: str, group: list[dict]) -> dict:
     failures = statuses.get("échec", 0)
     known = successes + failures
 
+    # Pays du lanceur : pays le plus fréquent parmi ses tirs.
+    countries = Counter(item["country"] for item in group if item.get("country"))
+    country_codes = Counter(item["country_code"] for item in group if item.get("country_code"))
+    top_country, _ = _most_common(countries)
+    top_country_code, _ = _most_common(country_codes)
+
     return {
         "name": name,
         "slug": slug,
@@ -135,6 +141,9 @@ def describe_rocket(name: str, slug: str, group: list[dict]) -> dict:
         "first_tag": ordered[0]["tag"],
         "last_date": ordered[-1]["date"],
         "last_tag": ordered[-1]["tag"],
+        "country": top_country,
+        "country_code": top_country_code,
+        "country_slug": agency_slug(top_country) if top_country else "",
     }
 
 
