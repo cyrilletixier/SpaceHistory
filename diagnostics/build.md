@@ -3,15 +3,49 @@
 Exécution de `scripts/build_site.py` sur les données du dépôt.
 
 ```
-statuts : succès 6927, échec 508, inconnu 26
-codes Launch_Code : 25 valeurs distinctes — OS=30505, OF=937, DS=446, OF40=117, OS89=73, OS95=52, OS75=46, OS85=19, NS=13, XS=11, OF50=6, OF25=6, OS80=6, OS66=3, OF45=3, OF44=2, OF20=2, OS65=2, NF=2, DS75=2, OF70=1, OS60=1, OS90=1, OF60=1, OF30=1
-codes LVState : 20 valeurs distinctes — US=21037, SU=4029, CN=2417, RU=2093, F=1260, IN=593, J=336, NZ=291, I-ESA=68, KR=54, IR=24, IL=13, I=12, KP=9, D=7, I-ELDO=5, CYM=4, UK=3, BR=2, AU=1
+::warning::slug de lanceur en collision — Antares 230+ → antares-230-2 (collision sur « antares-230 »)
+::warning::slug de lanceur en collision — Ariane 5ECA+ → ariane-5eca-2 (collision sur « ariane-5eca »)
+::warning::slug de lanceur en collision — Ariane 5G+ → ariane-5g-2 (collision sur « ariane-5g »)
+::warning::slug de lanceur en collision — Minotaur IV+ → minotaur-iv-2 (collision sur « minotaur-iv »)
+::warning::slug d'agence en collision — KVR [KVR?] → kvr-2 (collision sur « kvr »)
+::warning::slug d'agence en collision — Rocket Lab [RLABU] → rocket-lab-2 (collision sur « rocket-lab »)
+::warning::slug d'agence en collision — SeaLaunch [SEALP] → sealaunch-2 (collision sur « sealaunch »)
+::warning::slug d'agence en collision — ULA [ULAL] → ula-2 (collision sur « ula »)
+::warning::slug d'agence en collision — USAF SSD [AFSSD2] → usaf-ssd-2 (collision sur « usaf-ssd »)
+::warning::agence(s) sans libellé dans orgs.tsv, affichée(s) sous leur code — RVSN, UNKS, CALT, SAST, GSFC, SAMSO, ISRO, KVR, VVKO, MDSSC
+statuts : succès 6936, échec 508, inconnu 26
+pages de lanceur : 446
+pages d'agence : 136
+codes Launch_Code : 25 valeurs distinctes — OS=30566, OF=937, DS=446, OF40=117, OS89=73, OS95=52, OS75=46, OS85=19, NS=13, XS=11, OF50=6, OF25=6, OS80=6, OS66=3, OF45=3, OF44=2, OF20=2, OS65=2, NF=2, DS75=2, OF70=1, OS60=1, OS90=1, OF60=1, OF30=1
+codes LVState : 20 valeurs distinctes — US=21051, SU=4029, CN=2426, RU=2094, F=1296, IN=593, J=336, NZ=292, I-ESA=68, KR=54, IR=24, IL=13, I=12, KP=9, D=7, I-ELDO=5, CYM=4, UK=3, BR=2, AU=1
 destinations (28787 charges utiles) : LEO=25220, GEO=1356, SO=529, MEO=482, ATM=399, HEO=334, Interplanétaire=136, CLO=127, GTO=88, VHEO=67, DSO=37, TA=7
 orbites hors familles connues (8) : SO=529, ATM=399, CLO=127, GTO=88, VHEO=67, DSO=37, TA=7, -=5
+statuts des charges utiles : en orbite=19061, rentré=6698, posé=1075, échec=935, rattaché=630, espace lointain=328, détruit=59, REL=1
+codes Status hors familles connues (1) : REL=1
+masses corrigées : 0 charge(s) utile(s)
+::warning::corrections de masse sans charge utile correspondante (22/22) : Gemini 10, Gemini 11, Gemini 12, Gemini 3, Gemini 4, Gemini 5, Gemini 6A, Gemini 7 — nom renommé dans satcat.tsv ? clé à corriger ?
+vols habités précoces sans correction de masse (18) : Gemini III, Gemini IV, Gemini IX-A, Gemini V, Gemini VI-A, Gemini VII, Gemini VIII, Gemini X
 vols habités : 364 — 1960s=35, 1970s=34, 1980s=60, 1990s=85, 2000s=58, 2010s=48, 2020s=44
 vols habités en échec : 4 — 1975-F02, 1983-F02, 1986-F01, 2018-F01
 libellés sites : 712 entrées ; non résolus : aucun
 libellés organisations : 4088 entrées ; non résolus : 6 code(s) — 10ADS=22, 3SLS=16, 2SLS=10, 4SLS=6, 21AT=6, 19SOG=1
+::warning::slug de site en collision — Baykonur [NIIP-5] → baykonur-2 (collision sur « baykonur »)
+::warning::slug de site en collision — Canaveral [SPFLA] → canaveral-2 (collision sur « canaveral »)
+::warning::slug de site en collision — Kapustin Yar [GTsP-4] → kapustin-yar-2 (collision sur « kapustin-yar »)
+::warning::slug de site en collision — Kodiak [PSCA] → kodiak-2 (collision sur « kodiak »)
+::warning::slug de site en collision — Plesetsk [GNIIP] → plesetsk-2 (collision sur « plesetsk »)
+::warning::slug de site en collision — Plesetsk [GNIIPV] → plesetsk-3 (collision sur « plesetsk »)
+::warning::slug de site en collision — Plesetsk [NIIP-53] → plesetsk-4 (collision sur « plesetsk »)
+::warning::slug de site en collision — Sriharikota [SHAR] → sriharikota-2 (collision sur « sriharikota »)
+::warning::slug de site en collision — Taiyuan [TYSC?] → taiyuan-2 (collision sur « taiyuan »)
+::warning::slug de site en collision — Tonghae [TONGH] → tonghae-2 (collision sur « tonghae »)
+::warning::slug de site en collision — Vandenberg [VS] → vandenberg-2 (collision sur « vandenberg »)
+::warning::slug de site en collision — Vandenberg [VSFB] → vandenberg-3 (collision sur « vandenberg »)
+::warning::slug de site en collision — Vandenberg [VSFBS] → vandenberg-4 (collision sur « vandenberg »)
+::warning::slug de site en collision — Wallops I [WIMB] → wallops-i-2 (collision sur « wallops-i »)
+pages de site : 76
+pages de pays : 20
+pages de famille : 0
 libellés sites (10 premiers) :
   Plesetsk — 53-y Nauchno-Issledovatelskiy Ispitatelniy Poligon, · GNIIP, VKS section, Plesetsk, Rossiya · GNIIP, Plesetsk, Rossiya [GIK-1, GNIIP, GNIIPV, NIIP-53]
   Baykonur — NIIP-5, Baykonur, Kazakstan · GIK-5, Baykonur, Kazakstan [GIK-5, NIIP-5]
@@ -45,25 +79,27 @@ libellés pays (10 premiers) :
   New Zealand — New Zealand [NZ]
   Iran — Jomhuri-ye Eslami-ye Iran [IR]
   ESA — European Space Agency [I-ESA]
-7461 lancements, 32258 objets, 11 page(s)
-_site/ : 5738 Ko ; explorateur : 1977 Ko ; charges utiles : 3453 Ko
+libellés familles (10 premiers) :
+7470 lancements, 32319 objets, 690 page(s) dont 446 page(s) de lanceur et 136 page(s) d'agence, 76 page(s) de site, 20 page(s) de pays, 0 page(s) de famille
+_site/ : 28623 Ko ; explorateur : 2576 Ko ; charges utiles : 4843 Ko
 ```
 
 ## Poids des sorties
 
 ```
-5.7M	_site
-2.0M	_site/data/launches.json
+30M	_site
+2.6M	_site/data/launches.json
 80K	_site/classements/agences.html
 28K	_site/classements/annees.html
 8.0K	_site/classements/decennies.html
+4.0K	_site/classements/familles.html
 8.0K	_site/classements/index.html
-76K	_site/classements/lanceurs.html
-12K	_site/classements/pays.html
+92K	_site/classements/lanceurs.html
+16K	_site/classements/pays.html
 32K	_site/classements/sites.html
 20K	_site/assets/css
 8.0K	_site/assets/img
-28K	_site/assets/js
+36K	_site/assets/js
 ```
 
 ## Quelques lignes des classements
@@ -88,24 +124,24 @@ _site/ : 5738 Ko ; explorateur : 1977 Ko ; charges utiles : 3453 Ko
  
  Baykonur
  
- 1 564 
+ 1 565 
  21,0 % 
- 1 435 
+ 1 436 
  123 
  92,1 % 
- 2 495 
+ 2 496 
  1957–2026 
  
  
  
  Canaveral
  
- 1 112 
+ 1 113 
  14,9 % 
- 1 032 
+ 1 033 
  78 
  93,0 % 
- 9 249 
+ 9 250 
  1957–2026 
  
  
@@ -119,7 +155,7 @@ _site/ : 5738 Ko ; explorateur : 1977 Ko ; charges utiles : 3453 Ko
  
  
  
- RVSN
+ RVSN 
  Rakentiye Voiska Strategicheskogo Naznacheniye 
  
  1 538 
@@ -132,7 +168,7 @@ _site/ : 5738 Ko ; explorateur : 1977 Ko ; charges utiles : 3453 Ko
  
  
  
- UNKS
+ UNKS 
  Upravleniye Nachalnika Kosmicheskikh Sredstv 
  
  906 
@@ -147,12 +183,12 @@ _site/ : 5738 Ko ; explorateur : 1977 Ko ; charges utiles : 3453 Ko
  
  SpaceX
  
- 737 
+ 739 
  9,9 % 
- 727 
+ 729 
  7 
  99,0 % 
- 16 658 
+ 16 672 
  2006–2026 
  
  
@@ -166,12 +202,12 @@ _site/ : 5738 Ko ; explorateur : 1977 Ko ; charges utiles : 3453 Ko
  
  USA
  
- 2 493 
+ 2 495 
  33,4 % 
- 2 304 
+ 2 306 
  175 
  92,9 % 
- 21 037 
+ 21 051 
  1957–2026 
  
  
@@ -190,12 +226,12 @@ _site/ : 5738 Ko ; explorateur : 1977 Ko ; charges utiles : 3453 Ko
  
  Rossiya
  
- 902 
+ 903 
  12,1 % 
- 859 
+ 860 
  41 
  95,4 % 
- 2 093 
+ 2 094 
  1992–2026 
  
  
