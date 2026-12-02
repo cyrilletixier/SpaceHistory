@@ -36,10 +36,11 @@ FILES: list[tuple[str, str]] = [
     ("cat/ftocat.tsv", "Catalogue des échecs de mise en orbite"),
     ("cat/deepcat.tsv", "Catalogue de l'espace lointain"),
     # Tables de référence : elles traduisent les codes employés par le reste du
-    # catalogue (agences, sites, pas de tir) en noms lisibles.
+    # catalogue (agences, sites, pas de tir, familles de lanceurs) en noms lisibles.
     ("tables/orgs.tsv", "Organisations : code d'agence ou de propriétaire → nom"),
     ("tables/sites.tsv", "Sites de lancement : code → nom et coordonnées"),
     ("tables/lp.tsv", "Pas de tir : code → nom et site de rattachement"),
+    ("tables/lv.tsv", "Familles de lanceurs : LV_Type → LV_Family"),
 ]
 
 USER_AGENT = "SpaceHistory-gcat-fetcher/1.0 (+https://github.com/cyrilletixier/SpaceHistory)"
