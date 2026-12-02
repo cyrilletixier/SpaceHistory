@@ -28,6 +28,8 @@ complète de ceux-ci (voir `sitebuild/launchers.py`). Les agences suivent la
 même logique, groupée par code `Agency` : `agences/agence-<slug>.html` donne
 leurs caractéristiques et le tableau de leurs lanceurs, avec le libellé
 traduit par `orgs.tsv` et le code brut en infobulle (`sitebuild/agencies.py`).
+Les sites de lancement suivent la même logique : `sites/site-<slug>.html`
+donne leurs caractéristiques et la liste de leurs tirs (`sitebuild/sites.py`).
 
 Aucune donnée n'est envoyée sur le réseau : le script lit data/gcat/*.tsv.
 """
@@ -63,6 +65,7 @@ from sitebuild.reports import (
     report_orbits,
     report_payload_status,
 )
+from sitebuild.sites import build_site_pages
 from sitebuild.stats import (
     aggregate,
     build_highlights,
@@ -267,6 +270,10 @@ def main() -> int:
             agency=agency, **base,
         )
 
+    # Pages de détail : sites
+    site_slugs = build_site_pages(launches, translator, out_dir / "sites", root="..")
+    print(f"pages de site : {len(site_slugs)}")
+
     # Explorateur : une entrée par lancement, colonnes utiles seulement.
     # `s` et `a` portent les libellés, `sc` et `ac` les codes GCAT d'origine.
     # `lv` est le libellé du lanceur et `lvs` le slug de sa page de détail ;
@@ -362,6 +369,7 @@ def main() -> int:
     pages += [f"classements/{ranking['slug']}.html" for ranking in RANKINGS]
     pages += [f"lanceurs/fusee-{rocket['slug']}.html" for rocket in rockets]
     pages += [f"agences/agence-{agency['slug']}.html" for agency in agencies]
+    pages += [f"sites/site-{slug}.html" for slug in site_slugs]
     urls = "".join(f"  <url><loc>{SITE_URL}/{page}</loc></url>\n" for page in pages)
     (out_dir / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -376,7 +384,7 @@ def main() -> int:
     print(
         f"{stats['launches']} lancements, {stats['objects']} objets, "
         f"{len(pages)} page(s) dont {len(rockets)} page(s) de lanceur "
-        f"et {len(agencies)} page(s) d'agence"
+        f"et {len(agencies)} page(s) d'agence et {len(site_slugs)} page(s) de site"
     )
     print(
         f"_site/ : {size / 1024:.0f} Ko ; explorateur : {json_size / 1024:.0f} Ko ; "
