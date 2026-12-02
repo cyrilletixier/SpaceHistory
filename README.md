@@ -300,7 +300,7 @@ millésime courant — a sa page de détail, `agences/agence-<slug>.html`, rendu
   charges utiles ne pèse pas sept fois ;
 - **tableau des lanceurs** : un regroupement par `LV_Type` à l'identique, repris des pages de
   lanceur (mêmes slugs, donc mêmes tirs comptés), avec tentatives, succès, échecs, taux,
-  objets et premier / dernier vol. Chaque nom mène à la page du lanceur.
+  objets et premier / dernier vol. Chaque nom mène à la page du lanceur. **Le tableau inclut maintenant une colonne "Pays" montrant le pays de chaque lanceur.**
 
 Le classement `classements/agences.html` et la colonne « Agence » de l'explorateur renvoient
 vers ces pages ; `launches.json` porte pour cela le champ `ags` (slug de l'agence) à côté de
@@ -527,3 +527,5 @@ Les règles détaillées, la couverture des tables de référence et les sources
   > McDowell, J., 2020: General Catalog of Artificial Space Objects,
   > <https://planet4589.org/space/gcat>
 - **Code** du dépôt : libre d'usage et de modification dans le cadre de ce projet.
+
+<!-- Test build trigger for country/family verification -->
