@@ -42,8 +42,12 @@ Conséquences directes :
 | `classements/sites.html` | bases de tir les plus actives |
 | `classements/agences.html` | agences et opérateurs de lancement |
 | `classements/pays.html` | pays de l'engin porteur (`LVState`) |
+| `classements/familles.html` | familles de lanceurs (`LV_Family`) |
 | `lanceurs/fusee-<slug>.html` | page d'un lanceur : caractéristiques dérivées et liste de ses tirs |
 | `agences/agence-<slug>.html` | page d'une agence : caractéristiques dérivées et tableau de ses lanceurs |
+| `sites/site-<slug>.html` | page d'un site de lancement : caractéristiques dérivées |
+| `pays/pays-<slug>.html` | page d'un pays : caractéristiques dérivées |
+| `familles/famille-<slug>.html` | page d'une famille de lanceurs : variantes et caractéristiques |
 | `objets.html` | objets mis en orbite par décennie et par propriétaire |
 | `sitemap.xml`, `robots.txt` | générés au build |
 
@@ -94,6 +98,7 @@ Le build échoue explicitement si `data/gcat/launchlog.tsv` est absent.
 | `sites.tsv` | `tables/` | **référence** : code de site → nom, coordonnées | libellés des sites |
 | `orgs.tsv` | `tables/` | **référence** : code d'organisation ou d'État → nom | libellés des agences, des pays, des propriétaires |
 | `lp.tsv` | `tables/` | **référence** : code de pas de tir → nom et site de rattachement | — (à venir) |
+| `lv.tsv` | `tables/` | **référence** : `LV_Type` → `LV_Family` | regroupement par famille de lanceurs |
 | `MANIFEST.json` | généré | URL, taille, nombre de lignes, SHA-256 et date de récupération de chaque fichier | date de synchro affichée |
 
 Format commun : un bloc de commentaires préfixé `#`, puis une ligne d'en-tête tabulée,
@@ -307,6 +312,43 @@ de page unique : elle reste du texte simple plutôt qu'un lien vers l'une d'elle
 doit exister avec au moins 50 pages, chaque `ags` du JSON doit désigner une page rendue, et
 les pages doivent réellement porter leurs cartes de synthèse et l'infobulle du code `Agency`.
 
+### Pages de site de lancement
+
+Chaque code de site du GCAT — le champ `Launch_Site` de `launchlog.tsv` — a sa page de
+détail, `sites/site-<slug>.html`, rendue au build par `scripts/sitebuild/sites.py` :
+
+- **regroupement par code** : même logique que pour les agences, aucune fusion ;
+- **libellé** : traduction par `sites.tsv` (`Translator.site`), code brut en infobulle ;
+- **slug** : même règle, collisions résolues par suffixe numérique ;
+- **synthèse** : tentatives, taux, objets, masse maximale, lanceur/agence/destination les plus fréquents.
+
+Le classement `classements/sites.html` renvoie vers ces pages.
+
+### Pages de pays
+
+Chaque code de pays du GCAT — le champ `LVState` de `launchlog.tsv` — a sa page de
+détail, `pays/pays-<slug>.html`, rendue au build par `scripts/sitebuild/countries.py` :
+
+- **regroupement par code** : `LVState` (pays de l'engin porteur), distinct de `SatState` ;
+- **libellé** : traduction par `orgs.tsv` (`Translator.state`), code brut en infobulle ;
+- **slug** : même règle, collisions résolues par suffixe numérique ;
+- **synthèse** : tentatives, taux, objets, masse maximale, site/lanceur/agence/destination les plus fréquents.
+
+Le classement `classements/pays.html` renvoie vers ces pages.
+
+### Pages de famille de lanceurs
+
+Chaque valeur distincte de `LV_Family` (table `lv.tsv` du GCAT) a sa page de
+détail, `familles/famille-<slug>.html`, rendue au build par `scripts/sitebuild/families.py` :
+
+- **regroupement par famille** : rassemble les variantes d'un même lanceur (ex: toutes les versions Soyouz) ;
+- **libellé** : nom du champ `LV_Family`, sans traduction (le GCAT n'en fournit pas) ;
+- **slug** : même règle, collisions résolues par suffixe numérique ;
+- **synthèse** : tentatives, taux, objets, masse maximale, variantes (`LV_Type` avec leur compte), site/agence/destination les plus fréquents.
+- **tableau des variantes** : liste des `LV_Type` de la famille avec leur nombre de vols, liens vers les pages de lanceur.
+
+Le classement `classements/familles.html` renvoie vers ces pages.
+
 ### Correction des vaisseaux habités précoces
 
 Pour les 22 premiers vaisseaux habités, le champ `Mass` du GCAT ne donne pas la masse du
@@ -378,6 +420,9 @@ Les règles détaillées, la couverture des tables de référence et les sources
 │   ├── charges-utiles.html     # catalogue des charges utiles
 │   ├── fusee.html              # page de détail d'un lanceur
 │   ├── agence.html             # page de détail d'une agence
+│   ├── site.html               # page de détail d'un site de lancement
+│   ├── pays.html               # page de détail d'un pays
+│   ├── famille.html            # page de détail d'une famille de lanceurs
 │   ├── objets.html             # vue objets
 │   ├── rankings_index.html     # index des classements
 │   └── rankings.html           # gabarit d'une page de classement
@@ -396,6 +441,12 @@ Les règles détaillées, la couverture des tables de référence et les sources
 │   │   │                       # caractéristiques dérivées
 │   │   ├── agencies.py         # pages d'agence : slug, regroupement par code Agency,
 │   │   │                       # caractéristiques dérivées et tableau des lanceurs
+│   │   ├── sites.py            # pages de site : slug, regroupement par code Launch_Site,
+│   │   │                       # caractéristiques dérivées
+│   │   ├── countries.py        # pages de pays : slug, regroupement par code LVState,
+│   │   │                       # caractéristiques dérivées
+│   │   ├── families.py         # pages de famille : slug, regroupement par LV_Family,
+│   │   │                       # caractéristiques dérivées et tableau des variantes
 │   │   ├── payloads.py         # charges utiles : masse (corrections NSSDCA), statut, noms,
 │   │   │                       # destination, vol habité
 │   │   ├── stats.py            # agrégations, classements, faits marquants
