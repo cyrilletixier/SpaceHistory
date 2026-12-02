@@ -1,5 +1,5 @@
 #Code	UCode	StateCode	Type	Class	TStart	TStop	ShortName	Name	Location	Longitude	Latitude	Error	Parent	ShortEName	EName	UName
-# Updated 2026 Nov 29 2212:15
+# Updated 2026 Dec  2 0031:17
 EARTH	EARTH	EARTH	AP	C	-	-	Earth	Earth	Earth	-	-	0.0200 	-	Earth (Terra)	Earth	Earth
 LUNA	LUNA	LUNA	AP	C	-	-	Luna	Luna	Luna	-	-	0.0200 	-	Moon	Moon	Luna
 SSYS	SSYS	SSYS	AP	C	-	-	Solar System	Solar System natural celestial objects	Sol	-	-	0.0200 	-	Solar System	Solar System natural celestial objects	Solar System
@@ -1700,7 +1700,7 @@ HUMS	HUMS	US	LV	B	1951	1997	Hughes Missiles	Hughes Missile Systems, AF Plant 44	
 HUNOR	HUNOR	HU	O	C	2024	-	HUNOR	Hungarian To Orbit Program	Budapest	     19.0500 	   47.4900 	0.0200 	MUI	-	-	Hungarian To Orbit Program
 HUNTE	HUNTE	UK	-	B	1957	2001 Oct	Hunting Eng.	Hunting Engineering	Ampthill, Bedfordshire	     -0.4900 	   52.0300 	0.0200 	-	-	-	Hunting Engineering
 HUOPI	HUOPI	CN	O	B	2020?	-	Huoyan Pi	Huojian pi (Huzhou) hangtian keji YG	Beijing	    116.2600 	   40.0700 	0.0200 	-	Rocket Pi	Rocket Pi Space Technology Ltd	火箭派（湖州）航天科技有限公司
-HUOYAN	HUOYAN	CN	O	B	2019	-	Huoyan	Huoyan weizhi shuzhi keji fuwu YG	Shanghai	    121.4700 	   31.2300 	0.0200 	-	-	Huoyan Position Digital Intelligence Tech Service Co Ltd.	火眼位置数智科技服务有限公司
+HUOYAN	HUOYAN	CN	O	B	2019	-	Huoyan	Huoyan weizhi shuzhi keji fuwu YG	Shanghai	    121.4700 	   31.2300 	0.0200 	-	Insight Position	Huoyan Position Digital Intelligence Tech Service Co Ltd.	火眼位置数智科技服务有限公司
 HUPO	GDPO	US	LV	B	1992 May	1994	Hughes-Pomona	Hughes Missile Systems Co. Pomona	Pomona, California	   -117.7600 	   34.0600 	0.0200 	-	-	-	Hughes Missile Systems Co. Pomona
 HUS	HUS	J	O	A	1967	-	Hokkaido U.Sci.	Hokkaido kagaku daigaku	Sapporo, Hokkaido	    141.2500 	   43.1300 	0.0200 	-	-	Hokkaido University of Science	北海道科学大学
 HUSAT	HUSAT	CN	O	B	2024?	-	Hunan Saidlet	Hunan saideleite weixing zhineng zhizhao gongchang	Zhuzhou, Hunan	    113.1300 	   27.8300 	0.0200 	-	-	Hunan Satellite Intelligent Manufacturing Factory	湖南赛德雷特卫星智能制造工厂
