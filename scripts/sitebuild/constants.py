@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from pathlib import Path
 
 
@@ -183,3 +184,23 @@ RANKINGS = [
                        "couvre Ariane 5 et 6. Aucune fusion n'est faite à la main.",
     },
 ]
+
+
+ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789"
+
+
+def family_slug(name: str) -> str:
+    """Slug d'URL d'un nom de famille : minuscules, séparateurs → tirets.
+
+    Les accents sont retirés (NFKD) et tout caractère hors `a-z0-9` sert de
+    séparateur : `R-7 (Sputnik)` → `r-7-sputnik`.
+    """
+    folded = unicodedata.normalize("NFKD", (name or "").strip())
+    folded = "".join(char for char in folded if not unicodedata.combining(char))
+    slug: list[str] = []
+    for char in folded.lower():
+        if char in ALPHABET:
+            slug.append(char)
+        elif slug and slug[-1] != "-":
+            slug.append("-")
+    return "".join(slug).strip("-")
