@@ -123,6 +123,31 @@ def read_codebook(path: Path, code_column: str) -> dict[str, dict[str, str]]:
     return book
 
 
+def read_lv_families(path: Path) -> dict[str, str]:
+    """Lit lv.tsv : LV_Type → LV_Family.
+
+    Retourne un dictionnaire {lv_type: family} pour rattacher chaque lanceur
+    à sa famille. Un LV_Type absent de la table garde son propre nom comme
+    famille (famille mono-lanceur).
+    """
+    if not path.exists():
+        return {}
+
+    table = read_gcat_tsv(path)
+    lv_type_at = table.col("LV_Type")
+    family_at = table.col("LV_Family")
+    if lv_type_at < 0 or family_at < 0:
+        return {}
+
+    families: dict[str, str] = {}
+    for row in table.rows:
+        lv_type = table.cell(row, lv_type_at).strip()
+        family = table.cell(row, family_at).strip()
+        if lv_type and family:
+            families[lv_type] = family
+    return families
+
+
 class Translator:
     """Traduit les codes GCAT en libellés lisibles, sans jamais inventer.
 
