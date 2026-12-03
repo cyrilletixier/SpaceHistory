@@ -49,7 +49,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from sitebuild.agencies import build_agency_pages
-from sitebuild.constants import RANKINGS, REPO_ROOT, SITE_URL
+from sitebuild.constants import RANKINGS, REPO_ROOT, SITE_URL, family_slug
 from sitebuild.countries import build_country_pages
 from sitebuild.families import build_family_pages
 from sitebuild.gcat import Translator, read_gcat_tsv
@@ -102,7 +102,7 @@ def main() -> int:
 
     dataset = read_gcat_tsv(launchlog)
     translator = Translator(data_dir)
-    launches = build_launches(dataset, translator)
+    launches = build_launches(dataset, translator, data_dir)
 
     # Charges utiles : masses, orbites, statut et équipage viennent de satcat.tsv
     # (objets catalogués) et de ftocat.tsv (charges perdues en échec).
@@ -308,7 +308,6 @@ def main() -> int:
     # Pour les slugs de site/pays/famille, on doit les calculer ici.
     from sitebuild.sites import site_slug
     from sitebuild.countries import country_slug
-    from sitebuild.families import family_slug
 
     site_slugs_map = {translator.site(code): site_slug(code, translator) for code in set(item["site_code"] for item in launches if item.get("site_code"))}
     country_slugs_map = {translator.state(code): country_slug(code, translator) for code in set(item["country_code"] for item in launches if item.get("country_code"))}
