@@ -51,7 +51,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from sitebuild.agencies import build_agency_pages
 from sitebuild.constants import RANKINGS, REPO_ROOT, SITE_URL
 from sitebuild.countries import build_country_pages
-from sitebuild.families import build_family_pages
+from sitebuild.families import build_family_pages, family_slugs
 from sitebuild.gcat import Translator, read_gcat_tsv
 from sitebuild.launchers import build_launcher_pages
 from sitebuild.launches import build_launches
@@ -186,8 +186,8 @@ def main() -> int:
     print(f"pages de pays : {len(country_slugs)}")
 
     # Pages de détail par famille de lanceur : regroupement par `LV_Family`.
-    family_slugs = build_family_pages(launches, slug_of, out_dir, "../", env)
-    print(f"pages de famille : {len(family_slugs)}")
+    family_slugs_list = build_family_pages(launches, slug_of, out_dir, "../", env)
+    print(f"pages de famille : {len(family_slugs_list)}")
 
     # Pages de premier niveau
     render(
@@ -259,7 +259,7 @@ def main() -> int:
                     next((item["country_code"] for item in launches if item.get("country") == s), "")
                 ) == name), "")
             elif slug_type == "family":
-                slug_func = lambda name: next((s for s in family_slugs if
+                slug_func = lambda name: next((s for s in family_slugs_list if
                     next((item["family_code"] for item in launches if item.get("family") == s), "") == name), "")
         rows = aggregate(
             launches, spec["key"], ranking["order"], spec.get("code"), spec.get("detail"),
@@ -308,11 +308,12 @@ def main() -> int:
     # Pour les slugs de site/pays/famille, on doit les calculer ici.
     from sitebuild.sites import site_slug
     from sitebuild.countries import country_slug
-    from sitebuild.families import family_slug
 
     site_slugs_map = {translator.site(code): site_slug(code, translator) for code in set(item["site_code"] for item in launches if item.get("site_code"))}
     country_slugs_map = {translator.state(code): country_slug(code, translator) for code in set(item["country_code"] for item in launches if item.get("country_code"))}
-    family_slugs_map = {name: family_slug(name) for name in set(item["family"] for item in launches if item.get("family"))}
+    # family_slugs gère les collisions de la même façon que build_family_pages
+    family_names = sorted({item["family"] for item in launches if item.get("family")})
+    family_slugs_map, _ = family_slugs(family_names)
 
     payload = {
         "source": "GCAT — launchlog.tsv (Jonathan McDowell)",
@@ -409,7 +410,7 @@ def main() -> int:
     pages += [f"agences/agence-{agency['slug']}.html" for agency in agencies]
     pages += [f"sites/site-{slug}.html" for slug in site_slugs]
     pages += [f"pays/pays-{slug}.html" for slug in country_slugs]
-    pages += [f"familles/famille-{slug}.html" for slug in family_slugs]
+    pages += [f"familles/famille-{slug}.html" for slug in family_slugs_list]
     urls = "".join(f"  <url><loc>{SITE_URL}/{page}</loc></url>\n" for page in pages)
     (out_dir / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -425,7 +426,7 @@ def main() -> int:
         f"{stats['launches']} lancements, {stats['objects']} objets, "
         f"{len(pages)} page(s) dont {len(rockets)} page(s) de lanceur "
         f"et {len(agencies)} page(s) d'agence, {len(site_slugs)} page(s) de site, "
-        f"{len(country_slugs)} page(s) de pays, {len(family_slugs)} page(s) de famille"
+        f"{len(country_slugs)} page(s) de pays, {len(family_slugs_list)} page(s) de famille"
     )
     print(
         f"_site/ : {size / 1024:.0f} Ko ; explorateur : {json_size / 1024:.0f} Ko ; "
