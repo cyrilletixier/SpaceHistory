@@ -82,7 +82,7 @@ def read_gcat_tsv(path: Path) -> Dataset:
 
 
 # --------------------------------------------------------------------------- #
-# Codes GCAT → libellés humains
+# Tables de référence GCAT
 # --------------------------------------------------------------------------- #
 
 
@@ -121,6 +121,37 @@ def read_codebook(path: Path, code_column: str) -> dict[str, dict[str, str]]:
         short = first(row, short_at) or long or code
         book.setdefault(code, {"short": short, "long": long})
     return book
+
+
+def read_lv_families(path: Path) -> dict[str, str]:
+    """Lit lv.tsv et retourne un mapping LV_Name (LV_Type) → LV_Family.
+
+    Le GCAT publie dans lv.tsv la correspondance entre chaque variante de
+    lanceur (LV_Name) et sa famille (LV_Family). Cette table est la source
+    de vérité pour le regroupement par famille, plutôt que le champ
+    LV_Family de launchlog.tsv qui peut être incomplet.
+    """
+    if not path.exists():
+        return {}
+
+    table = read_gcat_tsv(path)
+    name_at = table.col("LV_Name")
+    family_at = table.col("LV_Family")
+    if name_at < 0 or family_at < 0:
+        return {}
+
+    mapping: dict[str, str] = {}
+    for row in table.rows:
+        name = table.cell(row, name_at).strip()
+        family = table.cell(row, family_at).strip()
+        if name and family and family not in UNKNOWN_CODES:
+            mapping[name] = family
+    return mapping
+
+
+# --------------------------------------------------------------------------- #
+# Codes GCAT → libellés humains
+# --------------------------------------------------------------------------- #
 
 
 class Translator:
