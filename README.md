@@ -97,6 +97,7 @@ Le build échoue explicitement si `data/gcat/launchlog.tsv` est absent.
 | `deepcat.tsv` | `cat/` | catalogue de l'espace lointain | — (à venir) |
 | `sites.tsv` | `tables/` | **référence** : code de site → nom, coordonnées | libellés des sites |
 | `orgs.tsv` | `tables/` | **référence** : code d'organisation ou d'État → nom | libellés des agences, des pays, des propriétaires |
+| `lv.tsv` | `tables/` | **référence** : `LV_Type` → `LV_Family` (regroupement par famille) | classements familles, pages famille |
 | `lp.tsv` | `tables/` | **référence** : code de pas de tir → nom et site de rattachement | — (à venir) |
 | `MANIFEST.json` | généré | URL, taille, nombre de lignes, SHA-256 et date de récupération de chaque fichier | date de synchro affichée |
 
