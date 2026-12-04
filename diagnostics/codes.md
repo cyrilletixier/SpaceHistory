@@ -5,11 +5,11 @@ Sert de base à `data/lookups/codes.tsv`.
 
 ## `launchlog.tsv` / `Launch_Code`
 
-- valeurs distinctes : **25** sur **32319** lignes
+- valeurs distinctes : **25** sur **32363** lignes
 - listées ci-dessous (seuil 1) : **25** codes, soit **100.0 %** des lignes
 
 ```
-OS	30566
+OS	30610
 OF	937
 DS	446
 OF40	117
@@ -38,14 +38,14 @@ OF30	1
 
 ## `launchlog.tsv` / `LVState`
 
-- valeurs distinctes : **20** sur **32319** lignes
+- valeurs distinctes : **20** sur **32363** lignes
 - listées ci-dessous (seuil 1) : **20** codes, soit **100.0 %** des lignes
 
 ```
-US	21051
+US	21074
 SU	4029
-CN	2426
-RU	2094
+CN	2431
+RU	2110
 F	1296
 IN	593
 J	336
@@ -66,14 +66,14 @@ AU	1
 
 ## `launchlog.tsv` / `SatState`
 
-- valeurs distinctes : **124** sur **32319** lignes
+- valeurs distinctes : **124** sur **32363** lignes
 - listées ci-dessous (seuil 1) : **124** codes, soit **100.0 %** des lignes
 
 ```
-US	20382
+US	20405
 SU	4052
-CN	2325
-RU	1418
+CN	2330
+RU	1434
 UK	849
 J	484
 F	216
@@ -91,7 +91,7 @@ IL	65
 I-INT	64
 UY	59
 BR	56
-FI	55
+FI	54
 TW	53
 I-EU	42
 UAE	41
@@ -113,8 +113,8 @@ DK	20
 SA	20
 HK	17
 I-EUM	16
+P	16
 MY	16
-P	15
 CZ	15
 EG	15
 B	15
@@ -198,11 +198,11 @@ BG	1
 
 ## `launchlog.tsv` / `Agency`
 
-- valeurs distinctes : **136** sur **32319** lignes
-- listées ci-dessous (seuil 20) : **67** codes, soit **98.5 %** des lignes
+- valeurs distinctes : **136** sur **32363** lignes
+- listées ci-dessous (seuil 20) : **67** codes, soit **98.6 %** des lignes
 
 ```
-SPX	16672
+SPX	16695
 RVSN	2162
 UNKS	1854
 AE	817
@@ -217,16 +217,16 @@ STSM	464
 FKA	403
 VKSR	367
 RLABN	292
+GKLS	250
 NGIS	246
 OSC	235
-GKLS	234
 GSFC	223
 KVR	188
 KHRU	173
 KTRAS/RVSNR	161
 BLS	158
 CGWIC/SAST	158
-ZKYT	153
+ZKYT	155
 MHI	149
 VVKO	138
 AFSD	131
@@ -235,7 +235,7 @@ XIDO	109
 CZHJ	101
 ILSK	99
 ULAB	97
-EXPACE	91
+EXPACE	94
 MDSSC	86
 MSFC	83
 AFBMD	82
@@ -273,24 +273,24 @@ LERC/SAMSO	22
 
 ## `launchlog.tsv` / `Launch_Site`
 
-- valeurs distinctes : **76** sur **32319** lignes
+- valeurs distinctes : **76** sur **32363** lignes
 - listées ci-dessous (seuil 20) : **36** codes, soit **99.3 %** des lignes
 
 ```
 CC	9240
-VSFBS	6296
+VSFBS	6319
 KSC	2770
 NIIP-53	2513
 GIK-5	1383
 NIIP-5	1113
 VS	1014
 CSG	900
-JQ	818
+JQ	821
 V	778
 TYSC	602
 SHAR	591
+GIK-1	534
 VOST	534
-GIK-1	518
 MARS	434
 XSC	406
 GTsP-4	340
@@ -312,13 +312,13 @@ USC	33
 VSFB	31
 WI	28
 PSCA	28
-YJ	25
+YJ	27
 ```
 
 ## `launchlog.tsv` / `SatOwner`
 
-- valeurs distinctes : **2145** sur **32319** lignes
-- listées ci-dessous (seuil 40) : **87** codes, soit **78.5 %** des lignes
+- valeurs distinctes : **2145** sur **32363** lignes
+- listées ci-dessous (seuil 40) : **88** codes, soit **78.6 %** des lignes
 
 ```
 SPXS	13182
@@ -337,8 +337,8 @@ YUANX	275
 UNKS	271
 GSFC	259
 JSC	255
+SFSSC	243
 RKKE	230
-SFSSC	220
 SPIRE	168
 VMF	159
 CGSTL	158
@@ -388,6 +388,7 @@ NRL	60
 STP	58
 VVKOV	58
 URUGUS	56
+B1440	54
 GLOBT	52
 JAXA	51
 MSVYAZ	50
@@ -403,27 +404,27 @@ CNES	44
 NASDA	44
 UNKSR	44
 NOAA	43
-ICEYE	42
 PKO	41
 VMFR	41
+ICEYE	41
 LARCN	40
 GUOG	40
 ```
 
 ## `active.tsv` / `Owner`
 
-- valeurs distinctes : **1003** sur **17366** lignes
+- valeurs distinctes : **999** sur **17392** lignes
 - listées ci-dessous (seuil 20) : **45** codes, soit **85.7 %** des lignes
 
 ```
-SPXS	11172
+SPXS	11166
 ONEWEBN	523
 KUIP	428
-NROC	297
+NROC	295
 ZXW	280
 YUANX	253
-SFSSC	218
-PLAN	129
+SFSSC	241
+PLAN	128
 SDA	111
 ONEWEB	109
 ZLZB	84
@@ -433,20 +434,20 @@ CNSA	71
 GEESP	65
 CGSTL	61
 ISRO	55
+B1440	52
 CAST	50
 AFSMC	49
 VVKOV	48
 SITRO	47
-CASC	45
+CASC	44
 HE360	43
 GSFC	41
 SPIRE	41
-B1440	36
 YYAO	35
 ESA	33
 CENTI	32
 ORBC	29
-ICEYE	29
+ICEYE	28
 GUOG	28
 GLOBL	27
 KINEIS	25
@@ -465,32 +466,32 @@ ONEWEBE	20
 
 ## `active.tsv` / `Category`
 
-- valeurs distinctes : **57** sur **17366** lignes
+- valeurs distinctes : **57** sur **17392** lignes
 - listées ci-dessous (seuil 1) : **57** codes, soit **100.0 %** des lignes
 
 ```
-COM	14165
-IMG	780
-TECH	591
+COM	14193
+IMG	779
+TECH	589
 IMG-R	288
-NAV	253
-SIG	239
+NAV	255
+SIG	237
 COM?	221
 MET	111
-SCI	96
+SCI	95
 EOSCI	75
 AST	64
 COM/MET-RO	61
 MET-RO	50
 IMG/SIG?	45
-PLAN	40
+PLAN	41
 NAV/COM	38
 SS	36
 SIG*	32
 EW	32
 EW*	19
 COM*	14
-IMG?	13
+IMG?	12
 SIG?*	11
 IMG*	10
 COM/TECH	7
@@ -499,11 +500,11 @@ GEOD	5
 IMG-R*	5
 TECH?	5
 CAL	5
+MGRAV	5
 IMG-R?	4
 TECH*	4
 SCI/PLAN	3
 TECH/AST	3
-MGRAV	3
 SIG/IMG	3
 IMG/SCI	2
 AST/TECH	2
@@ -530,14 +531,14 @@ COM/MET	1
 
 ## `active.tsv` / `Class`
 
-- valeurs distinctes : **8** sur **17366** lignes
+- valeurs distinctes : **8** sur **17392** lignes
 - listées ci-dessous (seuil 1) : **8** codes, soit **100.0 %** des lignes
 
 ```
-B	14706
-D	1350
-C	973
-A	316
+B	14713
+D	1370
+C	974
+A	314
 -	7
 BD	5
 CD	5
@@ -546,34 +547,34 @@ CB	4
 
 ## `active.tsv` / `MVR`
 
-- valeurs distinctes : **3** sur **17366** lignes
+- valeurs distinctes : **3** sur **17392** lignes
 - listées ci-dessous (seuil 1) : **3** codes, soit **100.0 %** des lignes
 
 ```
-M	15024
--	2341
+M	15061
+-	2330
 N	1
 ```
 
 ## `active.tsv` / `OpOrbit`
 
-- valeurs distinctes : **26** sur **17366** lignes
+- valeurs distinctes : **26** sur **17392** lignes
 - listées ci-dessous (seuil 1) : **26** codes, soit **100.0 %** des lignes
 
 ```
-LLEO/I	10923
-LLEO/S	3258
+LLEO/I	10919
+LLEO/S	3257
 LLEO/P	637
 LEO/I	606
 LEO/P	450
 LEO/S	416
-GEO/S	325
+GEO/S	319
 MEO	197
+-	148
 GEO/D	122
--	112
-GEO/I	57
+GEO/I	56
 HEO	38
-EEO	26
+EEO	27
 GEO/NS	26
 CLO	25
 GEO/T	25
@@ -581,7 +582,7 @@ VHEO	22
 HEO/M	21
 GEO/ID	21
 LEO/E	19
-LEO/R	13
+LEO/R	14
 LLEO/E	11
 GTO	7
 DSO	4
@@ -595,9 +596,9 @@ SO	1
 - listées ci-dessous (seuil 1) : **21** codes, soit **100.0 %** des lignes
 
 ```
-R	33500
-O	32062
-OX	1176
+R	33518
+O	32040
+OX	1180
 L	1074
 DK	473
 DSO	461
@@ -645,8 +646,8 @@ IL	74
 TR	63
 I-INT	61
 UY	55
-FI	52
 TW	51
+FI	51
 BR	42
 I-EU	41
 IR	40
@@ -679,11 +680,11 @@ HU	11
 LT	11
 ZA	10
 I-INM	9
+P	9
 PH	9
 KZ	9
 BGN	9
 I-NATO	8
-P	8
 UA	8
 CL	8
 DZ	8
