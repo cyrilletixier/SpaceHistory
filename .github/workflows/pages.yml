@@ -8,10 +8,11 @@ name: Deploy site
 # résultat : ni données brutes, ni scripts.
 #
 # Déclencheurs :
-#   - push sur main (templates, scripts, CSS, JS, données) ;
+#   - push direct sur main (templates, scripts, CSS, JS, données) ;
 #   - fin du workflow « Update GCAT data » : indispensable car un commit poussé
 #     avec GITHUB_TOKEN ne déclenche pas les workflows « push » ;
 #   - lancement manuel.
+# Ne se déclenche PAS sur les merges de PR vers main.
 
 on:
   push:
@@ -33,7 +34,9 @@ concurrency:
 jobs:
   deploy:
     name: Build and publish
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+      && (github.event_name != 'push' || github.event.ref != 'refs/heads/main' || github.event.head_commit.parents[1] == null)
     runs-on: ubuntu-latest
     environment:
       name: github-pages
