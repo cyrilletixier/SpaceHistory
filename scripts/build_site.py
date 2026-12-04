@@ -276,7 +276,7 @@ def main() -> int:
         # Les libellés sont des traductions : le journal montre, pour les
         # classements concernés, ce que chaque nom recouvre réellement.
         if spec.get("detail"):
-            print(f"libellés {rankings['slug']} (10 premiers) :")
+            print(f"libellés {ranking['slug']} (10 premiers) :")
             for row in rows[:10]:
                 print(f"  {row['name']} — {row['detail'] or 'sans nom long'} [{row['code']}]")
 
