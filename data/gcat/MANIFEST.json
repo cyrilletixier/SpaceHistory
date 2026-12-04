@@ -3,7 +3,7 @@
   "source_url": "https://planet4589.org/space/gcat/",
   "license": "CC BY 4.0",
   "citation": "McDowell, J., 2020: General Catalog of Artificial Space Objects, https://planet4589.org/space/gcat",
-  "generated_at": "2026-12-03T09:37:46Z",
+  "generated_at": "2026-12-04T08:43:49Z",
   "files": [
     {
       "name": "launchlog.tsv",
@@ -11,10 +11,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/derived/launchlog.tsv",
       "source_path": "derived/launchlog.tsv",
       "description": "Journal des lancements orbitaux (une ligne par objet lancé)",
-      "bytes": 5333741,
-      "rows": 32345,
+      "bytes": 5336641,
+      "rows": 32363,
       "columns": 20,
-      "sha256": "930f974708bfc03aa3b37cdfab1feeac898a70741707e59816f9545d68dfa582"
+      "sha256": "79f33943c7d0074554f91525ec954262d4cdaf24d37ede5fc07b61d128f9253a"
     },
     {
       "name": "active.tsv",
@@ -22,10 +22,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/derived/active.tsv",
       "source_path": "derived/active.tsv",
       "description": "Satellites actuellement actifs",
-      "bytes": 2628722,
-      "rows": 17379,
+      "bytes": 2630699,
+      "rows": 17392,
       "columns": 21,
-      "sha256": "64061d3a594cfad332f7bf95f276b9c8a370f6e9c905a2b0144d47a07e95272a"
+      "sha256": "c3f242707ca6a5d972104ae2adc45d96cb5fa54ab55dc5f9b70ebfd0dece0e0d"
     },
     {
       "name": "currentcat.tsv",
@@ -33,10 +33,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/derived/currentcat.tsv",
       "source_path": "derived/currentcat.tsv",
       "description": "Objets actuellement en orbite, débris compris",
-      "bytes": 14491227,
-      "rows": 83966,
+      "bytes": 14494261,
+      "rows": 83988,
       "columns": 23,
-      "sha256": "995fa82a2f642187aae174794d0f9d2e62c842e12a45cca3c4f98210fe632241"
+      "sha256": "a3602f7ee47c458933a6969b4e724832daf56a5d33bb367beb294882b5463688"
     },
     {
       "name": "geotab.tsv",
@@ -47,7 +47,7 @@
       "bytes": 317807,
       "rows": 1969,
       "columns": 19,
-      "sha256": "ecf2081acd08c651c9f0c9701a405d4c8062bdead816b09936726a1394750c84"
+      "sha256": "741b3d11322f40e06101a3c6be1849e9132230675725a0827d87ec3431c0f158"
     },
     {
       "name": "satcat.tsv",
@@ -55,10 +55,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/cat/satcat.tsv",
       "source_path": "cat/satcat.tsv",
       "description": "Catalogue complet des objets spatiaux",
-      "bytes": 19299773,
+      "bytes": 19299851,
       "rows": 69999,
       "columns": 42,
-      "sha256": "c7881d5a9248c005267a779e3ba8b320be639038759c67374741cf606462c499"
+      "sha256": "321aba7a3a42ba8ab6cddf3000d08599ec6ddda6c1acf02fc235424b9da094aa"
     },
     {
       "name": "psatcat.tsv",
@@ -66,10 +66,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/cat/psatcat.tsv",
       "source_path": "cat/psatcat.tsv",
       "description": "Catalogue des charges utiles",
-      "bytes": 5237177,
+      "bytes": 5237312,
       "rows": 27940,
       "columns": 28,
-      "sha256": "0f5c61b10513236cc48a784935d84b5ed9f0db3ac2e6c639b1989a70ea7a6b56"
+      "sha256": "64a4cb458517d20a7d72d22fdce3eb59bd6cc4dbbe0cc2db509c4ee5b5bad993"
     },
     {
       "name": "ftocat.tsv",
@@ -80,7 +80,7 @@
       "bytes": 523866,
       "rows": 1845,
       "columns": 42,
-      "sha256": "fdfb92b96553fed34e78b7a2771efdcc54c4f3973380c856957f55a1aebc8b1a"
+      "sha256": "0032017cbfea834a1bd5c7e1b550fbf4b93075fbfd439af0f530f0f682e2a061"
     },
     {
       "name": "deepcat.tsv",
@@ -91,7 +91,7 @@
       "bytes": 352230,
       "rows": 1244,
       "columns": 42,
-      "sha256": "ac8fc0d8b157b67311a1b0418a0884f81c7eef20230260d0159445d2d9b4e77f"
+      "sha256": "9a7825c1b0fd5d0a28837a5cc4631200c880168167b3e7e857770a0dc6c1640d"
     },
     {
       "name": "orgs.tsv",
@@ -102,7 +102,7 @@
       "bytes": 712602,
       "rows": 4149,
       "columns": 17,
-      "sha256": "e39522166a6e5e3b0d7cbeca6dd9abd972b566fe8689a914a61f090cef481085"
+      "sha256": "f222b9d404cfc8d0703dc72e186f5dfed59c5a5117d760de0192789333e5ccf8"
     },
     {
       "name": "sites.tsv",
@@ -113,7 +113,7 @@
       "bytes": 125822,
       "rows": 712,
       "columns": 18,
-      "sha256": "86cd52fbe511534f3bf8a53956da73a75742925bcff12602fe8a13fb49a70f2c"
+      "sha256": "1d20ab89d12980090be42fa0a893bc3c7f4ffd6c98a1f0a25c9cf8ed7e92d687"
     },
     {
       "name": "lp.tsv",
@@ -124,7 +124,7 @@
       "bytes": 368140,
       "rows": 2809,
       "columns": 17,
-      "sha256": "8bd1fe7f8fee343398de2824220c49b3e1bb7e8be5209792eca48120235e228f"
+      "sha256": "2cba527eb862c93fe969fde7a32830f50897c1a540886592d45cff28d063147c"
     },
     {
       "name": "lv.tsv",
@@ -132,10 +132,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/tables/lv.tsv",
       "source_path": "tables/lv.tsv",
       "description": "Familles de lanceurs : LV_Type → LV_Family",
-      "bytes": 220396,
+      "bytes": 220380,
       "rows": 1842,
       "columns": 20,
-      "sha256": "0dafbbdff4e876bb14d603c6bdb2071d89813ed8d3119c6aee6e75dd480c1327"
+      "sha256": "ec71966a6d1b40c6b42d943380194fbc19c4351946c64ddd78003d61f42c4ab7"
     }
   ]
 }
