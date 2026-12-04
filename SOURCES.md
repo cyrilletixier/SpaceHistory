@@ -31,6 +31,7 @@ Fichiers utilisés (copie brute dans `data/gcat/`) :
 | `sites.tsv` | `…/tsv/tables/sites.tsv` | **table de référence** : code de site → nom |
 | `orgs.tsv` | `…/tsv/tables/orgs.tsv` | **table de référence** : code d'organisation ou d'État → nom |
 | `lp.tsv` | `…/tsv/tables/lp.tsv` | **table de référence** : code de pas de tir → nom |
+| `lv.tsv` | `…/tsv/tables/lv.tsv` | **table de référence** : `LV_Type` → `LV_Family` (regroupement par famille) |
 
 Base des URL : `https://planet4589.org/space/gcat/tsv/`.
 
@@ -43,7 +44,7 @@ Base des URL : `https://planet4589.org/space/gcat/tsv/`.
    d'heure). Un parseur strict les perd ou les invente.
 3. **Lignes de commentaires** préfixées `#` et champs complétés par des espaces.
 4. **Codes abrégés** (`SPXS`, `GIK-1`, `RVSN`, `SU`…) : lisibles uniquement via les tables
-   de référence du GCAT (`orgs.tsv`, `sites.tsv`) — voir la section 4.
+   de référence du GCAT (`orgs.tsv`, `sites.tsv`, `lv.tsv`) — voir la section 4.
 5. **Homonymes de vocabulaire** : `Launch_Code` porte l'**issue** du tir, tandis que
    `LVState` et `SatState` portent des codes de **pays**. Confondre les deux produit des
    taux de réussite absurdes (c'est le bug corrigé en amont de la v1 du site).
@@ -79,6 +80,10 @@ Base des URL : `https://planet4589.org/space/gcat/tsv/`.
   première valeur non vide de chaque `Launch_Tag`. Contrôle de vraisemblance : le palmarès
   obtenu (États-Unis, URSS, Russie, Chine, France, Japon, Inde…) suit l'histoire des
   lancements — c'est ce qui valide l'hypothèse.
+- **Famille de lanceurs** (`LV_Family`) : lu depuis `lv.tsv` (champ `LV_Family` joint sur
+  `LV_Type`). Rassemble les variantes d'un même lanceur (ex: `Soyuz U`, `Soyuz FG`,
+  `Soyuz 2.1a` → famille `Soyuz`). Utilisé pour le classement `classements/familles.html`
+  et les pages de détail `familles/famille-<slug>.html`.
 
 ### Points à trancher pour les classements à venir
 
@@ -129,6 +134,9 @@ Sur la synchronisation de référence (32 246 objets, 7 460 lancements) :
   `I-` (`I-ESA`, `I-ELDO`, `I-INT`, `I-EU`…) désignent des organisations internationales,
   pas des États : le classement « pays » les laisse en lignes distinctes plutôt que de les
   rattacher arbitrairement à un pays hôte.
+- **familles de lanceurs** : chaque `LV_Type` de `launchlog.tsv` est rattaché à sa
+  `LV_Family` via `lv.tsv`. Les familles sans entrée dans `lv.tsv` conservent leur nom de
+  `LV_Type` comme famille (famille mono-lanceur).
 
 Le journal du build imprime cette couverture à chaque exécution : vocabulaire complet de
 `Launch_Code` et `LVState`, codes non résolus et leur poids, dix premières lignes de chaque

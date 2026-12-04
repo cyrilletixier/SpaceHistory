@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from .gcat import Dataset, Translator, parse_date
+from .gcat import Dataset, Translator, parse_date, read_lv_families
 
 
 def launch_outcome(codes: list[str]) -> str:
@@ -48,7 +48,7 @@ def representative_code(codes: list[str], status: str) -> str:
     return codes[0] if codes else ""
 
 
-def build_launches(dataset: Dataset, translator: Translator | None = None) -> list[dict]:
+def build_launches(dataset: Dataset, translator: Translator | None = None, data_dir=None) -> list[dict]:
     """Agrège launchlog.tsv par Launch_Tag : une entrée = un lancement."""
     idx = {
         name: dataset.col(name)
@@ -133,4 +133,12 @@ def build_launches(dataset: Dataset, translator: Translator | None = None) -> li
         launches.append(group)
 
     launches.sort(key=lambda item: (item["sort"], item["tag"]))
+
+    # Rattacher les familles de lanceurs via lv.tsv
+    if data_dir:
+        lv_families = read_lv_families(data_dir / "lv.tsv")
+        for item in launches:
+            lv_type = item.get("launcher", "")
+            item["family"] = lv_families.get(lv_type, lv_type) if lv_type else ""
+
     return launches

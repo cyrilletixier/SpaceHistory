@@ -3,7 +3,7 @@
   "source_url": "https://planet4589.org/space/gcat/",
   "license": "CC BY 4.0",
   "citation": "McDowell, J., 2020: General Catalog of Artificial Space Objects, https://planet4589.org/space/gcat",
-  "generated_at": "2026-11-30T16:52:32Z",
+  "generated_at": "2026-12-03T09:37:46Z",
   "files": [
     {
       "name": "launchlog.tsv",
@@ -11,10 +11,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/derived/launchlog.tsv",
       "source_path": "derived/launchlog.tsv",
       "description": "Journal des lancements orbitaux (une ligne par objet lancé)",
-      "bytes": 5329432,
-      "rows": 32319,
+      "bytes": 5333741,
+      "rows": 32345,
       "columns": 20,
-      "sha256": "e5e6b604e3022d24acb5653dd2ba0ad3ff188deb0d7fc48fc7975148f7a41b17"
+      "sha256": "930f974708bfc03aa3b37cdfab1feeac898a70741707e59816f9545d68dfa582"
     },
     {
       "name": "active.tsv",
@@ -22,10 +22,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/derived/active.tsv",
       "source_path": "derived/active.tsv",
       "description": "Satellites actuellement actifs",
-      "bytes": 2627077,
-      "rows": 17366,
+      "bytes": 2628722,
+      "rows": 17379,
       "columns": 21,
-      "sha256": "e79e7fd39fd0c942105e4c9ff09606046d055a7ee4c2c4a917deae692db0c021"
+      "sha256": "64061d3a594cfad332f7bf95f276b9c8a370f6e9c905a2b0144d47a07e95272a"
     },
     {
       "name": "currentcat.tsv",
@@ -33,10 +33,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/derived/currentcat.tsv",
       "source_path": "derived/currentcat.tsv",
       "description": "Objets actuellement en orbite, débris compris",
-      "bytes": 14487163,
-      "rows": 83938,
+      "bytes": 14491227,
+      "rows": 83966,
       "columns": 23,
-      "sha256": "5e6714b4f25151eea628d6bc8239ce6c51c180c5db5bb4ae06fc11cecda38b47"
+      "sha256": "995fa82a2f642187aae174794d0f9d2e62c842e12a45cca3c4f98210fe632241"
     },
     {
       "name": "geotab.tsv",
@@ -44,10 +44,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/derived/geotab.tsv",
       "source_path": "derived/geotab.tsv",
       "description": "Journal des satellites géostationnaires",
-      "bytes": 317744,
+      "bytes": 317807,
       "rows": 1969,
       "columns": 19,
-      "sha256": "24682a4f2ac8609ab6097720f87b3aa3cb792c75edce39ee48559826e7eeee0c"
+      "sha256": "ecf2081acd08c651c9f0c9701a405d4c8062bdead816b09936726a1394750c84"
     },
     {
       "name": "satcat.tsv",
@@ -55,10 +55,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/cat/satcat.tsv",
       "source_path": "cat/satcat.tsv",
       "description": "Catalogue complet des objets spatiaux",
-      "bytes": 19299578,
+      "bytes": 19299773,
       "rows": 69999,
       "columns": 42,
-      "sha256": "6a98732463303bef6e10884dcb27a77f4ee69251d01da09c5397ac1a556ee3d4"
+      "sha256": "c7881d5a9248c005267a779e3ba8b320be639038759c67374741cf606462c499"
     },
     {
       "name": "psatcat.tsv",
@@ -66,10 +66,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/cat/psatcat.tsv",
       "source_path": "cat/psatcat.tsv",
       "description": "Catalogue des charges utiles",
-      "bytes": 5234560,
+      "bytes": 5237177,
       "rows": 27940,
       "columns": 28,
-      "sha256": "111c08aefdeab05e0a737f515ae3ddf00e5358628b44bc28de6dc669a822fe3f"
+      "sha256": "0f5c61b10513236cc48a784935d84b5ed9f0db3ac2e6c639b1989a70ea7a6b56"
     },
     {
       "name": "ftocat.tsv",
@@ -80,7 +80,7 @@
       "bytes": 523866,
       "rows": 1845,
       "columns": 42,
-      "sha256": "43326ce899857c4d1cc8291adf49e17e8832ac6897d0b64c4c8a6129d28be6ad"
+      "sha256": "fdfb92b96553fed34e78b7a2771efdcc54c4f3973380c856957f55a1aebc8b1a"
     },
     {
       "name": "deepcat.tsv",
@@ -91,7 +91,7 @@
       "bytes": 352230,
       "rows": 1244,
       "columns": 42,
-      "sha256": "5b9e8d24d3e4198be8bfedabe7305592c50ac8a7ee2c40fcd05d069bbd28f64b"
+      "sha256": "ac8fc0d8b157b67311a1b0418a0884f81c7eef20230260d0159445d2d9b4e77f"
     },
     {
       "name": "orgs.tsv",
@@ -99,10 +99,10 @@
       "url": "https://planet4589.org/space/gcat/tsv/tables/orgs.tsv",
       "source_path": "tables/orgs.tsv",
       "description": "Organisations : code d'agence ou de propriétaire → nom",
-      "bytes": 712316,
-      "rows": 4147,
+      "bytes": 712602,
+      "rows": 4149,
       "columns": 17,
-      "sha256": "58f99828635d691f4d7b3bda75a1c360d8f2914f43d9f37c550ea222ba4529f5"
+      "sha256": "e39522166a6e5e3b0d7cbeca6dd9abd972b566fe8689a914a61f090cef481085"
     },
     {
       "name": "sites.tsv",
@@ -113,7 +113,7 @@
       "bytes": 125822,
       "rows": 712,
       "columns": 18,
-      "sha256": "9dff4d14ab56475ae37d2044afbeab329a84b08a228baa3e6e07b62124d18310"
+      "sha256": "86cd52fbe511534f3bf8a53956da73a75742925bcff12602fe8a13fb49a70f2c"
     },
     {
       "name": "lp.tsv",
@@ -121,10 +121,21 @@
       "url": "https://planet4589.org/space/gcat/tsv/tables/lp.tsv",
       "source_path": "tables/lp.tsv",
       "description": "Pas de tir : code → nom et site de rattachement",
-      "bytes": 368033,
-      "rows": 2808,
+      "bytes": 368140,
+      "rows": 2809,
       "columns": 17,
-      "sha256": "42b4df9aab4cc0f0e2551edb739977d81c3c12749271f1568d0702d26623bf5b"
+      "sha256": "8bd1fe7f8fee343398de2824220c49b3e1bb7e8be5209792eca48120235e228f"
+    },
+    {
+      "name": "lv.tsv",
+      "path": "data/gcat/lv.tsv",
+      "url": "https://planet4589.org/space/gcat/tsv/tables/lv.tsv",
+      "source_path": "tables/lv.tsv",
+      "description": "Familles de lanceurs : LV_Type → LV_Family",
+      "bytes": 220396,
+      "rows": 1842,
+      "columns": 20,
+      "sha256": "0dafbbdff4e876bb14d603c6bdb2071d89813ed8d3119c6aee6e75dd480c1327"
     }
   ]
 }
