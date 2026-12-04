@@ -102,7 +102,7 @@ def main() -> int:
 
     dataset = read_gcat_tsv(launchlog)
     translator = Translator(data_dir)
-    launches = build_launches(dataset, translator, data_dir)
+    launches = build_launches(dataset, translator=translator, data_dir=data_dir)
 
     # Charges utiles : masses, orbites, statut et équipage viennent de satcat.tsv
     # (objets catalogués) et de ftocat.tsv (charges perdues en échec).
