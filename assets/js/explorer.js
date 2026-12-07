@@ -35,7 +35,7 @@ let view = [];
 const $ = (id) => document.getElementById(id);
 
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
-  '&': '&', '<': '<', '>': '>', '"': '"', "'": ''',
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[char]));
 
 /* Familles d'orbite d'un lancement : `dd` peut en contenir plusieurs. */

@@ -1,15 +1,19 @@
 name: Preview site
 
-# Déploie un site de prévisualisation pour les branches feature/* et les PR
-# vers main. Cela permet de tester les modifications sans affecter le site
-# de production (publié via pages.yml sur main).
+# Construit un site de prévisualisation pour les branches feature/* et les PR
+# vers main, sans toucher au site de production (publié via pages.yml sur main).
 #
 # Le workflow :
 #   1. Récupère les données GCAT fraîches (fetch_gcat.py)
 #   2. Construit le site pré-calculé (build_site.py)
-#   3. Publie sur GitHub Pages avec un URL de preview unique par run
+#   3. Téléverse _site/ comme artefact téléchargeable (onglet Actions)
 #
-# URL de preview disponible dans le résumé du workflow (onglet Actions).
+# Pas de déploiement sur GitHub Pages : un dépôt n'a qu'un seul site Pages,
+# donc publier une preview écraserait la production. L'environnement
+# github-pages refuse d'ailleurs toute branche autre que main.
+#
+# Pour consulter la preview : télécharger l'artefact « preview-site », le
+# décompresser, puis `python3 -m http.server -d <dossier> 8000`.
 
 on:
   push:
@@ -22,8 +26,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: preview-${{ github.ref_name }}
@@ -52,36 +54,22 @@ jobs:
       - name: Build pre-computed site
         run: python3 scripts/build_site.py --data data/gcat --out _site
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
         with:
+          name: preview-site
           path: _site
-          retention-days: 1
-
-  deploy:
-    name: Deploy preview
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          include-hidden-files: true
+          retention-days: 7
 
       - name: Summary
         if: always()
         env:
-          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
           TRIGGER: ${{ github.event_name }}
           REF: ${{ github.ref_name }}
         run: |
-          echo '### Preview GitHub Pages' >> "$GITHUB_STEP_SUMMARY"
-          echo "- URL : $PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
+          echo '### Preview du site' >> "$GITHUB_STEP_SUMMARY"
+          echo "- Artefact : \`preview-site\` (à télécharger en bas de cette page)" >> "$GITHUB_STEP_SUMMARY"
           echo "- Déclencheur : \`$TRIGGER\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- Référence : \`$REF\`" >> "$GITHUB_STEP_SUMMARY"
+          du -sh _site 2>/dev/null >> "$GITHUB_STEP_SUMMARY" || true
