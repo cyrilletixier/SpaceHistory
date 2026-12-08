@@ -3,6 +3,11 @@
 Exécution de `scripts/build_site.py` sur les données du dépôt.
 
 ```
+points : destination déduite du lanceur — 169 lancement(s)
+points : issue inconnue, non notés — 26 lancement(s)
+points : masse de charge utile inconnue — 588 lancement(s)
+points : poussée absente de lv.tsv — 276 lancement(s)
+::warning::codes OpOrbit sans destination — - (5)
 ::warning::slug de lanceur en collision — Antares 230+ → antares-230-2 (collision sur « antares-230 »)
 ::warning::slug de lanceur en collision — Ariane 5ECA+ → ariane-5eca-2 (collision sur « ariane-5eca »)
 ::warning::slug de lanceur en collision — Ariane 5G+ → ariane-5g-2 (collision sur « ariane-5g »)
@@ -13,14 +18,14 @@ Exécution de `scripts/build_site.py` sur les données du dépôt.
 ::warning::slug d'agence en collision — ULA [ULAL] → ula-2 (collision sur « ula »)
 ::warning::slug d'agence en collision — USAF SSD [AFSSD2] → usaf-ssd-2 (collision sur « usaf-ssd »)
 ::warning::agence(s) sans libellé dans orgs.tsv, affichée(s) sous leur code — RVSN, UNKS, CALT, SAST, GSFC, SAMSO, ISRO, KVR, VVKO, MDSSC
-statuts : succès 6940, échec 508, inconnu 26
+statuts : succès 6942, échec 508, inconnu 26
 pages de lanceur : 446
 pages d'agence : 136
-codes Launch_Code : 25 valeurs distinctes — OS=30610, OF=937, DS=446, OF40=117, OS89=73, OS95=52, OS75=46, OS85=19, NS=13, XS=11, OF50=6, OF25=6, OS80=6, OS66=3, OF45=3, OF44=2, OF20=2, OS65=2, NF=2, DS75=2, OF70=1, OS60=1, OS90=1, OF60=1, OF30=1
-codes LVState : 20 valeurs distinctes — US=21074, SU=4029, CN=2431, RU=2110, F=1296, IN=593, J=336, NZ=292, I-ESA=68, KR=54, IR=24, IL=13, I=12, KP=9, D=7, I-ELDO=5, CYM=4, UK=3, BR=2, AU=1
+codes Launch_Code : 25 valeurs distinctes — OS=30637, OF=937, DS=446, OF40=117, OS89=73, OS95=52, OS75=46, OS85=19, NS=13, XS=11, OF50=6, OF25=6, OS80=6, OS66=3, OF45=3, OF44=2, OF20=2, OS65=2, NF=2, DS75=2, OF70=1, OS60=1, OS90=1, OF60=1, OF30=1
+codes LVState : 20 valeurs distinctes — US=21101, SU=4029, CN=2431, RU=2110, F=1296, IN=593, J=336, NZ=292, I-ESA=68, KR=54, IR=24, IL=13, I=12, KP=9, D=7, I-ELDO=5, CYM=4, UK=3, BR=2, AU=1
 destinations (28787 charges utiles) : LEO=25220, GEO=1356, SO=529, MEO=482, ATM=399, HEO=334, Interplanétaire=136, CLO=127, GTO=88, VHEO=67, DSO=37, TA=7
 orbites hors familles connues (8) : SO=529, ATM=399, CLO=127, GTO=88, VHEO=67, DSO=37, TA=7, -=5
-statuts des charges utiles : en orbite=19050, rentré=6709, posé=1075, échec=935, rattaché=630, espace lointain=328, détruit=59, REL=1
+statuts des charges utiles : en orbite=19047, rentré=6712, posé=1075, échec=935, rattaché=630, espace lointain=328, détruit=59, REL=1
 codes Status hors familles connues (1) : REL=1
 masses corrigées : 0 charge(s) utile(s)
 ::warning::corrections de masse sans charge utile correspondante (22/22) : Gemini 10, Gemini 11, Gemini 12, Gemini 3, Gemini 4, Gemini 5, Gemini 6A, Gemini 7 — nom renommé dans satcat.tsv ? clé à corriger ?
@@ -45,211 +50,206 @@ libellés organisations : 4090 entrées ; non résolus : 6 code(s) — 10ADS=22,
 ::warning::slug de site en collision — Wallops I [WIMB] → wallops-i-2 (collision sur « wallops-i »)
 pages de site : 76
 pages de pays : 20
-::warning::slug de famille en collision — Antares 230+ → antares-230-2 (collision sur « antares-230 »)
-::warning::slug de famille en collision — Ariane 5ECA+ → ariane-5eca-2 (collision sur « ariane-5eca »)
-::warning::slug de famille en collision — Ariane 5G+ → ariane-5g-2 (collision sur « ariane-5g »)
-::warning::slug de famille en collision — Minotaur IV+ → minotaur-iv-2 (collision sur « minotaur-iv »)
-pages de famille : 446
-libellés sites (10 premiers) :
-  Plesetsk — 53-y Nauchno-Issledovatelskiy Ispitatelniy Poligon, · GNIIP, VKS section, Plesetsk, Rossiya · GNIIP, Plesetsk, Rossiya [GIK-1, GNIIP, GNIIPV, NIIP-53]
-  Baykonur — NIIP-5, Baykonur, Kazakstan · GIK-5, Baykonur, Kazakstan [GIK-5, NIIP-5]
-  Canaveral — Cape Canaveral Air Station, Florida · Space Florida, Cape Canaveral [CC, SPFLA]
-  Vandenberg — Vandenberg AFB, California · South Vandenberg AFB, California · Vandenberg Space Force Base, California [V, VS, VSFB, VSFBS]
-  Kourou — Centre Spatial Guyanais, Kourou, Guyane Francaise [CSG]
-  Jiuquan — Jiuquan Space Center, Nei Monggol Zizhiqu, China [JQ]
-  Kennedy — NASA John F. Kennedy Space Center, Florida [KSC]
-  Xichang — Xichang Space Center (Songlin), Sichuan, China [XSC]
-  Taiyuan — Taiyuan weixing fashe zhongxin [TYSC, TYSC?]
-  Sriharikota — Satish Dhawan Space Ctr, Sriharikota, Andhra Pradesh, India [SDSC, SHAR]
-libellés agences (10 premiers) :
-  RVSN — Rakentiye Voiska Strategicheskogo Naznacheniye [RVSN]
-  UNKS — Upravleniye Nachalnika Kosmicheskikh Sredstv [UNKS]
-  SpaceX — SpaceX [SPX]
-  CALT — Zhongguo yunzaihuojian jishu yanjiu yuan [CALT]
-  Arianespace — Arianespace, Inc. [AE]
-  SAST — Shanghai hangtian jishu yanjiuyuan [SAST]
-  USAF SSD — US Air Force Space Systems Division [AFSSD, AFSSD2]
-  VKS RVSN — Voenno-Kosmicheskiye Sili (Military Space Forces), RVSN [VKSR]
-  Roskosmos — Federal'noe kosmicheskoe agentstvo Rossii (Roskosmos) [FKA]
-  GSFC — NASA Goddard Space Flight Center [GSFC]
+pages de famille : 95
 libellés pays (10 premiers) :
-  USA — United States of America [US]
-  SSSR — Soyuz Sovetskikh Sotsialisticheskikh Respublik [SU]
-  Rossiya — Rossiyskaya Federatsiya [RU]
-  Zhongguo — Zhonghua Renmin Gongheguo [CN]
+  Allemagne — Bundesrepublik Deutschland [D]
+  Australie — Commonwealth of Australia [AU]
+  Brésil — Republica Federativa do Brasil [BR]
+  Chine — Zhonghua Renmin Gongheguo [CN]
+  Corée du Nord — Corée · Choson Minjujuui Inmin Konghwaguk [KP]
+  Corée du Sud — Corée · Daehan Min'guk [KR]
+  ELDO — Europe, organisation intergouvernementale · Conseil Europeen Construction de Lanceurs d'Engins Spatiaux [I-ELDO]
+  ESA — Europe, organisation intergouvernementale · European Space Agency [I-ESA]
   France — Republique Francaise [F]
-  Nippon — Nippon-koku [J]
-  India — Republic of India [IN]
-  New Zealand — New Zealand [NZ]
-  Iran — Jomhuri-ye Eslami-ye Iran [IR]
-  ESA — European Space Agency [I-ESA]
+  Inde — Republic of India [IN]
+libellés organisations (10 premiers) :
+  10ADS — sans nom long [10ADS]
+  2SLS / USAF SMC — 2SLS / US Air Force Space and Missile Center [2SLS/AFSMC]
+  3SLS / USAF SMC — 3SLS / US Air Force Space and Missile Center [3SLS/AFSMC]
+  4SLS / USAF SMC — 4SLS / US Air Force Space and Missile Center [4SLS/AFSMC]
+  ABL Space Sys — ABL Space Systems [ABLSS]
+  ABMA — U.S. Army Ballistic Missile Agency [ABMA]
+  ADD — Agency for Defense Development (Daejon) [ADD]
+  AEB — Agencia Espacial Brasileira [AEB]
+  AFSC — US Air Force Systems Command, Los Angeles AFS [AFSC]
+  Arianespace — Arianespace, Inc. [AE]
 libellés familles (10 premiers) :
-  Falcon 9 — sans nom long []
-  Soyuz-U — sans nom long []
-  Kosmos 11K65M — sans nom long []
-  Voskhod 11A57 — sans nom long []
-  Molniya 8K78M — sans nom long []
-  Soyuz-U-PVB — sans nom long []
-  Space Shuttle — sans nom long []
-  Kosmos 11K63 — sans nom long []
-  Tsiklon-3 — sans nom long []
-  Proton-K/DM-2 — sans nom long []
-7474 lancements, 32363 objets, 1136 page(s) dont 446 page(s) de lanceur et 136 page(s) d'agence, 76 page(s) de site, 20 page(s) de pays, 446 page(s) de famille
-_site/ : 38011 Ko ; explorateur : 2735 Ko ; charges utiles : 4843 Ko
+  R-7 — sans nom long []
+  Falcon9 — sans nom long []
+  DF5 — sans nom long []
+  Proton — sans nom long []
+  Thor — sans nom long []
+  R-14 — sans nom long []
+  Atlas — sans nom long []
+  SRB — sans nom long []
+  Titan — sans nom long []
+  R-36 — sans nom long []
+classements par période : 4 page(s)
+7476 lancements, 32390 objets, 789 page(s) dont 446 page(s) de lanceur et 136 page(s) d'agence, 76 page(s) de site, 20 page(s) de pays, 95 page(s) de famille
+_site/ : 29061 Ko ; explorateur : 2680 Ko ; charges utiles : 4844 Ko
 ```
 
 ## Poids des sorties
 
 ```
-40M	_site
+31M	_site
 2.7M	_site/data/launches.json
-80K	_site/classements/agences.html
-28K	_site/classements/annees.html
-8.0K	_site/classements/decennies.html
-44K	_site/classements/familles.html
-8.0K	_site/classements/index.html
-92K	_site/classements/lanceurs.html
-16K	_site/classements/pays.html
-32K	_site/classements/sites.html
-20K	_site/assets/css
+4.0K	_site/classements/agences.html
+4.0K	_site/classements/annees.html
+4.0K	_site/classements/decennies.html
+528K	_site/classements/familles-annee.html
+188K	_site/classements/familles-olympiade.html
+48K	_site/classements/familles.html
+4.0K	_site/classements/index.html
+1.1M	_site/classements/lanceurs-annee.html
+488K	_site/classements/lanceurs-olympiade.html
+56K	_site/classements/lanceurs.html
+4.0K	_site/classements/pays.html
+4.0K	_site/classements/sites.html
+48K	_site/donnees/familles.html
+8.0K	_site/donnees/index.html
+184K	_site/donnees/lanceurs.html
+84K	_site/donnees/organisations.html
+16K	_site/donnees/pays.html
+24K	_site/assets/css
 8.0K	_site/assets/img
-36K	_site/assets/js
+44K	_site/assets/js
 ```
 
-## Quelques lignes des classements
+## Quelques lignes des pages Data et Classements
 
-### `classements/sites.html`
-
-```
- 
- 
- 
- Plesetsk
- 
- 1 689 
- 22,6 % 
- 1 620 
- 68 
- 96,0 % 
- 3 118 
- 1966–2026 
- 
- 
- 
- Baykonur
- 
- 1 565 
- 20,9 % 
- 1 436 
- 123 
- 92,1 % 
- 2 496 
- 1957–2026 
- 
- 
- 
- Canaveral
- 
- 1 113 
- 14,9 % 
- 1 033 
- 78 
- 93,0 % 
- 9 250 
- 1957–2026 
- 
- 
- 
- Vandenberg
-```
-
-### `classements/agences.html`
+### `donnees/organisations.html`
 
 ```
  
  
  
- RVSN 
- Rakentiye Voiska Strategicheskogo Naznacheniye 
+ 10ADS 
  
- 1 538 
- 20,6 % 
- 1 406 
- 127 
- 91,7 % 
- 2 162 
- 1960–1981 
- 
- 
- 
- UNKS 
- Upravleniye Nachalnika Kosmicheskikh Sredstv 
- 
- 906 
- 12,1 % 
- 869 
- 36 
- 96,0 % 
- 1 854 
- 1982–2026 
+ 22 
+ 0,3 % 
+ 22 
+ 0 
+ 100,0 % 
+ 26 
+ 1967–1979 
  
  
  
- SpaceX
+ 2SLS / USAF SMC 
+ 2SLS / US Air Force Space and Missile Center 
  
- 740 
- 9,9 % 
- 730 
+ 10 
+ 0,1 % 
+ 10 
+ 0 
+ 100,0 % 
+ 12 
+ 1999–2005 
+ 
+ 
+ 
+ 3SLS / USAF SMC 
+ 3SLS / US Air Force Space and Missile Center 
+ 
+ 16 
+ 0,2 % 
+ 13 
+ 3 
+ 81,2 % 
+ 17 
+ 1996–2005 
+ 
+ 
+```
+
+### `donnees/pays.html`
+
+```
+ 
+ 
+ 
+ Allemagne 
+ 
+ 2 
+ 0,0 % 
+ 1 
+ 1 
+ 50,0 % 
  7 
- 99,1 % 
- 16 695 
- 2006–2026 
+ 2025–2026 
  
  
+ 
+ Australie 
+ 
+ 1 
+ 0,0 % 
+ 0 
+ 1 
+ 0,0 % 
+ 1 
+ 2025–2025 
+ 
+ 
+ 
+ Brésil 
+ 
+ 2 
+ 0,0 % 
+ 0 
+ 2 
+ 0,0 % 
+ 2 
+ 1997–1999 
+ 
+ 
+ 
+ Chine 
 ```
 
-### `classements/pays.html`
+### `classements/lanceurs.html`
 
 ```
  
  
+ 1 
+ Falcon 9 
  
- USA
- 
- 2 496 
- 33,4 % 
- 2 307 
- 175 
- 92,9 % 
- 21 074 
- 1957–2026 
- 
- 
- 
- SSSR
- 
- 2 457 
- 32,9 % 
- 2 281 
- 168 
- 93,1 % 
- 4 029 
- 1957–1991 
+ 708 
+ 9,5 % 
+ 706 
+ 2 
+ 99,7 % 
+ 4320,37 16 507 
+ 2010–2026 
  
  
+ 2 
+ Soyuz-U 
  
- Rossiya
- 
- 904 
- 12,1 % 
- 861 
- 41 
- 95,5 % 
- 2 110 
- 1992–2026 
+ 633 
+ 8,5 % 
+ 614 
+ 19 
+ 97,0 % 
+ 3077,89 901 
+ 1973–2004 
  
  
+ 3 
+ Kosmos 11K65M 
  
- Zhongguo
+ 445 
+ 6,0 % 
+ 423 
+ 22 
+ 95,1 % 
+ 1705,01 1 480 
+ 1967–2010 
+ 
+ 
+ 4 
+ Molniya 8K78M 
 ```
 
