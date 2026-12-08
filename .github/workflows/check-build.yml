@@ -178,6 +178,30 @@ jobs:
             || { echo "pages de famille insuffisantes : $family_pages" ; exit 1 ; }
           grep -q 'familles/famille-' _site/donnees/familles.html \
             || { echo "liens vers les pages de famille absents de donnees/familles.html" ; exit 1 ; }
+          # Fiches de lanceur et de famille : un tableau par année, qui ouvre
+          # l'explorateur filtré, et plus la liste complète des tirs.
+          for id in f-family url-filters ; do
+            grep -q "id=\"$id\"" _site/launches.html \
+              || { echo "contrôle manquant dans launches.html : $id" ; exit 1 ; }
+          done
+          for page in _site/lanceurs/fusee-*.html ; do
+            grep -q 'class="data-table yearly-table"' "$page" \
+              || { echo "tableau par année absent de $page" ; exit 1 ; }
+            grep -q 'launches.html?lanceur=' "$page" \
+              || { echo "lien vers les lancements filtrés absent de $page" ; exit 1 ; }
+            if grep -q 'Mission / tag' "$page" ; then
+              echo "liste complète des tirs encore présente dans $page" ; exit 1
+            fi
+          done
+          for page in _site/familles/famille-*.html ; do
+            grep -q 'class="data-table yearly-table"' "$page" \
+              || { echo "tableau par année absent de $page" ; exit 1 ; }
+            grep -q 'launches.html?famille=' "$page" \
+              || { echo "lien vers les lancements filtrés absent de $page" ; exit 1 ; }
+            if grep -q 'Mission / tag' "$page" ; then
+              echo "liste complète des tirs encore présente dans $page" ; exit 1
+            fi
+          done
           echo "--- poids ---"
           du -sh _site
           du -h _site/data/launches.json _site/data/charges-utiles.json

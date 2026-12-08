@@ -28,6 +28,7 @@ import unicodedata
 from collections import Counter
 
 from .payloads import orbit_rank
+from .yearly import yearly_rows
 
 ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789"
 FALLBACK_SLUG = "lanceur"
@@ -173,6 +174,7 @@ def describe_launcher(name: str, slug: str, group: list[dict]) -> dict:
         "family_slug": launcher_slug(top_family) if top_family else "",
         "family_count": top_family_count,
         "rows": list(reversed(ordered)),
+        "yearly": yearly_rows(group, "lanceur", slug),
     }
 
 

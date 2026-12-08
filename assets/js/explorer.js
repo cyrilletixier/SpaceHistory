@@ -27,6 +27,8 @@ const fmt = new Intl.NumberFormat('fr-FR');
 const state = {
   q: '', yMin: null, yMax: null, launcher: '', site: '', destination: '',
   country: '', crewed: '', status: '', sort: 'date', dir: -1, page: 1, pageSize: 50,
+  // Filtres venus de l'URL (fiches de lanceur et de famille) : slug exact.
+  lanceur: '', famille: '',
 };
 
 let launches = [];
@@ -66,6 +68,8 @@ function matches(item) {
   if (state.destination && !destinationsOf(item).includes(state.destination)) return false;
   if (state.crewed === '1' && !item.cr) return false;
   if (state.crewed === '0' && item.cr) return false;
+  if (state.lanceur && item.lvs !== state.lanceur) return false;
+  if (state.famille && item.fs !== state.famille) return false;
 
   if (state.launcher) {
     const needle = state.launcher.trim().toLowerCase();
@@ -296,6 +300,15 @@ function fillControls() {
   const countrySelect = $('f-country');
   for (const country of countries) countrySelect.append(new Option(country, country));
 
+  const familySelect = $('f-family');
+  const families = new Map();
+  for (const item of launches) {
+    if (item.fs && item.f && !families.has(item.fs)) families.set(item.fs, item.f);
+  }
+  for (const [slug, name] of [...families].sort((a, b) => a[1].localeCompare(b[1], 'fr'))) {
+    familySelect.append(new Option(name, slug));
+  }
+
   const destinations = [...new Set(launches.flatMap(destinationsOf))]
     .sort((a, b) => a.localeCompare(b, 'fr'));
   const destinationSelect = $('f-destination');
@@ -347,6 +360,12 @@ function bind() {
     apply();
   });
 
+  $('f-family').addEventListener('change', (event) => {
+    state.famille = event.target.value;
+    state.page = 1;
+    apply();
+  });
+
   $('f-crewed').addEventListener('change', (event) => {
     state.crewed = event.target.value;
     state.page = 1;
@@ -368,7 +387,7 @@ function bind() {
   $('f-reset').addEventListener('click', () => {
     Object.assign(state, {
       q: '', yMin: null, yMax: null, launcher: '', site: '', destination: '',
-      country: '', crewed: '', status: '', page: 1,
+      country: '', crewed: '', status: '', page: 1, lanceur: '', famille: '',
     });
     $('f-query').value = '';
     $('f-year-min').value = '';
@@ -377,8 +396,10 @@ function bind() {
     $('f-site').value = '';
     $('f-country').value = '';
     $('f-destination').value = '';
+    $('f-family').value = '';
     $('f-crewed').value = '';
     $('f-status').value = '';
+    renderUrlFilters();
     apply();
   });
 
@@ -396,6 +417,48 @@ function bind() {
   }
 }
 
+/* Paramètres d'URL venant des fiches : ?lanceur=<slug>&annee=<année>, ou
+   ?famille=<slug>&annee=<année>. Les slugs sont ceux des pages de détail. */
+function readUrlFilters() {
+  const params = new URLSearchParams(window.location.search);
+  state.lanceur = params.get('lanceur') || '';
+  state.famille = params.get('famille') || '';
+  const year = Number(params.get('annee')) || null;
+  if (year) {
+    state.yMin = year;
+    state.yMax = year;
+    $('f-year-min').value = year;
+    $('f-year-max').value = year;
+  }
+  if (state.famille) $('f-family').value = state.famille;
+  renderUrlFilters();
+}
+
+/* Bandeau : nomme le lanceur, la famille ou l'année filtrés, avec retour à la liste complète. */
+function renderUrlFilters() {
+  const note = $('url-filters');
+  if (!note) return;
+  const parts = [];
+  if (state.lanceur) {
+    const item = launches.find((entry) => entry.lvs === state.lanceur);
+    parts.push(`lanceur : ${item ? item.lv : state.lanceur}`);
+  }
+  if (state.famille) {
+    const item = launches.find((entry) => entry.fs === state.famille);
+    parts.push(`famille : ${item ? item.f : state.famille}`);
+  }
+  if (state.yMin && state.yMin === state.yMax) parts.push(`année : ${state.yMin}`);
+  note.hidden = parts.length === 0;
+  note.replaceChildren();
+  if (parts.length === 0) return;
+  note.append(document.createTextNode(`Filtré sur ${parts.join(' · ')} — `));
+  const link = document.createElement('a');
+  link.className = 'name-link';
+  link.href = 'launches.html';
+  link.textContent = 'tous les lancements';
+  note.append(link);
+}
+
 async function boot() {
   try {
     const response = await fetch('data/launches.json', { cache: 'no-cache' });
@@ -407,6 +470,7 @@ async function boot() {
 
     fillControls();
     bind();
+    readUrlFilters();
     apply();
   } catch (error) {
     $('count').textContent = 'indisponible';
