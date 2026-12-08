@@ -85,7 +85,7 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th><button type="button" data-sort="crewed">Habité</button></th>
+            <th><button type="button" data-sort="date">Date</button></th>
             {# Le nom de la colonne est écrit ici, mais son contenu — et le lien
                vers la page du lanceur — sont rendus par explorer.js. #}
             <th><button type="button" data-sort="launcher">Lanceur</button></th>
@@ -127,8 +127,9 @@
       page ouvre cette liste filtrée sur le lanceur et l'année (<code>?lanceur=…&amp;annee=…</code>) ;
       les fiches de famille font de même avec <code>?famille=…</code>. Le regroupement se fait sur
       <code>LV_Type</code> à l'identique, sans recomposition de familles.
-      <strong>CU</strong> (charges utiles) : nombre d'objets lancés par le tir, étages et débris
-      compris ; le survol détaille combien sont des charges utiles. Un clic sur le nombre renvoie
+      <strong>CU</strong> (charges utiles) : nombre de charges utiles du tir ; le survol détaille
+      aussi les objets du tir, étages et débris compris. Une icône de personne à côté du nombre
+      signale un vol habité. Un clic sur le nombre renvoie
       vers la page des charges utiles filtrée sur le vol (<code>charges-utiles.html?vol=…</code>),
       qui affiche aussi combien d'objets du tir ne sont pas des charges utiles listées.
       <strong>Destination</strong> en vert pour un succès, en rouge pour un échec, en gris pour une
@@ -145,7 +146,7 @@
     </p>
 
     <p class="note" id="note-crewed">
-      <strong>Vol habité</strong> — colonne « Habité » (triable), filtre « Équipage » et note
+      <strong>Vol habité</strong> — icône de personne à côté du nombre CU, filtre « Équipage » et note
       ci-dessous : le GCAT encode la nature du vol dans le champ <code>Type</code> de ses
       charges utiles. Le <em>2e</em> caractère vaut <code>H</code> quand le vol emportait un
       équipage (<code>PH-H</code> pour Shenzhou 5), et le <em>4e</em> caractère <code>H</code>

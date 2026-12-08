@@ -623,6 +623,9 @@ code {
   background: rgba(255, 90, 77, 0.08);
 }
 
+/* Icône « vol habité », à côté du nombre CU. */
+.crew-icon { display: inline-flex; vertical-align: middle; margin-left: 0.45em; color: var(--ok); }
+
 /* Destination d'un tir, teintée selon son issue : succès, échec, inconnu. */
 .dest-ok { color: var(--ok); }
 .dest-ko { color: var(--ko); }
