@@ -86,7 +86,7 @@ libellés familles (10 premiers) :
   R-36 — sans nom long []
 classements par période : 4 page(s)
 7476 lancements, 32390 objets, 789 page(s) dont 446 page(s) de lanceur et 136 page(s) d'agence, 76 page(s) de site, 20 page(s) de pays, 95 page(s) de famille
-_site/ : 29061 Ko ; explorateur : 2680 Ko ; charges utiles : 4844 Ko
+_site/ : 29420 Ko ; explorateur : 2680 Ko ; charges utiles : 4844 Ko
 ```
 
 ## Poids des sorties
