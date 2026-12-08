@@ -636,6 +636,20 @@ code {
 .data-table td.rank-name { color: var(--fg); font-weight: 600; }
 .data-table td.rank-points { color: var(--fg); font-weight: 700; font-variant-numeric: tabular-nums; }
 
+/* Bandeau des filtres venus d'une fiche (lanceur, famille, année) sur l'explorateur. */
+.url-filters {
+  margin: 14px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.url-filters[hidden] { display: none; }
+
+/* Fiche : tableau par année, sans liste des tirs. */
+.yearly-table td.rank-points { color: var(--fg); font-weight: 700; }
+
 /* Sélecteur de période (année ou olympiade) : compact, avec boutons précédent / suivant. */
 .period-nav { display: flex; align-items: flex-end; gap: 8px; }
 .period-nav .field { width: 14em; max-width: 100%; }

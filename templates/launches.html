@@ -28,6 +28,10 @@
         <datalist id="launcher-list"></datalist>
       </label>
       <label class="field">
+        <span>Famille</span>
+        <select id="f-family"><option value="">toutes</option></select>
+      </label>
+      <label class="field">
         <span>Site</span>
         <select id="f-site"><option value="">tous</option></select>
       </label>
@@ -58,6 +62,8 @@
       </label>
       <button class="btn" id="f-reset" type="button">Réinitialiser</button>
     </div>
+
+    <p class="url-filters" id="url-filters" hidden></p>
 
     <div class="result-bar">
       <span id="count">{{ stats.launches | int_fr }} lancements</span>
@@ -120,7 +126,9 @@
       <strong>Lanceur</strong> : le nom de chaque ligne mène à la page de détail du lanceur
       (<code>lanceurs/fusee-…</code>), qui donne ses caractéristiques dérivées — premier et
       dernier vol, répartition des issues, vols habités, destination la plus fréquente, site
-      le plus utilisé — et la liste complète de ses tirs. Le regroupement se fait sur
+      le plus utilisé — et, année par année, ses tirs, points compris. Une année de cette
+      page ouvre cette liste filtrée sur le lanceur et l'année (<code>?lanceur=…&amp;annee=…</code>) ;
+      les fiches de famille font de même avec <code>?famille=…</code>. Le regroupement se fait sur
       <code>LV_Type</code> à l'identique, sans recomposition de familles.
       <strong>Objets / charges utiles</strong> : les deux compteurs d'un même tir partagent
       une colonne — objets lancés, puis charges utiles après la barre oblique. Un clic sur

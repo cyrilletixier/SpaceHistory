@@ -33,6 +33,7 @@ from .gcat import Translator
 from .launchers import launcher_slugs
 from .payloads import orbit_rank
 from .rendering import render
+from .yearly import yearly_rows
 
 
 ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789"
@@ -198,6 +199,7 @@ def describe_family(
         "top_destination_count": top_destination_count,
         "variants": variants,
         "rows": list(reversed(ordered)),
+        "yearly": yearly_rows(group, "famille", slug),
     }
 
 

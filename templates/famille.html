@@ -165,73 +165,39 @@
     </div>
 
     <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
-      <p class="kicker" style="margin:0">Les {{ family.attempts | int_fr }} tir(s)</p>
-      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">du plus récent au plus ancien</span>
+      <p class="kicker" style="margin:0">Par année</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">une ligne par année · cliquer pour voir ses tirs</span>
     </div>
 
-    <div class="table-wrap tall">
-      <table class="data-table">
+    <div class="table-wrap">
+      <table class="data-table yearly-table">
         <thead>
           <tr>
-            <th>Date</th>
-            <th>Mission / tag</th>
-            <th>Variante</th>
-            <th>Site</th>
-            <th>Agence</th>
-            <th class="num">Objets</th>
-            <th class="num">Masse en orbite</th>
-            <th>Destination</th>
-            <th>Statut</th>
-            <th>Hab.</th>
+            <th>Année</th>
+            <th class="num">Tirs</th>
+            <th class="num">Succès</th>
+            <th class="num">Échecs</th>
+            <th class="num">Taux</th>
+            <th class="num">Points</th>
           </tr>
         </thead>
         <tbody>
-          {% for item in family.rows %}
+          {% for row in family.yearly.rows %}
           <tr>
-            <td class="mono">{{ item.date }}</td>
-            <td><a class="name-link" href="{{ root }}charges-utiles.html?vol={{ item.tag | urlencode }}" title="Charges utiles de ce vol dans le catalogue">{{ item.tag }}</a></td>
-            <td>
-              {% if launcher_url(item.launcher) %}
-              <a class="name-link" href="{{ root }}{{ launcher_url(item.launcher) }}">{{ item.launcher }}</a>
-              {% else %}
-              {{ item.launcher or '—' }}
-              {% endif %}
-            </td>
-            <td>
-              {% if site_page_url(item.site_code) %}
-              <a class="name-link" href="{{ root }}{{ site_page_url(item.site_code) }}">{{ item.site }}</a>
-              {% else %}
-              {{ item.site or '—' }}
-              {% endif %}
-            </td>
-            <td class="muted">
-              {% if agency_url(item.agency_code) %}
-              <a class="name-link" href="{{ root }}{{ agency_url(item.agency_code) }}">{{ item.agency }}</a>
-              {% else %}
-              {{ item.agency or '—' }}
-              {% endif %}
-            </td>
-            <td class="num">{{ item.objects | int_fr }}</td>
-            <td class="num">{{ item.mass_kg | mass }}</td>
-            <td{% if item.destination_codes %} title="Codes GCAT : {{ item.destination_codes }}"{% endif %}>{{ item.destination or '—' }}</td>
-            <td>
-              {% if item.status == 'succès' %}<span class="pill ok">succès</span>
-              {% elif item.status == 'échec' %}<span class="pill ko">échec</span>
-              {% else %}<span class="pill">indéterminé</span>{% endif %}
-              {% if item.state %} <span class="mono dim">{{ item.state }}</span>{% endif %}
-            </td>
-            <td>
-              {% if item.crewed %}
-              <span class="pill ok" title="Vol habité — GCAT : 2e caractère du champ Type">habité</span>
-              {% else %}
-              <span class="dim">—</span>
-              {% endif %}
-            </td>
+            <td class="mono">{% if row.url %}<a class="name-link" href="{{ root }}{{ row.url }}" title="Lancements de {{ row.year }} : lancements de la famille">{{ row.year }}</a>{% else %}{{ row.year }}{% endif %}</td>
+            <td class="num">{{ row.attempts | int_fr }}</td>
+            <td class="num">{{ row.successes | int_fr }}</td>
+            <td class="num">{{ row.failures | int_fr }}</td>
+            <td class="num">{{ row.rate | pct }}</td>
+            <td class="num rank-points">{{ '%.2f' | format(row.points) | replace('.', ',') }}</td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
+    {% if family.yearly.undated %}
+    <p class="note">{{ family.yearly.undated | int_fr }} lancement(s) sans date ne figurent dans aucune année.</p>
+    {% endif %}
 
     <p class="note">
       Les tirs sont regroupés sur le champ <code>LV_Family</code> à l'identique : c'est le
