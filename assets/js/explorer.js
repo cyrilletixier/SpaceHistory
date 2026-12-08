@@ -18,7 +18,7 @@
    `cr` vaut 1 pour un vol habité. Le marqueur vient du GCAT (2e caractère du
    champ `Type` des charges utiles), pas d'une liste tenue à la main : le build
    l'a déjà agrégé au vol, le navigateur se contente de filtrer et d'afficher.
-   Il dispose pour cela de sa propre colonne « Habité », triable, plutôt qu'une
+   Il est signalé par une icône de personne à côté du nombre CU, plutôt qu'une
    pastille noyée dans la colonne des missions : un lecteur qui cherche à savoir
    si un tir était habité ne devrait pas avoir à déchiffrer un tag. */
 
@@ -49,7 +49,7 @@ function sortValue(item, key) {
     case 'site': return (item.s || '').toLowerCase();
     case 'agency': return (item.a || '').toLowerCase();
     case 'country': return (item.c || '').toLowerCase();
-    case 'objects': return item.o;
+    case 'objects': return item.pc || 0;
     case 'mass': return item.m || -1;
     case 'destination': return (item.dd || '').toLowerCase();
     case 'crewed': return item.cr || 0;
@@ -153,10 +153,12 @@ function renderPager() {
    l'immense majorité des 5 000 lignes ne l'est pas.
    Le survol rappelle d'où vient le marqueur : il est lu dans le catalogue, pas
    saisi à la main — la règle reste donc vérifiable à la source. */
-function crewedCell(item) {
-  if (!item.cr) return '<span class="dim">—</span>';
+/* Icône « vol habité » : un petit bonhomme, affiché à côté du nombre CU pour
+   les seuls vols habités. Rien pour les autres. */
+function crewedIcon(item) {
+  if (!item.cr) return '';
   const tip = 'Vol habité — GCAT : 2e caractère du champ Type des charges utiles';
-  return `<span class="pill ok" title="${esc(tip)}">habité</span>`;
+  return `<span class="crew-icon" title="${esc(tip)}" aria-label="Vol habité"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="8" cy="4.2" r="2.8" fill="currentColor"/><path d="M3.2 15.2v-4.1a4.8 4.8 0 0 1 9.6 0v4.1z" fill="currentColor"/></svg></span>`;
 }
 
 /* Cellule « lanceur » : le nom mène à la page de détail du lanceur, rendue au
@@ -203,10 +205,10 @@ function countryCell(item) {
   return `<a class="name-link" href="${url}" title="Caractéristiques et liste des tirs de ce pays">${label}</a>`;
 }
 
-/* Cellule « CU » (charges utiles) : le nombre d'objets du tir (étages, débris
-   compris, champ `o`), seul, sans le « / charges utiles » de l'ancienne colonne.
-   Le nombre mène à la page des charges utiles filtrée sur le vol ; le survol
-   détaille les deux compteurs. */
+/* Cellule « CU » (charges utiles) : le nombre de charges utiles du tir (`pc`),
+   qui mène à la page des charges utiles filtrée sur le vol. Pour un vol
+   habité, l'icône de personne suit le nombre. Le survol détaille les objets
+   du tir (étages, débris compris) et les charges utiles. */
 function objectsCell(item) {
   const objects = item.o || 0;
   const payloads = item.pc || 0;
@@ -219,7 +221,7 @@ function objectsCell(item) {
       : `${fmt.format(objects)} objet(s), dont ${fmt.format(payloads)} charge(s) utile(s) — voir le détail`)
     : `${fmt.format(objects)} objet(s), aucune charge utile cataloguée — voir le détail`;
 
-  return `<a class="pill" href="${url}" title="${esc(tip)}">${fmt.format(objects)}</a>`;
+  return `<a class="pill" href="${url}" title="${esc(tip)}">${fmt.format(payloads)}</a>${crewedIcon(item)}`;
 }
 
 /* Cellule « masse en orbite » : une somme inconnue s'affiche « — », pas « 0 ». */
@@ -251,7 +253,7 @@ function render() {
 
   tbody.innerHTML = slice.map((item) => `
     <tr>
-      <td>${crewedCell(item)}</td>
+      <td class="mono">${esc((item.d || '').slice(0, 10))}</td>
       <td>${launcherCell(item)}</td>
       <td${item.sc ? ` title="Code GCAT : ${esc(item.sc)}"` : ''}>${siteCell(item)}</td>
       <td class="dim"${item.ac ? ` title="Code GCAT : ${esc(item.ac)}"` : ''}>${agencyCell(item)}</td>

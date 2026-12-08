@@ -246,6 +246,7 @@
       <table class="data-table">
         <thead>
           <tr>
+            <th>Date</th>
             <th>Lanceur</th>
             <th>Site</th>
             <th>Agence</th>
@@ -258,6 +259,7 @@
         <tbody>
           {% for item in country.rows %}
           <tr>
+            <td class="mono">{{ item.date }}</td>
             <td>
               {% if launcher_url(item.launcher) %}
               <a class="name-link" href="{{ root }}{{ launcher_url(item.launcher) }}">{{ item.launcher }}</a>

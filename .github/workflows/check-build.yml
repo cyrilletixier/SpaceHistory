@@ -99,22 +99,21 @@ jobs:
             grep -q "id=\"$id\"" _site/launches.html \
               || { echo "contrôle manquant dans launches.html : $id" ; exit 1 ; }
           done
-          # La colonne « Habité » est écrite par le template (en-tête triable)
-          # mais remplie par explorer.js : si l'en-tête disparaît, le marqueur
-          # reste dans le JSON sans qu'aucune ligne du site ne l'affiche.
-          grep -q 'data-sort="crewed"' _site/launches.html \
-            || { echo "colonne « Habité » triable absente de launches.html" ; exit 1 ; }
-          grep -q 'crewedCell' _site/assets/js/explorer.js \
-            || { echo "rendu de la colonne « Habité » absent de explorer.js" ; exit 1 ; }
-          # Les colonnes « objets » et « charges utiles » sont fusionnées en une
-          # seule cellule cliquable : si l'en-tête fusionné disparaît, ou si
+          # Le vol habité est une icône de personne à côté du nombre CU, rendue
+          # par explorer.js : si le rendu disparaît, le marqueur reste dans le
+          # JSON sans qu'aucune ligne du site ne l'affiche.
+          grep -q 'crewedIcon' _site/assets/js/explorer.js \
+            || { echo "icône de vol habité absente de explorer.js" ; exit 1 ; }
+          # La colonne CU (charges utiles) est une cellule cliquable : si l'en-tête fusionné disparaît, ou si
           # l'ancienne colonne « charges utiles » revient, le lien vers la page
           # des charges utiles se casse sans qu'aucune erreur ne le dise.
           grep -q 'data-sort="objects"' _site/launches.html \
             || { echo "colonne « CU » absente de launches.html" ; exit 1 ; }
-          # Colonnes retirées de l'explorateur : Date (heure du lancement),
-          # Mission / tag et Statut. Si l'une revient, la demande n'est plus tenue.
-          for key in date tag status ; do
+          # La colonne Date est revenue (date seule, sans l'heure). Mission / tag
+          # et Statut restent retirées : si l'une revient, la demande n'est plus tenue.
+          grep -q 'data-sort="date"' _site/launches.html \
+            || { echo "colonne Date absente de launches.html" ; exit 1 ; }
+          for key in tag status ; do
             if grep -q "data-sort=\"$key\"" _site/launches.html ; then
               echo "colonne retirée encore présente dans launches.html : $key" ; exit 1
             fi
