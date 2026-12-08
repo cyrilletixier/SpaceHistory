@@ -19,7 +19,7 @@
       {% for row in rows %}
       <tr>
         {% if rk.show_rank %}<td class="num dim" style="padding-right:1.6em">{{ loop.index }}</td>{% endif %}
-        <td{% if row.tip %} title="{{ row.tip }}"{% endif %}>
+        <td class="rank-name"{% if row.tip %} title="{{ row.tip }}"{% endif %}>
           {# Un nom mène à sa page de détail selon le type de classement.
              Le slug vient du même regroupement, donc les deux pages comptent
              exactement les mêmes tirs. #}
@@ -52,7 +52,7 @@
         <td class="num">{{ row.successes | int_fr }}</td>
         <td class="num">{{ row.failures | int_fr }}</td>
         <td class="num">{{ row.rate | pct }}</td>
-        {% if rk.show_points %}<td class="num">{{ '%.2f' | format(row.points) | replace('.', ',') }}</td>{% endif %}
+        {% if rk.show_points %}<td class="num rank-points">{{ '%.2f' | format(row.points) | replace('.', ',') }}</td>{% endif %}
         <td class="num">{{ row.objects | int_fr }}</td>
         {% if rk.show_period %}
         <td class="num dim">{% if row.first %}{{ row.first }}–{{ row.last }}{% else %}—{% endif %}</td>

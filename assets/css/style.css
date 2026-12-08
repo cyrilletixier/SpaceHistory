@@ -632,6 +632,28 @@ code {
 
 .name-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
+/* Classements : le nom du lanceur ou de la famille et les points se lisent d'un coup d'œil. */
+.data-table td.rank-name { color: var(--fg); font-weight: 600; }
+.data-table td.rank-points { color: var(--fg); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Sélecteur de période (année ou olympiade) : compact, avec boutons précédent / suivant. */
+.period-nav { display: flex; align-items: flex-end; gap: 8px; }
+.period-nav .field { width: 14em; max-width: 100%; }
+.period-nav .field select { padding: 6px 10px; }
+.period-nav .period-step {
+  height: 33px;
+  min-width: 36px;
+  padding: 0 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 13px;
+  cursor: pointer;
+}
+.period-nav .period-step:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.period-nav .period-step:disabled { opacity: 0.35; cursor: default; }
+
 /* Valeur de KPI cliquable (lanceur le plus utilisé d'une agence) : la valeur
    est un libellé, pas un nombre — le filet du lien se cale sous le texte et
    l'accent n'apparaît qu'au survol, comme pour les noms des tableaux. */
