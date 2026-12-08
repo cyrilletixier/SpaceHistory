@@ -138,8 +138,8 @@
               {% endif %}
             </td>
             <td>
-              {% if rocket.country_slug %}
-              <a class="name-link" href="{{ root }}pays/pays-{{ rocket.country_slug }}.html">{{ rocket.country }}</a>
+              {% if country_url(rocket.country_code or rocket.country) %}
+              <a class="name-link" href="{{ root }}{{ country_url(rocket.country_code or rocket.country) }}">{{ rocket.country }}</a>
               {% elif rocket.country %}
               {{ rocket.country }}
               {% else %}

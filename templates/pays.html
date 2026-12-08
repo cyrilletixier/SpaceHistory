@@ -103,8 +103,8 @@
       <div class="kpi">
         <span class="kpi-label">Site le plus utilisé</span>
         <strong class="kpi-value">
-          {% if country.top_site_code %}
-          <a href="{{ root }}sites/site-{{ country.top_site_code | lower | replace(' ', '-') | replace('.', '') }}.html">{{ country.top_site }}</a>
+          {% if site_page_url(country.top_site_code) %}
+          <a href="{{ root }}{{ site_page_url(country.top_site_code) }}">{{ country.top_site }}</a>
           {% else %}
           {{ country.top_site or '—' }}
           {% endif %}
@@ -114,8 +114,8 @@
       <div class="kpi">
         <span class="kpi-label">Lanceur le plus utilisé</span>
         <strong class="kpi-value">
-          {% if country.top_launcher_code %}
-          <a href="{{ root }}lanceurs/fusee-{{ country.top_launcher_code | lower | replace(' ', '-') | replace('.', '') }}.html">{{ country.top_launcher }}</a>
+          {% if launcher_url(country.top_launcher_code) %}
+          <a href="{{ root }}{{ launcher_url(country.top_launcher_code) }}">{{ country.top_launcher }}</a>
           {% else %}
           {{ country.top_launcher or '—' }}
           {% endif %}
@@ -125,8 +125,8 @@
       <div class="kpi">
         <span class="kpi-label">Agence la plus active</span>
         <strong class="kpi-value">
-          {% if country.top_agency_code %}
-          <a href="{{ root }}agences/agence-{{ country.top_agency_code | lower | replace(' ', '-') | replace('/', '-') }}.html">{{ country.top_agency }}</a>
+          {% if agency_url(country.top_agency_code) %}
+          <a href="{{ root }}{{ agency_url(country.top_agency_code) }}">{{ country.top_agency }}</a>
           {% else %}
           {{ country.top_agency or '—' }}
           {% endif %}
@@ -153,8 +153,8 @@
           {% for launcher in country.top_launchers %}
           <tr>
             <td>
-              {% if launcher.code %}
-              <a class="name-link" href="{{ root }}lanceurs/fusee-{{ launcher.code | lower | replace(' ', '-') | replace('.', '') }}.html">{{ launcher.name }}</a>
+              {% if launcher_url(launcher.code) %}
+              <a class="name-link" href="{{ root }}{{ launcher_url(launcher.code) }}">{{ launcher.name }}</a>
               {% else %}
               {{ launcher.name }}
               {% endif %}
@@ -187,8 +187,8 @@
           {% for site in country.top_sites %}
           <tr>
             <td>
-              {% if site.code %}
-              <a class="name-link" href="{{ root }}sites/site-{{ site.code | lower | replace(' ', '-') | replace('.', '') }}.html">{{ site.name }}</a>
+              {% if site_page_url(site.code) %}
+              <a class="name-link" href="{{ root }}{{ site_page_url(site.code) }}">{{ site.name }}</a>
               {% else %}
               {{ site.name }}
               {% endif %}
@@ -221,8 +221,8 @@
           {% for agency in country.top_agencies %}
           <tr>
             <td>
-              {% if agency.code %}
-              <a class="name-link" href="{{ root }}agences/agence-{{ agency.code | lower | replace(' ', '-') | replace('/', '-') }}.html">{{ agency.name }}</a>
+              {% if agency_url(agency.code) %}
+              <a class="name-link" href="{{ root }}{{ agency_url(agency.code) }}">{{ agency.name }}</a>
               {% else %}
               {{ agency.name }}
               {% endif %}
@@ -264,22 +264,22 @@
             <td class="mono">{{ item.date }}</td>
             <td><a class="name-link" href="{{ root }}charges-utiles.html?vol={{ item.tag | urlencode }}" title="Charges utiles de ce vol dans le catalogue">{{ item.tag }}</a></td>
             <td>
-              {% if item.lvs %}
-              <a class="name-link" href="{{ root }}lanceurs/fusee-{{ item.lvs }}.html">{{ item.lv }}</a>
+              {% if launcher_url(item.launcher) %}
+              <a class="name-link" href="{{ root }}{{ launcher_url(item.launcher) }}">{{ item.launcher }}</a>
               {% else %}
-              {{ item.lv or '—' }}
+              {{ item.launcher or '—' }}
               {% endif %}
             </td>
             <td>
-              {% if item.ss %}
-              <a class="name-link" href="{{ root }}sites/site-{{ item.ss }}.html">{{ item.s }}</a>
+              {% if site_page_url(item.site_code) %}
+              <a class="name-link" href="{{ root }}{{ site_page_url(item.site_code) }}">{{ item.site }}</a>
               {% else %}
-              {{ item.s or '—' }}
+              {{ item.site or '—' }}
               {% endif %}
             </td>
             <td class="muted">
-              {% if item.ags %}
-              <a class="name-link" href="{{ root }}agences/agence-{{ item.ags }}.html">{{ item.agency }}</a>
+              {% if agency_url(item.agency_code) %}
+              <a class="name-link" href="{{ root }}{{ agency_url(item.agency_code) }}">{{ item.agency }}</a>
               {% else %}
               {{ item.agency or '—' }}
               {% endif %}

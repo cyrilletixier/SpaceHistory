@@ -101,8 +101,8 @@
       <div class="kpi">
         <span class="kpi-label">Lanceur le plus utilisé</span>
         <strong class="kpi-value">
-          {% if site.top_launcher_code %}
-          <a href="{{ root }}lanceurs/fusee-{{ site.top_launcher_code | lower | replace(' ', '-') | replace('.', '') }}.html">{{ site.top_launcher }}</a>
+          {% if launcher_url(site.top_launcher_code) %}
+          <a href="{{ root }}{{ launcher_url(site.top_launcher_code) }}">{{ site.top_launcher }}</a>
           {% else %}
           {{ site.top_launcher or '—' }}
           {% endif %}
@@ -112,8 +112,8 @@
       <div class="kpi">
         <span class="kpi-label">Agence la plus active</span>
         <strong class="kpi-value">
-          {% if site.top_agency_code %}
-          <a href="{{ root }}agences/agence-{{ site.top_agency_code | lower | replace(' ', '-') | replace('/', '-') }}.html">{{ site.top_agency }}</a>
+          {% if agency_url(site.top_agency_code) %}
+          <a href="{{ root }}{{ agency_url(site.top_agency_code) }}">{{ site.top_agency }}</a>
           {% else %}
           {{ site.top_agency or '—' }}
           {% endif %}
@@ -148,15 +148,15 @@
             <td class="mono">{{ item.date }}</td>
             <td><a class="name-link" href="{{ root }}charges-utiles.html?vol={{ item.tag | urlencode }}" title="Charges utiles de ce vol dans le catalogue">{{ item.tag }}</a></td>
             <td>
-              {% if item.lvs %}
-              <a class="name-link" href="{{ root }}lanceurs/fusee-{{ item.lvs }}.html">{{ item.lv }}</a>
+              {% if launcher_url(item.launcher) %}
+              <a class="name-link" href="{{ root }}{{ launcher_url(item.launcher) }}">{{ item.launcher }}</a>
               {% else %}
-              {{ item.lv or '—' }}
+              {{ item.launcher or '—' }}
               {% endif %}
             </td>
             <td class="muted">
-              {% if item.ags %}
-              <a class="name-link" href="{{ root }}agences/agence-{{ item.ags }}.html">{{ item.agency }}</a>
+              {% if agency_url(item.agency_code) %}
+              <a class="name-link" href="{{ root }}{{ agency_url(item.agency_code) }}">{{ item.agency }}</a>
               {% else %}
               {{ item.agency or '—' }}
               {% endif %}
