@@ -1,0 +1,24 @@
+# Libellés lisibles des codes LVState (pays de l'engin porteur). Écrit à la main, relu avant publication.
+# Colonnes : code GCAT, nom affiché, pays de rattachement (vide si identique au nom), remarque.
+# Le regroupement reste fait sur le code : URSS (SU) et Russie (RU) restent deux pages distinctes.
+code	nom	rattachement	remarque
+US	États-Unis		
+SU	URSS	Russie, successeur depuis 1992	Pas de regroupement avec RU : deux pages distinctes
+RU	Russie	Successeur de l'URSS (depuis 1992)	
+CN	Chine		
+F	France		
+IN	Inde		
+J	Japon		
+NZ	Nouvelle-Zélande		
+KR	Corée du Sud	Corée	République de Corée (Hanguk)
+KP	Corée du Nord	Corée	République populaire démocratique de Corée (Choson)
+IR	Iran		
+IL	Israël		
+I	Italie		
+D	Allemagne		République fédérale ; les 7 tirs de ce code datent de 2025-2026
+UK	Royaume-Uni		
+CYM	Îles Caïmans	Royaume-Uni (territoire d'outre-mer)	Pavillon de la plateforme Sea Launch, à vérifier
+BR	Brésil		
+AU	Australie		
+I-ESA	ESA	Europe, organisation intergouvernementale	Pas un pays
+I-ELDO	ELDO	Europe, organisation intergouvernementale	Pas un pays, précurseur de l'ESA

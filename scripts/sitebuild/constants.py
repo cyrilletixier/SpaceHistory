@@ -9,6 +9,8 @@ from pathlib import Path
 
 # scripts/sitebuild/constants.py → racine du dépôt (trois niveaux au-dessus).
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+# Libellés lisibles des codes de pays (LVState), écrits à la main.
+PAYS_LOOKUP = REPO_ROOT / "data" / "lookups" / "pays.tsv"
 SITE_URL = "https://cyrilletixier.github.io/SpaceHistory"
 
 IDENT = re.compile(r"^[A-Za-z][A-Za-z0-9_.\-]*$")
