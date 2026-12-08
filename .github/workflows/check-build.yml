@@ -111,7 +111,14 @@ jobs:
           # l'ancienne colonne « charges utiles » revient, le lien vers la page
           # des charges utiles se casse sans qu'aucune erreur ne le dise.
           grep -q 'data-sort="objects"' _site/launches.html \
-            || { echo "colonne « Objets / charges utiles » absente de launches.html" ; exit 1 ; }
+            || { echo "colonne « CU » absente de launches.html" ; exit 1 ; }
+          # Colonnes retirées de l'explorateur : Date (heure du lancement),
+          # Mission / tag et Statut. Si l'une revient, la demande n'est plus tenue.
+          for key in date tag status ; do
+            if grep -q "data-sort=\"$key\"" _site/launches.html ; then
+              echo "colonne retirée encore présente dans launches.html : $key" ; exit 1
+            fi
+          done
           if grep -q 'data-sort="payloads"' _site/launches.html ; then
             echo "colonne « Charges utiles » séparée encore présente : la fusion n'est plus effective" ; exit 1
           fi
