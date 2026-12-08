@@ -85,8 +85,6 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th><button type="button" data-sort="date">Date</button></th>
-            <th><button type="button" data-sort="tag">Mission / tag</button></th>
             <th><button type="button" data-sort="crewed">Habité</button></th>
             {# Le nom de la colonne est écrit ici, mais son contenu — et le lien
                vers la page du lanceur — sont rendus par explorer.js. #}
@@ -94,10 +92,9 @@
             <th><button type="button" data-sort="site">Site</button></th>
             <th><button type="button" data-sort="agency">Agence</button></th>
             <th><button type="button" data-sort="country">Pays</button></th>
-            <th class="num"><button type="button" data-sort="objects">Objets / charges utiles</button></th>
+            <th class="num col-cu"><button type="button" data-sort="objects" title="Charges utiles : objets du tir, étages et débris compris">CU</button></th>
             <th class="num"><button type="button" data-sort="mass">Masse en orbite</button></th>
             <th><button type="button" data-sort="destination">Destination</button></th>
-            <th><button type="button" data-sort="status">Statut</button></th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -130,11 +127,12 @@
       page ouvre cette liste filtrée sur le lanceur et l'année (<code>?lanceur=…&amp;annee=…</code>) ;
       les fiches de famille font de même avec <code>?famille=…</code>. Le regroupement se fait sur
       <code>LV_Type</code> à l'identique, sans recomposition de familles.
-      <strong>Objets / charges utiles</strong> : les deux compteurs d'un même tir partagent
-      une colonne — objets lancés, puis charges utiles après la barre oblique. Un clic sur
-      l'ensemble renvoie vers la page des charges utiles filtrée sur le vol
-      (<code>charges-utiles.html?vol=…</code>), qui affiche aussi combien d'objets du tir
-      (étages, débris) ne sont pas des charges utiles listées.
+      <strong>CU</strong> (charges utiles) : nombre d'objets lancés par le tir, étages et débris
+      compris ; le survol détaille combien sont des charges utiles. Un clic sur le nombre renvoie
+      vers la page des charges utiles filtrée sur le vol (<code>charges-utiles.html?vol=…</code>),
+      qui affiche aussi combien d'objets du tir ne sont pas des charges utiles listées.
+      <strong>Destination</strong> en vert pour un succès, en rouge pour un échec, en gris pour une
+      issue inconnue ; le filtre « Statut » reste disponible.
       <strong>Masse en orbite</strong> : somme du champ <code>Mass</code> de
       <code>satcat.tsv</code> pour les charges utiles (= <code>Type</code> commençant par
       <code>P</code>) effectivement cataloguées en orbite ; le <code>0</code> de remplissage du

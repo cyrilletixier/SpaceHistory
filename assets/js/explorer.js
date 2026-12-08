@@ -45,7 +45,6 @@ const destinationsOf = (item) => (item.dd || '').split(' · ').filter(Boolean);
 
 function sortValue(item, key) {
   switch (key) {
-    case 'tag': return item.t.toLowerCase();
     case 'launcher': return (item.lv || '').toLowerCase();
     case 'site': return (item.s || '').toLowerCase();
     case 'agency': return (item.a || '').toLowerCase();
@@ -54,7 +53,6 @@ function sortValue(item, key) {
     case 'mass': return item.m || -1;
     case 'destination': return (item.dd || '').toLowerCase();
     case 'crewed': return item.cr || 0;
-    case 'status': return item.st;
     default: return item.k;
   }
 }
@@ -205,10 +203,10 @@ function countryCell(item) {
   return `<a class="name-link" href="${url}" title="Caractéristiques et liste des tirs de ce pays">${label}</a>`;
 }
 
-/* Cellule « objets / charges utiles » : les deux compteurs d'un même tir dans
-   une seule cellule, cliquable vers la page filtrée sur le vol. Le nombre
-   d'objets du vol (étages, débris compris) vient d'`o`, celui des charges
-   utiles de `pc` ; le survol rappelle combien sont cataloguées en orbite. */
+/* Cellule « CU » (charges utiles) : le nombre d'objets du tir (étages, débris
+   compris, champ `o`), seul, sans le « / charges utiles » de l'ancienne colonne.
+   Le nombre mène à la page des charges utiles filtrée sur le vol ; le survol
+   détaille les deux compteurs. */
 function objectsCell(item) {
   const objects = item.o || 0;
   const payloads = item.pc || 0;
@@ -221,8 +219,7 @@ function objectsCell(item) {
       : `${fmt.format(objects)} objet(s), dont ${fmt.format(payloads)} charge(s) utile(s) — voir le détail`)
     : `${fmt.format(objects)} objet(s), aucune charge utile cataloguée — voir le détail`;
 
-  const payloadsLabel = payloads ? ` <span class="dim">/ ${fmt.format(payloads)}</span>` : '';
-  return `<a class="pill" href="${url}" title="${esc(tip)}">${fmt.format(objects)}</a>${payloadsLabel}`;
+  return `<a class="pill" href="${url}" title="${esc(tip)}">${fmt.format(objects)}</a>`;
 }
 
 /* Cellule « masse en orbite » : une somme inconnue s'affiche « — », pas « 0 ». */
@@ -236,10 +233,15 @@ function massCell(item) {
   return `<span title="${esc(tip)}">${fmt.format(item.m)}\u00a0kg</span>`;
 }
 
+/* Cellule « destination » : couleur selon l'issue du tir — vert pour un succès,
+   rouge pour un échec, neutre pour une issue inconnue. */
+const DESTINATION_CLASS = { 'succès': 'dest-ok', 'échec': 'dest-ko' };
+
 function destinationCell(item) {
   if (!item.dd) return '<span class="dim">—</span>';
   const tip = item.dc ? `codes GCAT : ${item.dc}` : '';
-  return `<span${tip ? ` title="${esc(tip)}"` : ''}>${esc(item.dd)}</span>`;
+  const tone = DESTINATION_CLASS[item.st] || 'dest-unknown';
+  return `<span class="${tone}"${tip ? ` title="${esc(tip)}"` : ''}>${esc(item.dd)}</span>`;
 }
 
 function render() {
@@ -249,8 +251,6 @@ function render() {
 
   tbody.innerHTML = slice.map((item) => `
     <tr>
-      <td class="mono">${esc(item.d)}</td>
-      <td>${esc(item.t)}</td>
       <td>${crewedCell(item)}</td>
       <td>${launcherCell(item)}</td>
       <td${item.sc ? ` title="Code GCAT : ${esc(item.sc)}"` : ''}>${siteCell(item)}</td>
@@ -259,7 +259,6 @@ function render() {
       <td class="num">${objectsCell(item)}</td>
       <td class="num">${massCell(item)}</td>
       <td>${destinationCell(item)}</td>
-      <td>${esc(item.st)}${item.c ? ` <span class="mono dim">${esc(item.c)}</span>` : ''}</td>
     </tr>`).join('');
 
   $('count').textContent = `${fmt.format(view.length)} lancement${view.length > 1 ? 's' : ''}`;

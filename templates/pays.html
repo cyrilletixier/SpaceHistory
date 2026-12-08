@@ -246,23 +246,18 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th>Date</th>
-            <th>Mission / tag</th>
             <th>Lanceur</th>
             <th>Site</th>
             <th>Agence</th>
             <th class="num">Objets</th>
             <th class="num">Masse en orbite</th>
             <th>Destination</th>
-            <th>Statut</th>
             <th>Hab.</th>
           </tr>
         </thead>
         <tbody>
           {% for item in country.rows %}
           <tr>
-            <td class="mono">{{ item.date }}</td>
-            <td><a class="name-link" href="{{ root }}charges-utiles.html?vol={{ item.tag | urlencode }}" title="Charges utiles de ce vol dans le catalogue">{{ item.tag }}</a></td>
             <td>
               {% if launcher_url(item.launcher) %}
               <a class="name-link" href="{{ root }}{{ launcher_url(item.launcher) }}">{{ item.launcher }}</a>
@@ -286,13 +281,7 @@
             </td>
             <td class="num">{{ item.objects | int_fr }}</td>
             <td class="num">{{ item.mass_kg | mass }}</td>
-            <td{% if item.destination_codes %} title="Codes GCAT : {{ item.destination_codes }}"{% endif %}>{{ item.destination or '—' }}</td>
-            <td>
-              {% if item.status == 'succès' %}<span class="pill ok">succès</span>
-              {% elif item.status == 'échec' %}<span class="pill ko">échec</span>
-              {% else %}<span class="pill">indéterminé</span>{% endif %}
-              {% if item.state %} <span class="mono dim">{{ item.state }}</span>{% endif %}
-            </td>
+            <td{% if item.destination_codes %} title="Codes GCAT : {{ item.destination_codes }}"{% endif %}><span class="{% if item.status == 'succès' %}dest-ok{% elif item.status == 'échec' %}dest-ko{% else %}dest-unknown{% endif %}">{{ item.destination or '—' }}</span></td>
             <td>
               {% if item.crewed %}
               <span class="pill ok" title="Vol habité — GCAT : 2e caractère du champ Type">habité</span>

@@ -623,6 +623,17 @@ code {
   background: rgba(255, 90, 77, 0.08);
 }
 
+/* Destination d'un tir, teintée selon son issue : succès, échec, inconnu. */
+.dest-ok { color: var(--ok); }
+.dest-ko { color: var(--ko); }
+.dest-unknown { color: var(--dim); }
+
+/* Colonne « CU » (charges utiles) : étroite, elle ne porte qu'un nombre. */
+.data-table .col-cu { width: 6.5em; }
+/* Le bouton d'en-tête de la colonne CU garde sa taille de libellé, calée à droite
+   comme les autres colonnes numériques, au lieu de déborder de la colonne. */
+.data-table thead th.col-cu button { width: auto; margin-left: auto; }
+
 /* ------------------------------------------------------------------- liens */
 
 /* Nom cliquable (lanceur dans une table, agence, mission vers ses charges
