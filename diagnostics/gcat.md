@@ -7,13 +7,13 @@ des codes d'issue, pas pour publier quoi que ce soit.
 ## `launchlog.tsv`
 
 - colonnes : **20**
-- lignes de données : **32363**
+- lignes de données : **32390**
 - largeurs rencontrées : [20]
 
 Deux premières lignes brutes (onglets visibles, tronquées) :
 
 ```
-'# Updated 2026 Dec  4 0101:56'
+'# Updated 2026 Dec  6 1018:48'
 '1957 ALP  \t1957 Oct  4 1928:34\t1957 ALP 2\tP           \t1-y ISZ\tPS-1\tS00002    \tOKB1\tSU\tSputnik 8K71PS\tM1-PS\t-\tNIIP-5\tLC1\t-\t-\tMVS\tSU\tOS  \tEnergiya'
 ```
 
@@ -21,38 +21,38 @@ Deux premières lignes brutes (onglets visibles, tronquées) :
 
 | # | colonne | non vides | OS | OF | commence par O | valeurs les plus fréquentes |
 |---|---|---|---|---|---|---|
-| 0 | `Launch_Tag` | 32363 | 0 | 0 | 0 | `2021-006`×145, `2025-276`×130, `2025-009`×116, `2024-149`×115, `2026-227`×115, `2023-001`×114 |
-| 1 | `Launch_Date` | 32363 | 0 | 0 | 0 | `2021 Jan 24 1500`×145, `2025 Nov 28 1844:30`×130, `2025 Jan 14 1909:00`×116, `2024 Aug 16 1856:00`×115, `2026 Oct  1 1832:00`×115, `2023 Jan  3 1455:56`×114 |
-| 2 | `Piece` | 32363 | 0 | 0 | 0 | `2026-F07`×40, `2014-F02`×30, `1982-F01`×25, `1983-F01`×25, `1991-F02`×25, `1985-089`×24 |
-| 3 | `Type` | 32363 | 0 | 0 | 0 | `P      O  M`×10203, `P`×8499, `P      R  M`×1657, `P      L  M`×1256, `P   G`×1011, `PX-RT--`×732 |
-| 4 | `Name` | 32363 | 25 | 1 | 1329 | `Spuskaemaya Kapsula`×368, `Molniya-1`×86, `Molniya-3`×53, `Kosmos`×50, `[Kosmos]`×45, `Raduga`×35 |
-| 5 | `PLName` | 32363 | 25 | 0 | 1418 | `ESO`×766, `SpK`×215, `Strela-3`×118, `SRV`×108, `-`×85, `Qianfan`×72 |
-| 6 | `JCAT` | 32363 | 0 | 0 | 0 | `S00002`×1, `S00003`×1, `F00002`×1, `S00004`×1, `F00004`×1, `F00006`×1 |
-| 7 | `SatOwner` | 32363 | 17 | 0 | 1165 | `SPXS`×13182, `PVO`×1017, `PLAN`×572, `GUKOSR`×543, `ONEWEBN`×526, `KUIP`×474 |
-| 8 | `SatState` | 32363 | 0 | 0 | 3 | `US`×20405, `SU`×4052, `CN`×2330, `RU`×1434, `UK`×849, `J`×484 |
-| 9 | `LV_Type` | 32363 | 1 | 0 | 1 | `Falcon 9`×16480, `Kosmos 11K65M`×1480, `Soyuz-U`×901, `Soyuz-2-1B`×851, `Space Shuttle`×493, `Tsiklon-3`×349 |
-| 10 | `Flight_ID` | 32363 | 1 | 0 | 4 | `-`×255, `Y1`×164, `Y2`×158, `107/B1058.5  F107`×145, `564/B1071.30 F570`×130, `Y3`×118 |
-| 11 | `Platform` | 32363 | 0 | 0 | 36 | `-`×31538, `MLP1`×174, `MLP2`×141, `DFHT`×120, `MLP3`×93, `L-1011`×82 |
-| 12 | `Launch_Site` | 32363 | 0 | 0 | 0 | `CC`×9240, `VSFBS`×6319, `KSC`×2770, `NIIP-53`×2513, `GIK-5`×1383, `NIIP-5`×1113 |
-| 13 | `Launch_Pad` | 32363 | 0 | 0 | 155 | `LC40`×7924, `SLC4E`×6678, `LC39A`×2553, `LC31`×925, `LC1`×798, `LC132/2`×585 |
-| 14 | `Ascent_Site` | 32363 | 0 | 0 | 0 | `-`×32216, `WTR`×82, `WI`×34, `ETR`×15, `CELS`×9, `KMR`×5 |
-| 15 | `Ascent_Pad` | 32363 | 0 | 0 | 0 | `-`×32216, `PAWA`×41, `LP3`×35, `MFWA`×15, `LP15`×14, `LP1`×12 |
-| 16 | `Agency` | 32363 | 259 | 0 | 273 | `SPX`×16695, `RVSN`×2162, `UNKS`×1854, `AE`×817, `SAST`×767, `CALT`×752 |
-| 17 | `LVState` | 32363 | 0 | 0 | 0 | `US`×21074, `SU`×4029, `CN`×2431, `RU`×2110, `F`×1296, `IN`×593 |
-| 18 | `Launch_Code` | 32363 | 30813 | 1076 | 31889 | `OS`×30610, `OF`×937, `DS`×446, `OF40`×117, `OS89`×73, `OS95`×52 |
-| 19 | `LTCite` | 32363 | 0 | 0 | 10 | `Wire`×12694, `nasaspaceflight.com`×4958, `SpaceX`×4332, `AK15/RAEX`×2422, `spaceflightnow.com`×1418, `VCR`×474 |
+| 0 | `Launch_Tag` | 32390 | 0 | 0 | 0 | `2021-006`×145, `2025-276`×130, `2025-009`×116, `2024-149`×115, `2026-227`×115, `2023-001`×114 |
+| 1 | `Launch_Date` | 32390 | 0 | 0 | 0 | `2021 Jan 24 1500`×145, `2025 Nov 28 1844:30`×130, `2025 Jan 14 1909:00`×116, `2024 Aug 16 1856:00`×115, `2026 Oct  1 1832:00`×115, `2023 Jan  3 1455:56`×114 |
+| 2 | `Piece` | 32390 | 0 | 0 | 0 | `2026-F07`×40, `2014-F02`×30, `1982-F01`×25, `1983-F01`×25, `1991-F02`×25, `1985-089`×24 |
+| 3 | `Type` | 32390 | 0 | 0 | 0 | `P      O  M`×10203, `P`×8503, `P      R  M`×1659, `P      L  M`×1254, `P   G`×1011, `PX-RT--`×732 |
+| 4 | `Name` | 32390 | 25 | 1 | 1329 | `Spuskaemaya Kapsula`×368, `Molniya-1`×86, `Molniya-3`×53, `Kosmos`×50, `[Kosmos]`×45, `Raduga`×35 |
+| 5 | `PLName` | 32390 | 25 | 0 | 1418 | `ESO`×766, `SpK`×215, `Strela-3`×118, `SRV`×108, `-`×85, `Qianfan`×72 |
+| 6 | `JCAT` | 32390 | 0 | 0 | 0 | `S00002`×1, `S00003`×1, `F00002`×1, `S00004`×1, `F00004`×1, `F00006`×1 |
+| 7 | `SatOwner` | 32390 | 17 | 0 | 1165 | `SPXS`×13182, `PVO`×1017, `PLAN`×572, `GUKOSR`×543, `ONEWEBN`×526, `KUIP`×474 |
+| 8 | `SatState` | 32390 | 0 | 0 | 3 | `US`×20428, `SU`×4052, `CN`×2330, `RU`×1434, `UK`×849, `J`×484 |
+| 9 | `LV_Type` | 32390 | 1 | 0 | 1 | `Falcon 9`×16507, `Kosmos 11K65M`×1480, `Soyuz-U`×901, `Soyuz-2-1B`×851, `Space Shuttle`×493, `Tsiklon-3`×349 |
+| 10 | `Flight_ID` | 32390 | 1 | 0 | 4 | `-`×255, `Y1`×164, `Y2`×158, `107/B1058.5  F107`×145, `564/B1071.30 F570`×130, `Y3`×118 |
+| 11 | `Platform` | 32390 | 0 | 0 | 36 | `-`×31565, `MLP1`×174, `MLP2`×141, `DFHT`×120, `MLP3`×93, `L-1011`×82 |
+| 12 | `Launch_Site` | 32390 | 0 | 0 | 0 | `CC`×9245, `VSFBS`×6341, `KSC`×2770, `NIIP-53`×2513, `GIK-5`×1383, `NIIP-5`×1113 |
+| 13 | `Launch_Pad` | 32390 | 0 | 0 | 155 | `LC40`×7929, `SLC4E`×6700, `LC39A`×2553, `LC31`×925, `LC1`×798, `LC132/2`×585 |
+| 14 | `Ascent_Site` | 32390 | 0 | 0 | 0 | `-`×32243, `WTR`×82, `WI`×34, `ETR`×15, `CELS`×9, `KMR`×5 |
+| 15 | `Ascent_Pad` | 32390 | 0 | 0 | 0 | `-`×32243, `PAWA`×41, `LP3`×35, `MFWA`×15, `LP15`×14, `LP1`×12 |
+| 16 | `Agency` | 32390 | 259 | 0 | 273 | `SPX`×16722, `RVSN`×2162, `UNKS`×1854, `AE`×817, `SAST`×767, `CALT`×752 |
+| 17 | `LVState` | 32390 | 0 | 0 | 0 | `US`×21101, `SU`×4029, `CN`×2431, `RU`×2110, `F`×1296, `IN`×593 |
+| 18 | `Launch_Code` | 32390 | 30840 | 1076 | 31916 | `OS`×30637, `OF`×937, `DS`×446, `OF40`×117, `OS89`×73, `OS95`×52 |
+| 19 | `LTCite` | 32390 | 0 | 0 | 10 | `Wire`×12699, `nasaspaceflight.com`×4980, `SpaceX`×4332, `AK15/RAEX`×2422, `spaceflightnow.com`×1418, `VCR`×474 |
 
 ### Colonnes à codes courts
 
-- `LVState` (#17, 100% de codes courts) : `US`×21074, `SU`×4029, `CN`×2431, `RU`×2110, `F`×1296, `IN`×593, `J`×336, `NZ`×292
-- `SatState` (#8, 99% de codes courts) : `US`×20405, `SU`×4052, `CN`×2330, `RU`×1434, `UK`×849, `J`×484, `F`×216, `D`×209
-- `Launch_Code` (#18, 99% de codes courts) : `OS`×30610, `OF`×937, `DS`×446, `OF40`×117, `OS89`×73, `OS95`×52, `OS75`×46, `OS85`×19
-- `Agency` (#16, 58% de codes courts) : `SPX`×16695, `RVSN`×2162, `UNKS`×1854, `AE`×817, `SAST`×767, `CALT`×752, `AFSSD`×695, `ULAL`×517
-- `Launch_Site` (#12, 52% de codes courts) : `CC`×9240, `VSFBS`×6319, `KSC`×2770, `NIIP-53`×2513, `GIK-5`×1383, `NIIP-5`×1113, `VS`×1014, `CSG`×900
+- `LVState` (#17, 100% de codes courts) : `US`×21101, `SU`×4029, `CN`×2431, `RU`×2110, `F`×1296, `IN`×593, `J`×336, `NZ`×292
+- `SatState` (#8, 99% de codes courts) : `US`×20428, `SU`×4052, `CN`×2330, `RU`×1434, `UK`×849, `J`×484, `F`×216, `D`×209
+- `Launch_Code` (#18, 99% de codes courts) : `OS`×30637, `OF`×937, `DS`×446, `OF40`×117, `OS89`×73, `OS95`×52, `OS75`×46, `OS85`×19
+- `Agency` (#16, 58% de codes courts) : `SPX`×16722, `RVSN`×2162, `UNKS`×1854, `AE`×817, `SAST`×767, `CALT`×752, `AFSSD`×695, `ULAL`×517
+- `Launch_Site` (#12, 52% de codes courts) : `CC`×9245, `VSFBS`×6341, `KSC`×2770, `NIIP-53`×2513, `GIK-5`×1383, `NIIP-5`×1113, `VS`×1014, `CSG`×900
 
 ### Échantillons par `Launch_Code`
 
-- `OS` (30610 pièces)
+- `OS` (30637 pièces)
   - 1957 Oct  4 1928:34 · Sputnik 8K71PS · 1-y ISZ
   - 1957 Nov  3 0230:42 · Sputnik 8K71PS · 2-y ISZ
   - 1958 Feb  1 0347:56 · Jupiter C · Explorer I
@@ -116,44 +116,44 @@ Deux premières lignes brutes (onglets visibles, tronquées) :
 ## `active.tsv`
 
 - colonnes : **21**
-- lignes de données : **17392**
+- lignes de données : **17414**
 - largeurs rencontrées : [21]
 
 ### Valeurs réelles par colonne
 
 | # | colonne | non vides | OS | OF | commence par O | valeurs les plus fréquentes |
 |---|---|---|---|---|---|---|
-| 0 | `JCAT` | 17392 | 0 | 0 | 0 | `S00965`×1, `S01002`×1, `S01291`×1, `S01315`×1 |
-| 1 | `Piece` | 17392 | 0 | 0 | 0 | `2026-227`×11, `1998-069F`×3, `1998-067`×3, `2016-066G`×2 |
-| 2 | `Name` | 17392 | 2 | 0 | 766 | `CSTP`×6, `Cartosat-2 Series Sat…`×4, `Digui Tongxin Shiyan …`×3, `Daqi Huanjing Jiance …`×2 |
-| 3 | `LaunchDate` | 17392 | 0 | 0 | 0 | `2025 Nov 28 1844:30`×124, `2026 Oct  1 1832:00`×109, `2026 Mar 30 1102:00`×100, `2025 Jan 14 1909:00`×94 |
-| 4 | `LState` | 17392 | 0 | 0 | 0 | `US`×13951, `CN`×1575, `F`×845, `RU`×588 |
-| 5 | `Owner` | 17392 | 0 | 0 | 768 | `SPXS`×11166, `ONEWEBN`×523, `KUIP`×428, `NROC`×295 |
-| 6 | `OwnState` | 17392 | 0 | 0 | 1 | `US`×13309, `CN`×1534, `UK`×761, `RU`×405 |
-| 7 | `UNState` | 17392 | 0 | 0 | 0 | `US`×8181, `[US]`×5081, `[CN]`×1087, `UK`×698 |
-| 8 | `Manu` | 17392 | 45 | 0 | 862 | `SPXS`×11625, `ONEWUS`×646, `KUIP`×428, `SECM`×295 |
-| 9 | `ManuState` | 17392 | 0 | 0 | 0 | `US`×13916, `CN`×1558, `RU`×385, `F`×178 |
-| 10 | `LaunchMass` | 17392 | 0 | 0 | 0 | `575.000`×5059, `730.000`×2553, `305.000`×1292, `297.000`×918 |
-| 11 | `DryMass` | 17392 | 0 | 0 | 0 | `530.000`×5059, `700.000`×2822, `290.000`×1410, `275.000`×904 |
-| 12 | `Class` | 17392 | 0 | 0 | 0 | `B`×14713, `D`×1370, `C`×974, `A`×314 |
-| 13 | `Category` | 17392 | 0 | 0 | 0 | `COM`×14193, `IMG`×779, `TECH`×589, `IMG-R`×288 |
-| 14 | `TF` | 17392 | 0 | 0 | 0 | `-`×17313, `Z`×32, `E`×31, `U`×16 |
-| 15 | `MVR` | 17392 | 0 | 0 | 0 | `M`×15061, `-`×2330, `N`×1 |
-| 16 | `Perigee` | 17392 | 0 | 0 | 0 | `284`×889, `283`×603, `285`×373, `264`×345 |
-| 17 | `Apogee` | 17392 | 0 | 0 | 0 | `292`×933, `291`×412, `279`×321, `337`×273 |
-| 18 | `Inc` | 17392 | 0 | 0 | 0 | `53.16`×2188, `43.00`×1827, `43.01`×1724, `53.22`×981 |
-| 19 | `GeoLong` | 17392 | 0 | 0 | 0 | `-`×16771, `166.7E`×4, `83.1E`×4, `4.0W`×4 |
-| 20 | `OpOrbit` | 17392 | 0 | 0 | 0 | `LLEO/I`×10919, `LLEO/S`×3257, `LLEO/P`×637, `LEO/I`×606 |
+| 0 | `JCAT` | 17414 | 0 | 0 | 0 | `S00965`×1, `S01002`×1, `S01291`×1, `S01315`×1 |
+| 1 | `Piece` | 17414 | 0 | 0 | 0 | `2026-227`×10, `1998-069F`×3, `2016-066G`×2, `2025-276DZ`×2 |
+| 2 | `Name` | 17414 | 2 | 0 | 766 | `CSTP`×6, `Cartosat-2 Series Sat…`×4, `Digui Tongxin Shiyan …`×3, `Daqi Huanjing Jiance …`×2 |
+| 3 | `LaunchDate` | 17414 | 0 | 0 | 0 | `2025 Nov 28 1844:30`×124, `2026 Oct  1 1832:00`×109, `2026 Mar 30 1102:00`×100, `2025 Jan 14 1909:00`×94 |
+| 4 | `LState` | 17414 | 0 | 0 | 0 | `US`×13973, `CN`×1575, `F`×845, `RU`×588 |
+| 5 | `Owner` | 17414 | 0 | 0 | 768 | `SPXS`×11163, `ONEWEBN`×523, `KUIP`×428, `NROC`×317 |
+| 6 | `OwnState` | 17414 | 0 | 0 | 1 | `US`×13327, `CN`×1534, `UK`×761, `RU`×405 |
+| 7 | `UNState` | 17414 | 0 | 0 | 0 | `US`×8177, `[US]`×5103, `[CN]`×1087, `UK`×698 |
+| 8 | `Manu` | 17414 | 45 | 0 | 862 | `SPXS`×11644, `ONEWUS`×646, `KUIP`×428, `SECM`×295 |
+| 9 | `ManuState` | 17414 | 0 | 0 | 0 | `US`×13934, `CN`×1558, `RU`×385, `F`×178 |
+| 10 | `LaunchMass` | 17414 | 0 | 0 | 0 | `575.000`×5059, `730.000`×2552, `305.000`×1292, `297.000`×918 |
+| 11 | `DryMass` | 17414 | 0 | 0 | 0 | `530.000`×5059, `700.000`×2821, `290.000`×1410, `275.000`×904 |
+| 12 | `Class` | 17414 | 0 | 0 | 0 | `B`×14711, `D`×1392, `C`×976, `A`×314 |
+| 13 | `Category` | 17414 | 0 | 0 | 0 | `COM`×14190, `IMG`×778, `TECH`×589, `IMG-R`×293 |
+| 14 | `TF` | 17414 | 0 | 0 | 0 | `-`×17335, `Z`×32, `E`×31, `U`×16 |
+| 15 | `MVR` | 17414 | 0 | 0 | 0 | `M`×15084, `-`×2329, `N`×1 |
+| 16 | `Perigee` | 17414 | 0 | 0 | 0 | `284`×888, `283`×603, `285`×373, `264`×345 |
+| 17 | `Apogee` | 17414 | 0 | 0 | 0 | `292`×932, `291`×412, `279`×321, `337`×273 |
+| 18 | `Inc` | 17414 | 0 | 0 | 0 | `53.16`×2188, `43.00`×1826, `43.01`×1724, `53.22`×981 |
+| 19 | `GeoLong` | 17414 | 0 | 0 | 0 | `-`×16793, `74.0E`×6, `42.0E`×4, `4.0W`×4 |
+| 20 | `OpOrbit` | 17414 | 0 | 0 | 0 | `LLEO/I`×10954, `LLEO/S`×3257, `LLEO/P`×637, `LEO/I`×606 |
 
 ### Colonnes à codes courts
 
-- `ManuState` (#9, 100% de codes courts) : `US`×13916, `CN`×1558, `RU`×385, `F`×178, `UK`×159, `I`×142, `D`×138, `J`×133
-- `Class` (#12, 100% de codes courts) : `B`×14713, `D`×1370, `C`×974, `A`×314, `-`×7, `BD`×5, `CD`×5, `CB`×4
-- `LState` (#4, 100% de codes courts) : `US`×13951, `CN`×1575, `F`×845, `RU`×588, `IN`×173, `NZ`×125, `J`×65, `KR`×38
-- `OwnState` (#6, 99% de codes courts) : `US`×13309, `CN`×1534, `UK`×761, `RU`×405, `J`×145, `F`×101, `I`×91, `D`×82
-- `Category` (#13, 91% de codes courts) : `COM`×14193, `IMG`×779, `TECH`×589, `IMG-R`×288, `NAV`×255, `SIG`×237, `COM?`×221, `MET`×111
-- `MVR` (#15, 87% de codes courts) : `M`×15061, `-`×2330, `N`×1
-- `UNState` (#7, 59% de codes courts) : `US`×8181, `[US]`×5081, `[CN]`×1087, `UK`×698, `CN`×458, `RU`×329, `J`×79, `[RU]`×76
+- `ManuState` (#9, 100% de codes courts) : `US`×13934, `CN`×1558, `RU`×385, `F`×178, `UK`×159, `I`×142, `D`×138, `J`×133
+- `Class` (#12, 100% de codes courts) : `B`×14711, `D`×1392, `C`×976, `A`×314, `-`×7, `BD`×5, `CD`×5, `CB`×4
+- `LState` (#4, 100% de codes courts) : `US`×13973, `CN`×1575, `F`×845, `RU`×588, `IN`×173, `NZ`×125, `J`×65, `KR`×38
+- `OwnState` (#6, 99% de codes courts) : `US`×13327, `CN`×1534, `UK`×761, `RU`×405, `J`×145, `F`×101, `I`×91, `D`×82
+- `Category` (#13, 91% de codes courts) : `COM`×14190, `IMG`×778, `TECH`×589, `IMG-R`×293, `NAV`×255, `COM?`×243, `SIG`×237, `MET`×111
+- `MVR` (#15, 87% de codes courts) : `M`×15084, `-`×2329, `N`×1
+- `UNState` (#7, 59% de codes courts) : `US`×8177, `[US]`×5103, `[CN]`×1087, `UK`×698, `CN`×458, `RU`×329, `J`×79, `[RU]`×76
 
 ## `satcat.tsv`
 
@@ -176,9 +176,9 @@ Deux premières lignes brutes (onglets visibles, tronquées) :
 | 8 | `Parent` | 69999 | 0 | 0 | 0 | `S25730`×3533, `S13552`×1806, `S22675`×1716, `S54236`×801 |
 | 9 | `SDate` | 69999 | 0 | 0 | 0 | `2007 Jan 11 2228`×3533, `2009 Feb 10 1656`×2370, `2021 Nov 15 0250?`×1805, `2022 Nov 12 0525?`×800 |
 | 10 | `Primary` | 69999 | 0 | 0 | 0 | `Earth`×69999 |
-| 11 | `DDate` | 69999 | 0 | 0 | 0 | `-`×33268, `1976 Aug  2`×150, `1973 May  7`×92, `1975 Sep  9`×74 |
-| 12 | `Status` | 69999 | 0 | 0 | 33220 | `R`×33518, `O`×32040, `OX`×1180, `L`×1074 |
-| 13 | `Dest` | 69999 | 0 | 0 | 4 | `-`×66133, `LEO`×130, `A06581`×70, `S26400`×63 |
+| 11 | `DDate` | 69999 | 0 | 0 | 0 | `-`×33265, `1976 Aug  2`×150, `1973 May  7`×92, `1975 Sep  9`×74 |
+| 12 | `Status` | 69999 | 0 | 0 | 33217 | `R`×33521, `O`×32037, `OX`×1180, `L`×1074 |
+| 13 | `Dest` | 69999 | 0 | 0 | 4 | `-`×66131, `LEO`×130, `A06581`×70, `S26400`×63 |
 | 14 | `Owner` | 69999 | 840 | 0 | 2283 | `SPXS`×12805, `CASC`×4384, `RVSN`×4067, `KVR`×3116 |
 | 15 | `State` | 69999 | 0 | 0 | 1 | `US`×28857, `SU`×16148, `CN`×9319, `RU`×9183 |
 | 16 | `Manufacturer` | 69999 | 191 | 0 | 1999 | `-`×23667, `SPXS`×13047, `TSSKB`×2659, `YUZHUA`×2150 |
@@ -210,7 +210,7 @@ Deux premières lignes brutes (onglets visibles, tronquées) :
 
 ### Colonnes à codes courts
 
-- `Status` (#12, 100% de codes courts) : `R`×33518, `O`×32040, `OX`×1180, `L`×1074, `DK`×473, `DSO`×461, `N`×337, `AR`×296
+- `Status` (#12, 100% de codes courts) : `R`×33521, `O`×32037, `OX`×1180, `L`×1074, `DK`×473, `DSO`×461, `N`×337, `AR`×296
 - `State` (#15, 99% de codes courts) : `US`×28857, `SU`×16148, `CN`×9319, `RU`×9183, `F`×1495, `J`×933, `UK`×835, `IN`×775
 
 ## Schémas de tous les fichiers
@@ -218,7 +218,7 @@ Deux premières lignes brutes (onglets visibles, tronquées) :
 ### `active.tsv`
 
 - colonnes (21) : `JCAT`, `Piece`, `Name`, `LaunchDate`, `LState`, `Owner`, `OwnState`, `UNState`, `Manu`, `ManuState`, `LaunchMass`, `DryMass`, `Class`, `Category`, `TF`, `MVR`, `Perigee`, `Apogee`, `Inc`, `GeoLong`, `OpOrbit`
-- lignes de données : 17392
+- lignes de données : 17414
 
 - S00965 · 1964-083D · NNS 30020 · 1964 Dec 13 0008:10 · US · BUWEPS · US · US · NAFI · US · 54.000 · 54.000 · D · NAV · Z · - · 1027 · 1084 · 89.98 · - · LEO/P
 - S01002 · 1965-008C · LES 1 · 1965 Feb 11 1519:05 · US · AFSSD · US · US · MITLL · US · 158.000 · 31.000 · D · COM · Z · - · 2782 · 2805 · 32.14 · - · MEO
@@ -227,7 +227,7 @@ Deux premières lignes brutes (onglets visibles, tronquées) :
 ### `currentcat.tsv`
 
 - colonnes (23) : `JCAT`, `DeepCat`, `Satcat`, `Piece`, `Active`, `Type`, `Name`, `LDate`, `Parent`, `Owner`, `State`, `SDate`, `ExpandedStatus`, `DDate`, `ODate`, `Period`, `Perigee`, `PF`, `Apogee`, `AF`, `Inc`, `IF`, `OpOrbit`
-- lignes de données : 83988
+- lignes de données : 84019
 
 - S00001 · - · 00001 · 1957 ALP 1 · R · R2 · 8K71PS No. M1-10 Stage 2 · 1957 Oct  4 · - · RKKE · SU · 1957 Oct  4 1933 · Reentered Earth atmosphere · 1957 Dec  1 1000? · - · - · - · - · - · - · - · - · -
 - S00002 · - · 00002 · 1957 ALP 2 · P · P · 1-y ISZ · 1957 Oct  4 · S00001 · RKKE · SU · 1957 Oct  4 1933 · Reentered Earth atmosphere · 1958 Jan  4? · - · - · - · - · - · - · - · - · -
@@ -258,12 +258,12 @@ Deux premières lignes brutes (onglets visibles, tronquées) :
 
 - S00553 · 1963-004A · Syncom 1 · 1963 Feb 14 · 1963 Feb 14 · 2026 Dec  2 0011 · 1236.225 · 28691.2 ·  · 34863.8 ·  · 26.36 ·  · MEO · 164.49W · - · 1963 Feb 14 · P · -
 - S00634 · 1963-031A · Syncom 2 · 1963 Jul 26 · 1963 Jul 26 · 2026 Dec  1 2019 · 1435.856 · 35756.9 ·  · 35806.8 ·  · 29.63 ·  · GEO/T · 71.45E · +   0.053E · 1969 Apr · P · -
-- S00858 · 1964-047A · Syncom 3 · 1964 Aug 19 · 1964 Aug 20 · 2026 Dec  2 1424 · 1435.326 · 35749.7 ·  · 35793.3 ·  · 7.37 ·  · GEO/ID · 137.66E · +   0.187E · 1974 Dec 29 · P · -
+- S00858 · 1964-047A · Syncom 3 · 1964 Aug 19 · 1964 Aug 20 · 2026 Dec  4 1531 · 1435.338 · 35749.9 ·  · 35793.6 ·  · 7.38 ·  · GEO/ID · 137.89E · +   0.184E · 1974 Dec 29 · P · -
 
 ### `launchlog.tsv`
 
 - colonnes (20) : `Launch_Tag`, `Launch_Date`, `Piece`, `Type`, `Name`, `PLName`, `JCAT`, `SatOwner`, `SatState`, `LV_Type`, `Flight_ID`, `Platform`, `Launch_Site`, `Launch_Pad`, `Ascent_Site`, `Ascent_Pad`, `Agency`, `LVState`, `Launch_Code`, `LTCite`
-- lignes de données : 32363
+- lignes de données : 32390
 
 - 1957 ALP · 1957 Oct  4 1928:34 · 1957 ALP 2 · P · 1-y ISZ · PS-1 · S00002 · OKB1 · SU · Sputnik 8K71PS · M1-PS · - · NIIP-5 · LC1 · - · - · MVS · SU · OS · Energiya
 - 1957 BET · 1957 Nov  3 0230:42 · 1957 BET 1 · P A · 2-y ISZ · PS-2 · S00003 · OKB1 · SU · Sputnik 8K71PS · M1-2PS · - · NIIP-5 · LC1 · - · - · MVS · SU · OS · Grahn-WWW
