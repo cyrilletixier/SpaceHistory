@@ -175,6 +175,19 @@ RANKINGS = [
         "limit": 100,
         "slug_func": "launcher",
     },
+    {
+        "slug": "familles",
+        "nav": "Familles",
+        "title": "Classement des familles de lanceurs",
+        "sub": "Les familles de lanceurs (LV_Family) classées par leur total de points : "
+               "somme des points de tous leurs tirs, selon la poussée, la masse de charge "
+               "utile, la destination et l'issue de chaque tir.",
+        "name_label": "Famille",
+        "order": "points",
+        "show_points": True,
+        "show_rank": True,
+        "slug_func": "family",
+    },
 ]
 
 # Anciennes pages de classement retirées : elles redirigent vers leur
@@ -182,7 +195,6 @@ RANKINGS = [
 LEGACY_REDIRECTS = {
     "classements/pays.html": "donnees/pays.html",
     "classements/agences.html": "donnees/organisations.html",
-    "classements/familles.html": "donnees/familles.html",
     "classements/sites.html": "classements/index.html",
     "classements/decennies.html": "classements/index.html",
     "classements/annees.html": "classements/index.html",
