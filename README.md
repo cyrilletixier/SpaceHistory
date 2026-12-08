@@ -34,15 +34,15 @@ Conséquences directes :
 |---|---|
 | `index.html` | présentation, état de la base, repères, méthode |
 | `launches.html` | explorateur : toutes les tentatives orbitales depuis 1957, filtrables par vol habité |
-| `charges-utiles.html` | catalogue des charges utiles, filtrable par vol (`?vol=`), par statut et par équipage |
-| `classements/index.html` | index des classements |
-| `classements/decennies.html` | tentatives, issues et objets, décennie par décennie |
-| `classements/annees.html` | le rythme annuel depuis 1957 |
-| `classements/lanceurs.html` | familles et versions de lanceurs, avec taux de réussite |
-| `classements/sites.html` | bases de tir les plus actives |
-| `classements/agences.html` | agences et opérateurs de lancement |
-| `classements/pays.html` | pays de l'engin porteur (`LVState`) |
-| `classements/familles.html` | familles de lanceurs (`LV_Family`) |
+| `charges-utiles.html` | onglet « Charges utiles » de la section Data : catalogue des charges utiles, filtrable par vol (`?vol=`), par statut et par équipage |
+| `donnees/index.html` | section **Data** : index des annuaires |
+| `donnees/pays.html` | tous les pays de l'engin porteur (`LVState`), ordre alphabétique |
+| `donnees/organisations.html` | toutes les agences et opérateurs (`Agency`) |
+| `donnees/familles.html` | toutes les familles de lanceurs (`LV_Family`, via `lv.tsv`) |
+| `donnees/lanceurs.html` | toutes les versions de lanceurs (`LV_Type`) |
+| `classements/index.html` | section **Classements** : index des classements |
+| `classements/lanceurs.html` | top 100 des lanceurs par lancements réussis (puis taux de réussite) |
+| `classements/{pays,agences,familles,sites,decennies,annees}.html` | anciennes URL, redirigées |
 | `lanceurs/fusee-<slug>.html` | page d'un lanceur : caractéristiques dérivées et liste de ses tirs |
 | `agences/agence-<slug>.html` | page d'une agence : caractéristiques dérivées et tableau de ses lanceurs |
 | `sites/site-<slug>.html` | page d'un site : caractéristiques dérivées et liste de ses tirs |

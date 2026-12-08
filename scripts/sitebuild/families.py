@@ -229,7 +229,8 @@ def build_family_pages(
             out_dir / page_path,
             root=root,
             page_path=page_path,
-            active="rankings",
+            active="data",
+            tab="familles",
             family=family_data,
         )
 

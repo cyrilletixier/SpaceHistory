@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}Data — SpaceHistory{% endblock %}
+{% block description %}Annuaires complets du GCAT : pays, organisations, familles de lanceurs, lanceurs et charges utiles, sur {{ stats.launches | int_fr }} tentatives orbitales.{% endblock %}
+{% block content %}
+
+  <section class="wrap">
+    <div class="page-head">
+      <p class="kicker">Annuaires · {{ stats.period }}</p>
+      <h1 class="page-title">Data</h1>
+      <p class="page-sub">
+        Chaque entité du catalogue, sans troncature et par ordre alphabétique,
+        avec un lien vers sa page de détail.
+      </p>
+    </div>
+
+    <div class="cards">
+      {% for page in data_pages %}
+      <a class="card" href="{{ page.slug }}.html">
+        <span class="index">{{ '%02d' % loop.index }} / {{ page.nav }}</span>
+        <h2>{{ page.title }}</h2>
+        <p>{{ page.sub }}</p>
+        <span class="go">Ouvrir →</span>
+      </a>
+      {% endfor %}
+      <a class="card" href="{{ root }}charges-utiles.html">
+        <span class="index">{{ '%02d' % (data_pages | length + 1) }} / Charges utiles</span>
+        <h2>Charges utiles</h2>
+        <p>
+          Le catalogue des {{ stats.payloads | int_fr }} charges utiles, filtrable par vol,
+          par statut et par équipage.
+        </p>
+        <span class="go">Ouvrir →</span>
+      </a>
+    </div>
+  </section>
+
+{% endblock %}
