@@ -64,6 +64,7 @@ from sitebuild.launchers import build_launcher_pages
 from sitebuild.launches import build_launches
 from sitebuild.links import Links
 from sitebuild.payloads import attach_payloads, read_payloads
+from sitebuild.points import attach_points, check_destinations, read_thrust
 from sitebuild.rendering import (
     format_int,
     format_mass,
@@ -115,6 +116,15 @@ def main() -> int:
     # (objets catalogués) et de ftocat.tsv (charges perdues en échec).
     payloads = read_payloads(data_dir, translator)
     attach_payloads(launches, payloads)
+
+    # Points par lancement (décollage et mise en orbite), voir sitebuild/points.py.
+    points_report = attach_points(launches, payloads, read_thrust(data_dir))
+    for label, count in sorted(points_report.items()):
+        print(f"points : {label} — {count} lancement(s)")
+    unmapped = check_destinations(payloads)
+    if unmapped:
+        print("::warning::codes OpOrbit sans destination — " + ", ".join(
+            f"{code} ({n})" for code, n in unmapped.most_common(10)))
 
     stats = launch_stats(launches)
     stats["payloads"] = len(payloads)

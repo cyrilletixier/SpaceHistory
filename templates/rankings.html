@@ -21,6 +21,7 @@
             <th class="num">Succès</th>
             <th class="num">Échecs</th>
             <th class="num">Taux</th>
+            {% if rk.show_points %}<th class="num">Points</th>{% endif %}
             <th class="num">Objets</th>
             {% if rk.show_period %}<th class="num">Période</th>{% endif %}
           </tr>
@@ -62,6 +63,7 @@
             <td class="num">{{ row.successes | int_fr }}</td>
             <td class="num">{{ row.failures | int_fr }}</td>
             <td class="num">{{ row.rate | pct }}</td>
+            {% if rk.show_points %}<td class="num">{{ '%.2f' | format(row.points) | replace('.', ',') }}</td>{% endif %}
             <td class="num">{{ row.objects | int_fr }}</td>
             {% if rk.show_period %}
             <td class="num dim">{% if row.first %}{{ row.first }}–{{ row.last }}{% else %}—{% endif %}</td>
@@ -106,6 +108,14 @@
       (<code>LV_Type</code>) avec liens vers leurs pages de lanceur.
       {% endif %}
       {% if rk.source_hint %}{{ rk.source_hint | safe }} {% endif %}
+      {% if rk.order == 'points' %}
+      Points par lancement = (1 + 0,1 × racine cubique de la poussée au décollage en kN) × coef
+      de destination × coef de réussite du décollage, plus (1 + 0,1 × racine cubique de la masse
+      de charge utile en kg) × coef de destination × coef de réussite de la charge utile.
+      Coefs de destination : SUB 0,3 · LEO 1 · GTO 1,2 · GEO 1,4 · Lune 1,5 · système solaire 1,8.
+      Réussite : décollage 1 (échec 0,1), charge utile 1 (échec 0,01). Une issue inconnue ne
+      rapporte aucun point. Une donnée absente compte 0 dans sa racine.
+      {% endif %}
       {% if rk.order == 'successes' %}
       Classement par nombre de lancements réussis ; à égalité, le meilleur taux de
       réussite passe devant.
