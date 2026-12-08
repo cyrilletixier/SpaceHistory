@@ -127,10 +127,12 @@ DATA_PAGES = [
         "slug": "familles",
         "nav": "Familles de lanceurs",
         "title": "Familles de lanceurs",
-        "sub": "Toutes les familles de lanceurs (champ LV_Family du GCAT), chacune "
-               "menant au tableau de ses variantes (LV_Type).",
+        "sub": "Toutes les familles de lanceurs (champ LV_Family du GCAT), classées "
+               "par total de points, la somme de leurs lancements. Chacune mène au "
+               "tableau de ses variantes (LV_Type).",
         "name_label": "Famille",
-        "order": "name",
+        "order": "points",
+        "show_points": True,
         "show_period": True,
         "slug_func": "family",
         "source_hint": "Les familles viennent du champ <code>LV_Family</code> du GCAT. "
@@ -162,11 +164,12 @@ RANKINGS = [
         "slug": "lanceurs",
         "nav": "Lanceurs",
         "title": "Classement des lanceurs",
-        "sub": "Les 100 versions de lanceurs (LV_Type) qui ont réussi le plus de "
-               "lancements orbitaux. À égalité, le meilleur taux de réussite passe "
-               "devant.",
+        "sub": "Les 100 versions de lanceurs (LV_Type) classées par leur total de "
+               "points : décollage et mise en orbite, selon la poussée, la masse de "
+               "charge utile, la destination et l'issue de chaque tir.",
         "name_label": "Lanceur",
-        "order": "successes",
+        "order": "points",
+        "show_points": True,
         "show_period": True,
         "show_rank": True,
         "limit": 100,

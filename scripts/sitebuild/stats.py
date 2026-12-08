@@ -59,11 +59,12 @@ def aggregate(
             bucket = {
                 "name": name, "attempts": 0, "successes": 0,
                 "failures": 0, "objects": 0, "years": [],
-                "codes": set(), "details": [],
+                "codes": set(), "details": [], "points": 0.0,
             }
             buckets[name] = bucket
         bucket["attempts"] += 1
         bucket["objects"] += item["objects"]
+        bucket["points"] += item.get("points") or 0.0
         if item["status"] == "succès":
             bucket["successes"] += 1
         elif item["status"] == "échec":
@@ -98,6 +99,7 @@ def aggregate(
         row["tip"] = " · ".join(tip)
         known = row["successes"] + row["failures"]
         row["rate"] = (100 * row["successes"] / known) if known else None
+        row["points"] = round(row["points"], 2)
         # Slug pour lien vers page de détail
         if slug_func is not None:
             row["slug"] = slug_func(row["name"])
@@ -109,6 +111,9 @@ def aggregate(
     elif order == "successes":
         # Classement par succès ; à égalité, le meilleur taux puis le nom.
         rows.sort(key=lambda row: (-row["successes"], -(row["rate"] or 0), row["name"].lower()))
+    elif order == "points":
+        # Classement par points ; à égalité, plus de succès, puis le nom.
+        rows.sort(key=lambda row: (-row["points"], -row["successes"], row["name"].lower()))
     elif order == "name":
         rows.sort(key=lambda row: row["name"].lower())
 
