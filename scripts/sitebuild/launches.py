@@ -119,8 +119,8 @@ def build_launches(dataset: Dataset, translator: Translator | None = None, data_
             group["site_detail"] = translator.site_detail(group["site_code"])
             group["agency"] = translator.org(group["agency_code"])
             group["agency_detail"] = translator.org_detail(group["agency_code"])
-            group["country"] = translator.state(group["country_code"])
-            group["country_detail"] = translator.state_detail(group["country_code"])
+            group["country"] = translator.pays_label(group["country_code"])
+            group["country_detail"] = translator.pays_detail(group["country_code"])
             group["family"] = group["family_code"]  # pas de traduction pour les familles
         else:
             group["site_detail"] = ""

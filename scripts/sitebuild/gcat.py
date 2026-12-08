@@ -12,6 +12,7 @@ from .constants import (
     IDENT,
     LONG_COLUMNS,
     MONTHS,
+    PAYS_LOOKUP,
     SHORT_COLUMNS,
     UNKNOWN_CODES,
 )
@@ -149,6 +150,31 @@ def read_lv_families(path: Path) -> dict[str, str]:
     return families
 
 
+def read_pays_lookup(path: Path) -> dict[str, dict[str, str]]:
+    """Lit data/lookups/pays.tsv : code LVState -> {nom, rattachement, remarque}.
+
+    C'est le seul libellé écrit à la main dans le build : il remplace le nom
+    court du GCAT (souvent en langue locale, « SSSR », « Zhongguo ») pour les
+    seuls codes de pays. Une ligne absente retombe sur orgs.tsv.
+    """
+    if not path.exists():
+        return {}
+    labels: dict[str, dict[str, str]] = {}
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip() or line.startswith("#"):
+                continue
+            cells = [cell.strip() for cell in line.rstrip("\n").split("\t")]
+            if cells[0] == "code" or len(cells) < 2 or not cells[1]:
+                continue
+            labels[cells[0]] = {
+                "nom": cells[1],
+                "rattachement": cells[2] if len(cells) > 2 else "",
+                "remarque": cells[3] if len(cells) > 3 else "",
+            }
+    return labels
+
+
 class Translator:
     """Traduit les codes GCAT en libellés lisibles, sans jamais inventer.
 
@@ -160,6 +186,7 @@ class Translator:
     def __init__(self, data_dir: Path):
         self.sites = read_codebook(data_dir / "sites.tsv", "Site")
         self.orgs = read_codebook(data_dir / "orgs.tsv", "Code")
+        self.pays = read_pays_lookup(PAYS_LOOKUP)
         self.unknown_sites: Counter = Counter()
         self.unknown_orgs: Counter = Counter()
 
@@ -233,6 +260,22 @@ class Translator:
     def state_detail(self, code: str) -> str:
         return self.org_detail(code)
 
+    def pays_label(self, code: str) -> str:
+        """Nom affiché d'un pays (LVState) : libellé lisible, sinon celui du GCAT."""
+        entry = self.pays.get((code or "").strip())
+        if entry is not None:
+            return entry["nom"]
+        return self.state(code)
+
+    def pays_detail(self, code: str) -> str:
+        """Infobulle d'un pays : rattachement éventuel, puis nom complet du GCAT."""
+        raw = (code or "").strip()
+        entry = self.pays.get(raw)
+        detail = self.state_detail(raw)
+        if entry is not None and entry["rattachement"]:
+            return f"{entry['rattachement']} · {detail}" if detail else entry["rattachement"]
+        return detail
+
     # ----------------------------------------------------------------------- #
     # Slugification
     # ----------------------------------------------------------------------- #
@@ -257,7 +300,7 @@ class Translator:
 
     def country_slug(self, code: str) -> str:
         """Slug pour un code de pays (base = libellé traduit)."""
-        label = self.state(code) or code
+        label = self.pays_label(code) or code
         return self._slugify(label) or "pays"
 
     def family_slug(self, name: str) -> str:

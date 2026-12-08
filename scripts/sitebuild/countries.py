@@ -1,11 +1,11 @@
 """Pages de pays : regroupement par `LVState` et caractéristiques dérivées.
 
 Chaque code de pays du GCAT (champ `LVState` de `launchlog.tsv`) donne une page
-de détail `_site/pays/pays-<slug>.html`. Le nom affiché est la traduction du code
-par la table de référence `orgs.tsv` (`Translator.state`) : aucun libellé n'est
-écrit à la main, et le code brut — accompagné du nom complet du catalogue —
-reste accessible en infobulle. Un code absent des tables de référence s'affiche
-tel quel et le journal du build le signale.
+de détail `_site/pays/pays-<slug>.html`. Le nom affiché vient de
+`data/lookups/pays.tsv` (libellé lisible en français, écrit à la main et relu) ;
+à défaut, il est la traduction du code par `orgs.tsv` (`Translator.pays_label`).
+Le pays de rattachement (ex. URSS → Russie) et le nom complet du catalogue
+restent accessibles en infobulle. Un code absent des tables s'affiche tel quel.
 
 Le regroupement se fait sur le **code** de pays, pas sur son libellé : URSS (`SU`),
 Russie (`RU`) et Ukraine (`UA`) restent des pages distinctes, comme elles restent
@@ -47,7 +47,7 @@ def country_slug(code: str, translator: Translator | None = None) -> str:
     (NFKD) et tout caractère hors `a-z0-9` sert de séparateur.
     """
     if translator:
-        label = translator.state(code) or code
+        label = translator.pays_label(code) or code
     else:
         label = code
     folded = unicodedata.normalize("NFKD", (label or "").strip())
@@ -70,7 +70,7 @@ def country_slugs(
     collisions: list[str] = []
 
     def sort_key(code: str) -> tuple[str, str]:
-        label = translator.state(code) if translator else code
+        label = translator.pays_label(code) if translator else code
         return (label.lower(), code)
 
     for code in sorted(codes, key=sort_key):
@@ -80,7 +80,7 @@ def country_slugs(
             slug = f"{base}-{index}"
             index += 1
         if slug != base:
-            label = translator.state(code) if translator else code
+            label = translator.pays_label(code) if translator else code
             collisions.append(f"{label} [{code}] → {slug} (collision sur « {base} »)")
         taken.add(slug)
         mapping[code] = slug
@@ -171,8 +171,8 @@ def describe_country(
 
     return {
         "code": country_code,
-        "name": translator.state(country_code) or country_code,
-        "detail": translator.state_detail(country_code),
+        "name": translator.pays_label(country_code) or country_code,
+        "detail": translator.pays_detail(country_code),
         "slug": slug,
         "attempts": len(group),
         "successes": successes,
