@@ -76,17 +76,17 @@ jobs:
             echo '```'
             du -sh _site 2>&1 || true
             du -sh _site/data/launches.json 2>&1 || true
-            du -sh _site/classements/*.html 2>&1 || true
+            du -sh _site/classements/*.html _site/donnees/*.html 2>&1 || true
             du -sh _site/assets/* 2>&1 || true
             echo '```'
             echo
-            echo '## Quelques lignes des classements'
+            echo '## Quelques lignes des pages Data et Classements'
             echo
-            for slug in sites agences pays; do
-              echo "### \`classements/$slug.html\`"
+            for page in donnees/organisations donnees/pays classements/lanceurs; do
+              echo "### \`$page.html\`"
               echo
               echo '```'
-              sed -n '/<tbody>/,/<\/tbody>/p' "_site/classements/$slug.html" 2>/dev/null \
+              sed -n '/<tbody>/,/<\/tbody>/p' "_site/$page.html" 2>/dev/null \
                 | sed -e 's/<[^>]*>/ /g' -e 's/  */ /g' | head -40 || true
               echo '```'
               echo
