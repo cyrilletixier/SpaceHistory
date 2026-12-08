@@ -156,6 +156,33 @@ jobs:
           du -sh _site
           du -h _site/data/launches.json _site/data/charges-utiles.json
 
+      - name: Check internal links
+        run: |
+          # Tout lien interne d'une page HTML doit mener à un fichier de _site/.
+          # Les slugs ont chacun leurs règles de collision : un lien reconstruit
+          # à la main dans un template casse sans bruit, d'où ce contrôle global.
+          python3 - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path("_site")
+          broken = []
+          for page in root.rglob("*.html"):
+              for href in re.findall(r'href="([^"#?]+)"', page.read_text(encoding="utf-8")):
+                  if href.startswith(("http:", "https:", "mailto:")):
+                      continue
+                  if href.startswith("/"):
+                      broken.append((page, href, "lien absolu"))
+                      continue
+                  if not (page.parent / href).resolve().exists():
+                      broken.append((page, href, "cible absente"))
+          for page, href, why in broken[:30]:
+              print(f"{page.relative_to(root)} → {href} ({why})")
+          print(f"liens internes cassés : {len(broken)}")
+          sys.exit(1 if broken else 0)
+          PY
+
       - name: Check payload fields
         run: |
           # Les colonnes « masse en orbite », « destination » et « vol habité »

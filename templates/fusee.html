@@ -21,16 +21,16 @@
              affiché est celui du champ, et le code reste visible au survol. #}
           <span class="pill" title="Champ LV_Type de launchlog.tsv : {{ rocket.code }}">{{ rocket.code }}</span>
         </li>
-        {% if rocket.country %}
+        {% if country_url(rocket.country_code or rocket.country) %}
         <li>
           <span class="dim">Pays</span>
-          <span class="pill"><a class="name-link" href="{{ root }}pays/pays-{{ rocket.country_slug }}.html">{{ rocket.country }}</a></span>
+          <span class="pill"><a class="name-link" href="{{ root }}{{ country_url(rocket.country_code or rocket.country) }}">{{ rocket.country }}</a></span>
         </li>
         {% endif %}
-        {% if rocket.family %}
+        {% if family_url(rocket.family) %}
         <li>
           <span class="dim">Famille</span>
-          <span class="pill"><a class="name-link" href="{{ root }}familles/famille-{{ rocket.family_slug }}.html">{{ rocket.family }}</a></span>
+          <span class="pill"><a class="name-link" href="{{ root }}{{ family_url(rocket.family) }}">{{ rocket.family }}</a></span>
         </li>
         {% endif %}
         <li><span class="dim">Premier vol</span> <b class="mono">{{ rocket.first_date }}</b></li>
@@ -146,8 +146,8 @@
             <td{% if item.site_code %} title="Code GCAT : {{ item.site_code }}"{% endif %}>{{ item.site or '—' }}</td>
             <td class="muted"{% if item.agency_code %} title="Code GCAT : {{ item.agency_code }}"{% endif %}>{{ item.agency or '—' }}</td>
             <td>
-              {% if item.country_slug %}
-              <a class="name-link" href="{{ root }}pays/pays-{{ item.country_slug }}.html">{{ item.country or '—' }}</a>
+              {% if country_url(item.country_code) %}
+              <a class="name-link" href="{{ root }}{{ country_url(item.country_code) }}">{{ item.country or '—' }}</a>
               {% else %}
               {{ item.country or '—' }}
               {% endif %}

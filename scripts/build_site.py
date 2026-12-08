@@ -56,13 +56,13 @@ from sitebuild.constants import (
     RANKINGS,
     REPO_ROOT,
     SITE_URL,
-    family_slug,
 )
 from sitebuild.countries import build_country_pages
 from sitebuild.families import build_family_pages
 from sitebuild.gcat import Translator, read_gcat_tsv
 from sitebuild.launchers import build_launcher_pages
 from sitebuild.launches import build_launches
+from sitebuild.links import Links
 from sitebuild.payloads import attach_payloads, read_payloads
 from sitebuild.rendering import (
     format_int,
@@ -173,6 +173,13 @@ def main() -> int:
     env.filters["pct"] = format_pct
     env.filters["mass"] = format_mass
     env.globals["data_tabs"] = DATA_TABS
+    # Valeurs communes à toutes les pages, y compris celles rendues par les
+    # modules de détail qui ne reçoivent pas `base` : sans elles, l'URL
+    # canonique et la date de synchronisation sortaient vides.
+    env.globals["site_url"] = SITE_URL
+    env.globals["sync_label"] = sync_label
+    links = Links(launches, translator, slug_of, agency_slug_of)
+    links.register(env)
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -228,18 +235,12 @@ def main() -> int:
         data_pages=DATA_PAGES, **base,
     )
 
-    from sitebuild.sites import site_slug
-    from sitebuild.countries import country_slug
+    # Libellé affiché → slug, depuis la table de liens commune aux pages.
+    site_slugs_map = links.site_by_label
+    country_slugs_map = links.country_by_label
+    family_slugs_map = dict(links.family)
 
-    site_slugs_map = {translator.site(code): site_slug(code, translator) for code in set(item["site_code"] for item in launches if item.get("site_code"))}
-    country_slugs_map = {translator.state(code): country_slug(code, translator) for code in set(item["country_code"] for item in launches if item.get("country_code"))}
-    family_slugs_map = {name: family_slug(name) for name in set(item["family"] for item in launches if item.get("family"))}
-
-    agency_label_slugs: dict[str, str] = {}
-    for item in launches:
-        slug = agency_slug_of.get(item["agency_code"], "")
-        if item.get("agency") and slug:
-            agency_label_slugs.setdefault(item["agency"], slug)
+    agency_label_slugs = links.agency_by_label
 
     # Une page par classement : les libellés sont déjà humains, le nom complet
     # et le code GCAT d'origine accompagnent chaque ligne agrégée (infobulle).
