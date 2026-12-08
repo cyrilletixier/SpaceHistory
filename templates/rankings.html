@@ -5,7 +5,7 @@
 
   <section class="wrap">
     <div class="page-head">
-      <p class="kicker">Classement · {{ stats.launches | int_fr }} lancements</p>
+      <p class="kicker">{% if active == 'data' %}Data · {{ rows | length | int_fr }} entrées{% else %}Classement{% endif %} · {{ stats.launches | int_fr }} lancements</p>
       <h1 class="page-title">{{ rk.title }}</h1>
       <p class="page-sub">{{ rk.sub }}</p>
     </div>
@@ -14,6 +14,7 @@
       <table class="data-table">
         <thead>
           <tr>
+            {% if rk.show_rank %}<th class="num" style="width:3.5em;padding-right:1.6em">Rang</th>{% endif %}
             <th>{{ rk.name_label }}</th>
             <th class="num">Tentatives</th>
             <th class="num">Part</th>
@@ -27,6 +28,7 @@
         <tbody>
           {% for row in rows %}
           <tr>
+            {% if rk.show_rank %}<td class="num dim" style="padding-right:1.6em">{{ loop.index }}</td>{% endif %}
             <td{% if row.tip %} title="{{ row.tip }}"{% endif %}>
               {# Un nom mène à sa page de détail selon le type de classement.
                  Le slug vient du même regroupement, donc les deux pages comptent
@@ -82,7 +84,7 @@
       Chaque nom de lanceur mène à sa page de détail, avec ses caractéristiques dérivées et
       la liste de ses tirs.
       {% endif %}
-      {% if rk.slug == 'agences' %}
+      {% if rk.slug == 'organisations' %}
       Chaque nom d'agence mène à sa page de détail
       (<code>agences/agence-…</code>) : caractéristiques dérivées des tirs et tableau de ses
       lanceurs, chaque lanceur renvoyant à sa propre page. Le regroupement se fait sur le code
@@ -104,7 +106,15 @@
       (<code>LV_Type</code>) avec liens vers leurs pages de lanceur.
       {% endif %}
       {% if rk.source_hint %}{{ rk.source_hint | safe }} {% endif %}
+      {% if rk.order == 'successes' %}
+      Classement par nombre de lancements réussis ; à égalité, le meilleur taux de
+      réussite passe devant.
+      {% endif %}
+      {% if active == 'data' %}
+      <a href="{{ root }}donnees/index.html">Toutes les données</a>.
+      {% else %}
       <a href="{{ root }}classements/index.html">Tous les classements</a>.
+      {% endif %}
     </p>
   </section>
 

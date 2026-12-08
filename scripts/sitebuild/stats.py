@@ -106,6 +106,11 @@ def aggregate(
 
     if order == "attempts":
         rows.sort(key=lambda row: (-row["attempts"], row["name"].lower()))
+    elif order == "successes":
+        # Classement par succès ; à égalité, le meilleur taux puis le nom.
+        rows.sort(key=lambda row: (-row["successes"], -(row["rate"] or 0), row["name"].lower()))
+    elif order == "name":
+        rows.sort(key=lambda row: row["name"].lower())
 
     total = sum(row["attempts"] for row in rows) or 1
     for row in rows:

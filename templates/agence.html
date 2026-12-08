@@ -25,7 +25,7 @@
         </li>
         <li><span class="dim">Premier lancement</span> <b class="mono">{{ agency.first_date }}</b></li>
         <li><span class="dim">Dernier lancement</span> <b class="mono">{{ agency.last_date }}</b></li>
-        <li><a class="name-link" href="{{ root }}classements/agences.html">Toutes les agences →</a></li>
+        <li><a class="name-link" href="{{ root }}donnees/organisations.html">Toutes les organisations →</a></li>
       </ul>
     </div>
 
@@ -139,7 +139,7 @@
             </td>
             <td>
               {% if rocket.country_slug %}
-              <a class="name-link" href="{{ root }}classements/pays/{{ rocket.country_slug }}.html">{{ rocket.country }}</a>
+              <a class="name-link" href="{{ root }}pays/pays-{{ rocket.country_slug }}.html">{{ rocket.country }}</a>
               {% elif rocket.country %}
               {{ rocket.country }}
               {% else %}
@@ -162,7 +162,7 @@
     <p class="note">
       le regroupement se fait sur le champ <code>Agency</code> à l'identique : aucune entité
       n'est fusionnée, donc l'URSS et la Russie restent deux pages, comme elles restent deux
-      lignes du <a href="{{ root }}classements/agences.html">classement des agences</a>. Les
+      lignes de la <a href="{{ root }}donnees/organisations.html">liste des organisations</a>. Les
       noms viennent d'<code>orgs.tsv</code>, la table de référence du GCAT ; le nom complet du
       catalogue et le code brut sont rappelés au survol. Les tirs sont ceux de
       <code>launchlog.tsv</code> (l'explorateur les liste un par un), et le tableau des

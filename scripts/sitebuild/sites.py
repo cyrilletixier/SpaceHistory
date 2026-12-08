@@ -213,7 +213,8 @@ def build_site_pages(
             out_dir / page_path,
             root=root,
             page_path=page_path,
-            active="rankings",
+            active="data",
+            tab="",
             site=site_data,
         )
 

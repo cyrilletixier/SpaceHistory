@@ -134,7 +134,8 @@ def read_lv_families(path: Path) -> dict[str, str]:
         return {}
 
     table = read_gcat_tsv(path)
-    lv_type_at = table.col("LV_Type")
+    # lv.tsv nomme la colonne `LV_Name` ; `LV_Type` reste accepté par prudence.
+    lv_type_at = table.col("LV_Type", "LV_Name")
     family_at = table.col("LV_Family")
     if lv_type_at < 0 or family_at < 0:
         return {}

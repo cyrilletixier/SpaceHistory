@@ -235,7 +235,8 @@ def build_country_pages(
             out_dir / page_path,
             root=root,
             page_path=page_path,
-            active="rankings",
+            active="data",
+            tab="pays",
             country=country_data,
         )
 

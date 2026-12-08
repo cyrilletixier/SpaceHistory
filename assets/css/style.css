@@ -134,6 +134,47 @@ code {
   border-bottom-color: var(--accent);
 }
 
+/* ------------------------------------------------------- sous-navigation */
+
+.subnav {
+  border-bottom: 1px solid var(--line);
+  background: var(--line-soft);
+}
+
+.subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 32px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subnav-inner::-webkit-scrollbar { display: none; }
+
+.subnav-label,
+.subnav a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 12px 0;
+}
+
+.subnav-label { color: var(--accent); }
+
+.subnav a {
+  color: var(--dim);
+  border-bottom: 1px solid transparent;
+}
+
+.subnav a:hover { color: var(--fg); }
+
+.subnav a[aria-current='page'] {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+
 /* ------------------------------------------------------------------- hero */
 
 .hero {

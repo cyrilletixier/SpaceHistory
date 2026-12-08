@@ -49,7 +49,15 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from sitebuild.agencies import build_agency_pages
-from sitebuild.constants import RANKINGS, REPO_ROOT, SITE_URL, family_slug
+from sitebuild.constants import (
+    DATA_PAGES,
+    DATA_TABS,
+    LEGACY_REDIRECTS,
+    RANKINGS,
+    REPO_ROOT,
+    SITE_URL,
+    family_slug,
+)
 from sitebuild.countries import build_country_pages
 from sitebuild.families import build_family_pages
 from sitebuild.gcat import Translator, read_gcat_tsv
@@ -76,7 +84,6 @@ from sitebuild.stats import (
     aggregate,
     build_highlights,
     build_objects_view,
-    decade_of,
     launch_stats,
 )
 
@@ -165,6 +172,7 @@ def main() -> int:
     env.filters["int_fr"] = format_int
     env.filters["pct"] = format_pct
     env.filters["mass"] = format_mass
+    env.globals["data_tabs"] = DATA_TABS
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -201,7 +209,8 @@ def main() -> int:
     )
     render(
         env, "charges-utiles.html", out_dir / "charges-utiles.html",
-        root="", page_path="charges-utiles.html", active="payloads", **base,
+        root="", page_path="charges-utiles.html", active="data", tab="charges-utiles",
+        **base,
     )
     render(
         env, "objets.html", out_dir / "objets.html",
@@ -213,19 +222,30 @@ def main() -> int:
         root="../", page_path="classements/", active="rankings",
         rankings=RANKINGS, **base,
     )
+    render(
+        env, "data_index.html", out_dir / "donnees" / "index.html",
+        root="../", page_path="donnees/", active="data",
+        data_pages=DATA_PAGES, **base,
+    )
+
+    from sitebuild.sites import site_slug
+    from sitebuild.countries import country_slug
+
+    site_slugs_map = {translator.site(code): site_slug(code, translator) for code in set(item["site_code"] for item in launches if item.get("site_code"))}
+    country_slugs_map = {translator.state(code): country_slug(code, translator) for code in set(item["country_code"] for item in launches if item.get("country_code"))}
+    family_slugs_map = {name: family_slug(name) for name in set(item["family"] for item in launches if item.get("family"))}
+
+    agency_label_slugs: dict[str, str] = {}
+    for item in launches:
+        slug = agency_slug_of.get(item["agency_code"], "")
+        if item.get("agency") and slug:
+            agency_label_slugs.setdefault(item["agency"], slug)
 
     # Une page par classement : les libellés sont déjà humains, le nom complet
     # et le code GCAT d'origine accompagnent chaque ligne agrégée (infobulle).
     keys = {
-        "decennies": {"key": lambda item: decade_of(item["year"])},
-        "annees": {"key": lambda item: str(item["year"]) if item["year"] else ""},
         "lanceurs": {"key": lambda item: item["launcher"]},
-        "sites": {
-            "key": lambda item: item["site"],
-            "code": lambda item: item["site_code"],
-            "detail": lambda item: item["site_detail"],
-        },
-        "agences": {
+        "organisations": {
             "key": lambda item: item["agency"],
             "code": lambda item: item["agency_code"],
             "detail": lambda item: item["agency_detail"],
@@ -241,41 +261,36 @@ def main() -> int:
             "detail": lambda item: "",
         },
     }
-    for ranking in RANKINGS:
+    tables = [("classements", "rankings", ranking) for ranking in RANKINGS]
+    tables += [("donnees", "data", page) for page in DATA_PAGES]
+    for folder, section, ranking in tables:
         spec = keys[ranking["slug"]]
-        slug_func = None
-        if ranking.get("slug_func"):
-            slug_type = ranking["slug_func"]
-            if slug_type == "launcher":
-                slug_func = lambda name: slug_of.get(name, "")
-            elif slug_type == "agency":
-                slug_func = lambda name: agency_slug_of.get(name, "")
-            elif slug_type == "site":
-                slug_func = lambda name: next((s for s in site_slugs if translator.site(
-                    next((item["site_code"] for item in launches if item.get("site") == s), "")
-                ) == name), "")
-            elif slug_type == "country":
-                slug_func = lambda name: next((s for s in country_slugs if translator.state(
-                    next((item["country_code"] for item in launches if item.get("country") == s), "")
-                ) == name), "")
-            elif slug_type == "family":
-                slug_func = lambda name: next((s for s in family_slugs if
-                    next((item["family_code"] for item in launches if item.get("family") == s), "") == name), "")
+        # Le slug vient des mêmes tables que l'explorateur : le lien d'une ligne
+        # mène à la page de détail qui compte exactement ces tirs.
+        slug_maps = {
+            "launcher": slug_of,
+            "agency": agency_label_slugs,
+            "country": country_slugs_map,
+            "family": family_slugs_map,
+        }
+        slug_map = slug_maps.get(ranking.get("slug_func"), {})
+        slug_func = (lambda name, table=slug_map: table.get(name, "")) if slug_map else None
         rows = aggregate(
             launches, spec["key"], ranking["order"], spec.get("code"), spec.get("detail"),
             slug_func=slug_func
         )
         limit = ranking.get("limit")
         render(
-            env, "rankings.html", out_dir / "classements" / f"{ranking['slug']}.html",
-            root="../", page_path=f"classements/{ranking['slug']}.html",
-            active="rankings", rk=ranking, rows=rows[:limit] if limit else rows,
+            env, "rankings.html", out_dir / folder / f"{ranking['slug']}.html",
+            root="../", page_path=f"{folder}/{ranking['slug']}.html",
+            active=section, tab=ranking["slug"] if section == "data" else "",
+            rk=ranking, rows=rows[:limit] if limit else rows,
             hidden=max(0, len(rows) - (limit or len(rows))), **base,
         )
 
         # Les libellés sont des traductions : le journal montre, pour les
         # classements concernés, ce que chaque nom recouvre réellement.
-        if spec.get("detail"):
+        if spec.get("detail") and section == "data":
             print(f"libellés {ranking['slug']} (10 premiers) :")
             for row in rows[:10]:
                 print(f"  {row['name']} — {row['detail'] or 'sans nom long'} [{row['code']}]")
@@ -285,7 +300,7 @@ def main() -> int:
         page_path = f"lanceurs/fusee-{rocket['slug']}.html"
         render(
             env, "fusee.html", out_dir / page_path,
-            root="../", page_path=page_path, active="rankings",
+            root="../", page_path=page_path, active="data", tab="lanceurs",
             rocket=rocket, **base,
         )
 
@@ -294,7 +309,7 @@ def main() -> int:
         page_path = f"agences/agence-{agency['slug']}.html"
         render(
             env, "agence.html", out_dir / page_path,
-            root="../", page_path=page_path, active="rankings",
+            root="../", page_path=page_path, active="data", tab="organisations",
             agency=agency, **base,
         )
 
@@ -306,13 +321,6 @@ def main() -> int:
     # `cr` vaut 1 pour un vol habité, 0 sinon.
     # `ss`, `cs`, `fs` sont les slugs des pages de site, pays, famille.
     # Pour les slugs de site/pays/famille, on doit les calculer ici.
-    from sitebuild.sites import site_slug
-    from sitebuild.countries import country_slug
-
-    site_slugs_map = {translator.site(code): site_slug(code, translator) for code in set(item["site_code"] for item in launches if item.get("site_code"))}
-    country_slugs_map = {translator.state(code): country_slug(code, translator) for code in set(item["country_code"] for item in launches if item.get("country_code"))}
-    family_slugs_map = {name: family_slug(name) for name in set(item["family"] for item in launches if item.get("family"))}
-
     payload = {
         "source": "GCAT — launchlog.tsv (Jonathan McDowell)",
         "generated": manifest.get("generated_at"),
@@ -402,8 +410,16 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    # Anciennes URL de classements : simple redirection vers leur remplaçant.
+    for old, new in LEGACY_REDIRECTS.items():
+        render(
+            env, "redirect.html", out_dir / old,
+            root="../", destination=new, site_url=SITE_URL,
+        )
+
     pages = ["", "launches.html", "charges-utiles.html", "objets.html", "classements/index.html"]
     pages += [f"classements/{ranking['slug']}.html" for ranking in RANKINGS]
+    pages += ["donnees/index.html"] + [f"donnees/{page['slug']}.html" for page in DATA_PAGES]
     pages += [f"lanceurs/fusee-{rocket['slug']}.html" for rocket in rockets]
     pages += [f"agences/agence-{agency['slug']}.html" for agency in agencies]
     pages += [f"sites/site-{slug}.html" for slug in site_slugs]

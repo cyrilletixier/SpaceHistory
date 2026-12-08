@@ -84,84 +84,21 @@ CREWED_RANGE = (300, 420)
 SHORT_COLUMNS = ("ShortName", "ShortEName")
 LONG_COLUMNS = ("Name", "EName", "UName")
 
-RANKINGS = [
-    {
-        "slug": "decennies",
-        "nav": "Décennies",
-        "title": "Les décennies spatiales",
-        "sub": "Tentatives de lancement orbital, succès, échecs et objets mis en "
-               "orbite, décennie par décennie, depuis 1957.",
-        "name_label": "Décennie",
-        "order": "source",
-        "show_period": False,
-    },
-    {
-        "slug": "annees",
-        "nav": "Années",
-        "title": "Le rythme annuel des lancements",
-        "sub": "Chaque année depuis 1957, du premier Spoutnik aux cadences "
-               "actuelles : tentatives, issues et objets mis en orbite.",
-        "name_label": "Année",
-        "order": "source",
-        "show_period": False,
-    },
-    {
-        "slug": "lanceurs",
-        "nav": "Lanceurs",
-        "title": "Les lanceurs les plus utilisés",
-        "sub": "Classement des familles et versions de lanceurs par nombre de "
-               "tentatives orbitales, avec leur taux de réussite.",
-        "name_label": "Lanceur",
-        "order": "attempts",
-        "show_period": True,
-        "limit": 200,
-        "slug_func": "launcher",
-    },
-    {
-        "slug": "sites",
-        "nav": "Sites",
-        "title": "Les sites de lancement",
-        "sub": "Les bases de tir les plus actives de l'histoire spatiale, "
-               "toutes époques confondues.",
-        "name_label": "Site",
-        "order": "attempts",
-        "show_period": True,
-        "limit": 120,
-        "slug_func": "site",
-        "source_hint": "Les noms de sites viennent de <code>sites.tsv</code>, la table "
-                       "de référence du GCAT. Un même nom peut recouvrir plusieurs "
-                       "codes de sites ; le nom complet et les codes bruts "
-                       "s'affichent au survol.",
-    },
-    {
-        "slug": "agences",
-        "nav": "Agences",
-        "title": "Les agences et opérateurs",
-        "sub": "Répartition des tentatives orbitales par agence de lancement, "
-               "sans fusion des entités historiques : URSS, Russie et Ukraine "
-               "restent des lignes distinctes.",
-        "name_label": "Agence",
-        "order": "attempts",
-        "show_period": True,
-        "show_detail_line": True,
-        "limit": 200,
-        "slug_func": "agency",
-        "source_hint": "Les noms d'organisations viennent de <code>orgs.tsv</code>, la "
-                       "table de référence du GCAT. Beaucoup d'agences n'ont qu'un "
-                       "sigle : le nom développé donné par le catalogue s'affiche "
-                       "sous le sigle, et le code brut au survol.",
-    },
+# Section « Data » : annuaires complets, triés par ordre alphabétique, de
+# chaque entité du catalogue. Chaque nom mène à sa page de détail. Ces pages
+# sont rendues dans `donnees/<slug>.html` avec le gabarit des classements.
+# L'onglet « Charges utiles » pointe vers l'explorateur `charges-utiles.html`.
+DATA_PAGES = [
     {
         "slug": "pays",
         "nav": "Pays",
-        "title": "Les pays lanceurs",
-        "sub": "Tentatives de lancement orbital par pays de l'engin porteur, "
-               "d'après le champ LVState du GCAT. Les États restent ceux du "
-               "catalogue : URSS, Russie et Ukraine sont des lignes distinctes.",
+        "title": "Pays lanceurs",
+        "sub": "Tous les pays de l'engin porteur (champ LVState du GCAT), avec leurs "
+               "tentatives orbitales. Les États restent ceux du catalogue : URSS, "
+               "Russie et Ukraine sont des lignes distinctes.",
         "name_label": "Pays",
-        "order": "attempts",
+        "order": "name",
         "show_period": True,
-        "limit": 120,
         "slug_func": "country",
         "source_hint": "Le pays est celui de l'engin lanceur (<code>LVState</code>), pas "
                        "celui du propriétaire du satellite (<code>SatState</code>). Les "
@@ -169,21 +106,82 @@ RANKINGS = [
                        "s'affiche au survol.",
     },
     {
-        "slug": "familles",
-        "nav": "Familles",
-        "title": "Les familles de lanceurs",
-        "sub": "Regroupement des lanceurs par famille (champ LV_Family du GCAT), "
-               "avec leurs variantes (LV_Type) et taux de réussite.",
-        "name_label": "Famille",
-        "order": "attempts",
+        "slug": "organisations",
+        "nav": "Organisations",
+        "title": "Organisations de lancement",
+        "sub": "Toutes les agences et opérateurs de lancement (champ Agency du GCAT), "
+               "sans fusion des entités historiques.",
+        "name_label": "Organisation",
+        "order": "name",
         "show_period": True,
-        "limit": 100,
+        "show_detail_line": True,
+        "slug_func": "agency",
+        "source_hint": "Les noms d'organisations viennent de <code>orgs.tsv</code>, la "
+                       "table de référence du GCAT. Beaucoup d'agences n'ont qu'un "
+                       "sigle : le nom développé donné par le catalogue s'affiche "
+                       "sous le sigle, et le code brut au survol.",
+    },
+    {
+        "slug": "familles",
+        "nav": "Familles de lanceurs",
+        "title": "Familles de lanceurs",
+        "sub": "Toutes les familles de lanceurs (champ LV_Family du GCAT), chacune "
+               "menant au tableau de ses variantes (LV_Type).",
+        "name_label": "Famille",
+        "order": "name",
+        "show_period": True,
         "slug_func": "family",
         "source_hint": "Les familles viennent du champ <code>LV_Family</code> du GCAT. "
                        "Par convention, « Ariane » couvre Ariane 1 à 4, et « Ariane5 » "
                        "couvre Ariane 5 et 6. Aucune fusion n'est faite à la main.",
     },
+    {
+        "slug": "lanceurs",
+        "nav": "Lanceurs",
+        "title": "Lanceurs",
+        "sub": "Toutes les versions de lanceurs (champ LV_Type du GCAT) ayant tenté "
+               "au moins un lancement orbital, avec leur page de détail.",
+        "name_label": "Lanceur",
+        "order": "name",
+        "show_period": True,
+        "slug_func": "launcher",
+    },
 ]
+
+# Onglets de la section « Data », dans l'ordre d'affichage : (clé, libellé, chemin).
+DATA_TABS = [
+    *[(page["slug"], page["nav"], f"donnees/{page['slug']}.html") for page in DATA_PAGES],
+    ("charges-utiles", "Charges utiles", "charges-utiles.html"),
+]
+
+# Section « Classements » : un seul classement pour l'instant.
+RANKINGS = [
+    {
+        "slug": "lanceurs",
+        "nav": "Lanceurs",
+        "title": "Classement des lanceurs",
+        "sub": "Les 100 versions de lanceurs (LV_Type) qui ont réussi le plus de "
+               "lancements orbitaux. À égalité, le meilleur taux de réussite passe "
+               "devant.",
+        "name_label": "Lanceur",
+        "order": "successes",
+        "show_period": True,
+        "show_rank": True,
+        "limit": 100,
+        "slug_func": "launcher",
+    },
+]
+
+# Anciennes pages de classement retirées : elles redirigent vers leur
+# remplaçant pour ne pas casser les liens existants.
+LEGACY_REDIRECTS = {
+    "classements/pays.html": "donnees/pays.html",
+    "classements/agences.html": "donnees/organisations.html",
+    "classements/familles.html": "donnees/familles.html",
+    "classements/sites.html": "classements/index.html",
+    "classements/decennies.html": "classements/index.html",
+    "classements/annees.html": "classements/index.html",
+}
 
 
 ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789"
