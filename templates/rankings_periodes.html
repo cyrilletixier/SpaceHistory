@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% import "_ranking_table.html" as rt %}
+{% set view_label = 'Par année' if view == 'annee' else 'Par olympiade' %}
+{% set period_word = 'Année' if view == 'annee' else 'Olympiade' %}
+{% block title %}{{ rk.title }} — {{ view_label }} — SpaceHistory{% endblock %}
+{% block description %}{{ rk.title }}, vue {{ view_label | lower }} : points et résultats de chaque période.{% endblock %}
+{% block content %}
+
+  <section class="wrap">
+    <div class="page-head">
+      <p class="kicker">Classement · {{ view_label }} · {{ sections | length | int_fr }} périodes</p>
+      <h1 class="page-title">{{ rk.title }}</h1>
+      <p class="page-sub">Même calcul que le classement global, restreint aux lancements de chaque {{ 'année' if view == 'annee' else 'olympiade' }}.</p>
+    </div>
+
+    <div class="filters">
+      <label class="field">
+        <span>{{ period_word }}</span>
+        <select id="f-periode">
+          {% for s in sections %}
+          <option value="{{ s.key }}"{% if loop.last %} selected{% endif %}>{{ s.label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+
+    {% for s in sections %}
+    <div class="period-section" data-periode="{{ s.key }}"{% if not loop.last %} hidden{% endif %}>
+      <h2 class="period-title">{{ period_word }} {{ s.label }} · {{ s.rows | length | int_fr }} entrée(s)</h2>
+      {{ rt.table(rk, s.rows, root) }}
+    </div>
+    {% endfor %}
+
+    <p class="note">
+      Points d'un lancement attribués à la période de sa date de lancement. Une
+      {{ 'année' if view == 'annee' else 'olympiade (bloc de 4 ans, à partir de 1957)' }} ne
+      compte que ses propres tirs : les totaux ne sont pas cumulés d'une période à l'autre.
+      Les lancements sans date ne sont dans aucune période.
+      Points par lancement = (1 + 0,1 × racine cubique de la poussée au décollage en kN) × coef
+      de destination × coef de réussite du décollage, plus (1 + 0,1 × racine cubique de la masse
+      de charge utile en kg) × coef de destination × coef de réussite de la charge utile.
+      <a href="{{ root }}classements/{{ rk.slug }}.html">Classement global</a>.
+    </p>
+  </section>
+
+{% endblock %}
+
+{% block scripts %}<script type="module" src="{{ root }}assets/js/classements.js"></script>{% endblock %}

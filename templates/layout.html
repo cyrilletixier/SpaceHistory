@@ -42,6 +42,18 @@
 </nav>
 {% endif %}
 
+{% if active == 'rankings' and rk is defined %}
+{# Vues d'un classement : global, par année, par olympiade. #}
+<nav class="subnav" aria-label="Vues du classement">
+  <div class="wrap subnav-inner">
+    <span class="subnav-label">Vue</span>
+    {% for key, label, suffix in ranking_views %}
+    <a href="{{ root }}classements/{{ rk.slug }}{{ suffix }}.html"{% if view == key %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </div>
+</nav>
+{% endif %}
+
 <main>
 {% block content %}{% endblock %}
 </main>

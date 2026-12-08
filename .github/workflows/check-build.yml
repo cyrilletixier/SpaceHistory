@@ -45,6 +45,11 @@ jobs:
             data/charges-utiles.json \
             classements/index.html \
             classements/lanceurs.html \
+            classements/lanceurs-annee.html \
+            classements/lanceurs-olympiade.html \
+            classements/familles.html \
+            classements/familles-annee.html \
+            classements/familles-olympiade.html \
             donnees/index.html \
             donnees/pays.html \
             donnees/organisations.html \
@@ -52,14 +57,35 @@ jobs:
             donnees/lanceurs.html \
             assets/css/style.css \
             assets/js/explorer.js \
-            assets/js/charges-utiles.js ; do
+            assets/js/charges-utiles.js \
+            assets/js/classements.js ; do
             test -s "_site/$page" || { echo "fichier manquant ou vide : $page" ; exit 1 ; }
           done
           # Garde-fou : un classement ou un annuaire sans page rendue, ou une
           # page vidée par un template cassé, ne doit pas passer la CI.
-          # classements/ : index + lanceurs + 6 anciennes URL redirigées.
+          # classements/ : index, 2 classements (lanceurs, familles), 4 vues par
+          # période (année et olympiade pour chacun), 5 anciennes URL redirigées.
           expected=$(ls _site/classements/*.html | wc -l)
-          test "$expected" -ge 8 || { echo "pages de classement manquantes : $expected" ; exit 1 ; }
+          test "$expected" -ge 12 || { echo "pages de classement manquantes : $expected" ; exit 1 ; }
+          # Vues par période : un sélecteur, des sections, et le script qui les
+          # affiche. Sans cela, la page n'affiche qu'une période figée.
+          for page in lanceurs-annee familles-annee lanceurs-olympiade familles-olympiade ; do
+            grep -q 'id="f-periode"' "_site/classements/$page.html" \
+              || { echo "sélecteur de période absent de classements/$page.html" ; exit 1 ; }
+            grep -q 'data-periode="' "_site/classements/$page.html" \
+              || { echo "sections de période absentes de classements/$page.html" ; exit 1 ; }
+            grep -q 'assets/js/classements.js' "_site/classements/$page.html" \
+              || { echo "script des périodes absent de classements/$page.html" ; exit 1 ; }
+          done
+          # Le classement des familles doit être une vraie page, pas une redirection
+          # vers l'annuaire des familles, et porter sa colonne Points.
+          if grep -q 'http-equiv="refresh"' _site/classements/familles.html ; then
+            echo "classements/familles.html est une redirection, pas le classement" ; exit 1
+          fi
+          grep -q 'Points' _site/classements/familles.html \
+            || { echo "colonne Points absente de classements/familles.html" ; exit 1 ; }
+          grep -q 'familles/famille-' _site/classements/familles.html \
+            || { echo "liens vers les pages de famille absents de classements/familles.html" ; exit 1 ; }
           expected=$(ls _site/donnees/*.html | wc -l)
           test "$expected" -ge 5 || { echo "pages Data manquantes : $expected" ; exit 1 ; }
           # Les onglets de la section Data doivent être présents sur ses pages.

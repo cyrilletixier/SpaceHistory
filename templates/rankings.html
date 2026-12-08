@@ -2,6 +2,7 @@
 {% block title %}{{ rk.title }} — SpaceHistory{% endblock %}
 {% block description %}{{ rk.sub }}{% endblock %}
 {% block content %}
+{% import "_ranking_table.html" as rt %}
 
   <section class="wrap">
     <div class="page-head">
@@ -10,69 +11,7 @@
       <p class="page-sub">{{ rk.sub }}</p>
     </div>
 
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr>
-            {% if rk.show_rank %}<th class="num" style="width:3.5em;padding-right:1.6em">Rang</th>{% endif %}
-            <th>{{ rk.name_label }}</th>
-            <th class="num">Tentatives</th>
-            <th class="num">Part</th>
-            <th class="num">Succès</th>
-            <th class="num">Échecs</th>
-            <th class="num">Taux</th>
-            {% if rk.show_points %}<th class="num">Points</th>{% endif %}
-            <th class="num">Objets</th>
-            {% if rk.show_period %}<th class="num">Période</th>{% endif %}
-          </tr>
-        </thead>
-        <tbody>
-          {% for row in rows %}
-          <tr>
-            {% if rk.show_rank %}<td class="num dim" style="padding-right:1.6em">{{ loop.index }}</td>{% endif %}
-            <td{% if row.tip %} title="{{ row.tip }}"{% endif %}>
-              {# Un nom mène à sa page de détail selon le type de classement.
-                 Le slug vient du même regroupement, donc les deux pages comptent
-                 exactement les mêmes tirs. #}
-              {% set slug_type = rk.slug_func %}
-              {% if row.slug %}
-              {% if slug_type == 'launcher' %}
-              <a class="name-link" href="{{ root }}lanceurs/fusee-{{ row.slug }}.html">{{ row.name }}</a>
-              {% elif slug_type == 'agency' %}
-              <a class="name-link" href="{{ root }}agences/agence-{{ row.slug }}.html">{{ row.name }}</a>
-              {% elif slug_type == 'site' %}
-              <a class="name-link" href="{{ root }}sites/site-{{ row.slug }}.html">{{ row.name }}</a>
-              {% elif slug_type == 'country' %}
-              <a class="name-link" href="{{ root }}pays/pays-{{ row.slug }}.html">{{ row.name }}</a>
-              {% elif slug_type == 'family' %}
-              <a class="name-link" href="{{ root }}familles/famille-{{ row.slug }}.html">{{ row.name }}</a>
-              {% else %}
-              {{ row.name }}
-              {% endif %}
-              {% else %}
-              {{ row.name }}
-              {% endif %}
-              {# Un sigle seul ne dit rien : le nom développé du GCAT s'affiche
-                 dessous, sans jamais remplacer le libellé du catalogue. #}
-              {% if rk.show_detail_line and row.detail_one and row.detail_one != row.name %}
-              <span class="dim" style="display:block;font-size:.78rem;line-height:1.35">{{ row.detail_one }}</span>
-              {% endif %}
-            </td>
-            <td class="num">{{ row.attempts | int_fr }}</td>
-            <td class="num dim">{{ row.share | pct }}</td>
-            <td class="num">{{ row.successes | int_fr }}</td>
-            <td class="num">{{ row.failures | int_fr }}</td>
-            <td class="num">{{ row.rate | pct }}</td>
-            {% if rk.show_points %}<td class="num">{{ '%.2f' | format(row.points) | replace('.', ',') }}</td>{% endif %}
-            <td class="num">{{ row.objects | int_fr }}</td>
-            {% if rk.show_period %}
-            <td class="num dim">{% if row.first %}{{ row.first }}–{{ row.last }}{% else %}—{% endif %}</td>
-            {% endif %}
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
+    {{ rt.table(rk, rows, root) }}
 
     {% if hidden %}
     <p class="note">{{ hidden | int_fr }} entrée(s) supplémentaire(s) non affichée(s) : classement tronqué aux {{ rows | length | int_fr }} premières.</p>

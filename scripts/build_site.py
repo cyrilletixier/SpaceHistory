@@ -59,6 +59,7 @@ from sitebuild.constants import (
 )
 from sitebuild.countries import build_country_pages
 from sitebuild.families import build_family_pages
+from sitebuild.periods import VIEWS, periods_of
 from sitebuild.gcat import Translator, read_gcat_tsv
 from sitebuild.launchers import build_launcher_pages
 from sitebuild.launches import build_launches
@@ -183,6 +184,7 @@ def main() -> int:
     env.filters["pct"] = format_pct
     env.filters["mass"] = format_mass
     env.globals["data_tabs"] = DATA_TABS
+    env.globals["ranking_views"] = VIEWS
     # Valeurs communes à toutes les pages, y compris celles rendues par les
     # modules de détail qui ne reçoivent pas `base` : sans elles, l'URL
     # canonique et la date de synchronisation sortaient vides.
@@ -274,28 +276,31 @@ def main() -> int:
     }
     tables = [("classements", "rankings", ranking) for ranking in RANKINGS]
     tables += [("donnees", "data", page) for page in DATA_PAGES]
+    # Le slug vient des mêmes tables que l'explorateur : le lien d'une ligne
+    # mène à la page de détail qui compte exactement ces tirs.
+    slug_maps = {
+        "launcher": slug_of,
+        "agency": agency_label_slugs,
+        "country": country_slugs_map,
+        "family": family_slugs_map,
+    }
+
+    def slug_func_of(ranking):
+        slug_map = slug_maps.get(ranking.get("slug_func"), {})
+        return (lambda name, table=slug_map: table.get(name, "")) if slug_map else None
+
     for folder, section, ranking in tables:
         spec = keys[ranking["slug"]]
-        # Le slug vient des mêmes tables que l'explorateur : le lien d'une ligne
-        # mène à la page de détail qui compte exactement ces tirs.
-        slug_maps = {
-            "launcher": slug_of,
-            "agency": agency_label_slugs,
-            "country": country_slugs_map,
-            "family": family_slugs_map,
-        }
-        slug_map = slug_maps.get(ranking.get("slug_func"), {})
-        slug_func = (lambda name, table=slug_map: table.get(name, "")) if slug_map else None
         rows = aggregate(
             launches, spec["key"], ranking["order"], spec.get("code"), spec.get("detail"),
-            slug_func=slug_func
+            slug_func=slug_func_of(ranking)
         )
         limit = ranking.get("limit")
         render(
             env, "rankings.html", out_dir / folder / f"{ranking['slug']}.html",
             root="../", page_path=f"{folder}/{ranking['slug']}.html",
             active=section, tab=ranking["slug"] if section == "data" else "",
-            rk=ranking, rows=rows[:limit] if limit else rows,
+            view="global", rk=ranking, rows=rows[:limit] if limit else rows,
             hidden=max(0, len(rows) - (limit or len(rows))), **base,
         )
 
@@ -305,6 +310,36 @@ def main() -> int:
             print(f"libellés {ranking['slug']} (10 premiers) :")
             for row in rows[:10]:
                 print(f"  {row['name']} — {row['detail'] or 'sans nom long'} [{row['code']}]")
+
+    # Vues par période de chaque classement : année civile, puis olympiade
+    # (blocs de 4 ans). Même calcul que le global, sur les seuls lancements
+    # de la période. Une page par vue, un sélecteur pour changer de période.
+    period_pages = []
+    for ranking in RANKINGS:
+        spec = keys[ranking["slug"]]
+        for view, _label, suffix in VIEWS:
+            if view == "global":
+                continue
+            sections = []
+            for period in periods_of(launches, view):
+                sections.append({
+                    "key": period["key"],
+                    "label": period["label"],
+                    "rows": aggregate(
+                        period["launches"], spec["key"], ranking["order"],
+                        spec.get("code"), spec.get("detail"),
+                        slug_func=slug_func_of(ranking),
+                    ),
+                })
+            page_path = f"classements/{ranking['slug']}{suffix}.html"
+            render(
+                env, "rankings_periodes.html", out_dir / page_path,
+                root="../", page_path=page_path, active="rankings", view=view,
+                # Une période ne porte pas de date de premier et dernier tir.
+                rk=dict(ranking, show_period=False), sections=sections, **base,
+            )
+            period_pages.append(page_path)
+    print(f"classements par période : {len(period_pages)} page(s)")
 
     # Une page par lanceur, dans un sous-dossier : `root` remonte d'un cran.
     for rocket in rockets:
@@ -430,6 +465,7 @@ def main() -> int:
 
     pages = ["", "launches.html", "charges-utiles.html", "objets.html", "classements/index.html"]
     pages += [f"classements/{ranking['slug']}.html" for ranking in RANKINGS]
+    pages += period_pages
     pages += ["donnees/index.html"] + [f"donnees/{page['slug']}.html" for page in DATA_PAGES]
     pages += [f"lanceurs/fusee-{rocket['slug']}.html" for rocket in rockets]
     pages += [f"agences/agence-{agency['slug']}.html" for agency in agencies]
