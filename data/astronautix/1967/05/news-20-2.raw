@@ -1,0 +1,8 @@
+<li><strong>LII Soyuz parachute findings</strong> - .
+<em>Nation</em>: <a href="/r/russia.html">Russia</a>.
+<em>Program</em>: <a href="/s/soyuz.html">Soyuz</a>,
+<a href="/l/lunarl1.html">Lunar L1</a>.
+<em>Flight</em>: <a href="/s/soyuz1.html">Soyuz 1</a>.
+<em>Spacecraft</em>: <a href="/s/soyuz7k-l1.html">Soyuz 7K-L1</a>,
+<a href="/s/soyuz7k-ok.html">Soyuz 7K-OK</a>.
+<p>The drop of the Soyuz 1 mock-up at Fedosiya was cancelled due to the great likelihood of loss of the spacecraft and the low likelihood of obtaining any new data as a result. The LII assessment of the parachute system has been completed:</p><ul><li>The likely cause of non-deployment of the primary parachute on Soyuz 1 was insufficient drag force created by the drogue chute to pull it out of the container (the drogue needs to produce 3 tonnes of force, but tests show only 1.1 to 1.8 tonnes of force are being produced at an ambient pressure of 0.67 atmospheres)</li><li>The reliable operation of the reserve parachute and the drogue parachute at the same time was never demonstrated in trials. The chance of them getting tangled was actually very likely.</li></ul>LII's recommended changes:<ul><li>Remove the reserve parachute and have a system of two main parachutes, with landing possible even if one of the main chutes does not deploy</li><li>Develop through extensive actual testing reliable inflation of the drogue chute</li><li>Add controls to allow manual parachute deployment by the crew, with appropriate cockpit instruments</li><li>Increase the jettison time of the heat shield from 60.7 seconds to 100 seconds after parachute deployment to allow the full interval for operation of the automatic landing system.</li></ul></li>

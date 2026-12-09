@@ -1,0 +1,6 @@
+<li><strong>Apollo LEM abort guidance section</strong> - .
+<em>Nation</em>: <a href="/u/usa.html">USA</a>.
+<em>Program</em>: <a href="/a/apollo.html">Apollo</a>.
+<em>Spacecraft</em>: <a href="/a/apollolm.html">Apollo LM</a>,
+<a href="/l/lmguidance.html">LM Guidance</a>.
+<p>MSC directed Grummann to provide a LEM abort guidance section (AGS) having</p><ul> <li>a computer memory of 4096 words </li><li>the provision for in-flight null bias gyro drift compensation </li><li>a general purpose input output device </li><li>Bell 3B accelerometers </li><li>input registers for rendezvous radar information such that a future interface could be mechanized if desired </li><li>an interface between the primary navigation and guidance system (PNGS) and the AGS for position and velocity updating of the AGS from the PNGS.</li></ul></li>

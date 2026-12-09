@@ -1,0 +1,8 @@
+<li><strong>A LEM/Apollo CSM interface meeting uncovered a number of design problems</strong> - .
+<em>Nation</em>: <a href="/u/usa.html">USA</a>.
+<em>Program</em>: <a href="/a/apollo.html">Apollo</a>.
+<em>Spacecraft</em>: <a href="/a/apollolm.html">Apollo LM</a>,
+<a href="/c/csmrcs.html">CSM RCS</a>,
+<a href="/l/lmcommunications.html">LM Communications</a>,
+<a href="/l/lmrcs.html">LM RCS</a>.
+<p>A LEM/CSM interface meeting uncovered a number of design problems and referred them to the Systems Engineering Division (SED) for evaluation: the requirement for ground verification of panel deployment prior to LEM withdrawal; the requirement for panel deployment in earth orbit during the SA-206 flight; the absence of a backup to the command sequencer for jettisoning the CSM (Flight Projects Division (FPD) urged such a backup signal); and Grumman's opposition to a communications link with the LEM during withdrawal of the spacecraft (FPD felt that such a link was needed through verification of reaction control system ignition). SED's recommendations on these issues were anticipated by April 22.</p></li>

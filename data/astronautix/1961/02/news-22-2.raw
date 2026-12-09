@@ -1,0 +1,14 @@
+03:45 GMT - .
+<em>Launch Site</em>: <a href="/c/capecanaveral.html">Cape Canaveral</a>.
+<em>Launch Complex</em>: <a href="/c/capecanaverallc17b.html">Cape Canaveral LC17B</a>.
+<em>LV Family</em>: <a href="/t/thor.html">Thor</a>.
+<em>Launch Vehicle</em>: <a href="/t/thorablestar.html">Thor Ablestar</a>.
+
+<ul>
+<li><strong>Transit 3B</strong> - .
+<em>Mass</em>: 112 kg (246 lb). <em>Nation</em>: <a href="/u/usa.html">USA</a>.
+<em>Agency</em>: <a href="/u/usn.html">USN</a>.
+<em>Program</em>: <a href="/t/transit.html">Transit</a>.
+<em>Class</em>: <a href="/n/navigation.html">Navigation</a>.
+ <em>Type</em>: Navigation satellite. <em>Spacecraft</em>: <a href="/t/transit.html">Transit</a>.
+ <em>Decay Date</em>: 1961-02-22 .  <em>USAF Sat Cat</em>:  87 .  <em>COSPAR</em>: 1961-Eta-1. <em>Apogee</em>: 225 km (139 mi). <em>Perigee</em>: 135 km (83 mi). <em>Inclination</em>: 28.40 deg. <em>Period</em>: 88.10 min. <p>Lofti 1 piggyback payload did not separate. Nevertheless Transit 3B returned useful data needed for design of the operational satellites. It carried a digital clock driven by the same oscillator that drove the transmitters. It transmitted timing signals governed by the clock and a 384-bit memory. This allowed testing of the techniques for loading the memory from the ground, the ability of the memory to hold a message in orbit, and the ability to encode the memory contents by means of a frequency modulation on one of the main transmitters. It was also shown that ±60° phase modulation could be used to transmit the contents of the satellite memory without degradation of the accuracy of the Doppler signal and Doppler measurements.</p></li>

@@ -1,0 +1,14 @@
+16:30 GMT - .
+<em>Launch Site</em>: <a href="/c/capecanaveral.html">Cape Canaveral</a>.
+<em>Launch Complex</em>: <a href="/c/capecanaverallc40.html">Cape Canaveral LC40</a>.
+<em>LV Family</em>: <a href="/t/titan.html">Titan</a>.
+<em>Launch Vehicle</em>: <a href="/t/titan401bcentaur.html">Titan 401B/Centaur</a>.
+ <em>FAILURE</em>: Centaur software programming error..  <em>Failed Stage</em>: U.
+<ul>
+<li><strong>USA 143</strong> - .
+ <em>Payload</em>: Milstar-2 F1 / DFS 3. <em>Mass</em>: 4,500 kg (9,900 lb). <em>Nation</em>: <a href="/u/usa.html">USA</a>.
+<em>Agency</em>: <a href="/u/usaf.html">USAF</a>.
+<em>Manufacturer</em>: <a href="/l/lockheed.html">Lockheed</a>.
+<em>Class</em>: <a href="/c/communications.html">Communications</a>.
+ <em>Type</em>: Military communications satellite. <em>Spacecraft</em>: <a href="/m/milstar.html">Milstar</a>.
+ <em>USAF Sat Cat</em>:  25724 .  <em>COSPAR</em>: 1999-023A. <em>Apogee</em>: 5,149 km (3,199 mi). <em>Perigee</em>: 1,097 km (681 mi). <em>Inclination</em>: 28.20 deg. <p>The Titan core vehicle operated correctly, but a software error in the Centaur stage resulted in all three planned burns being made at the wrong times, during the first orbit instead of over a six hour period. The three burns planned to place Milstar successively in a 170 x 190 km parking orbit, a geostationary transfer orbit, and finally geosynchronous orbit. Instead, at 19:00 GMT, several hours before the scheduled third burn, Milstar separated into a useless 740 km x 5000 km orbit. Milstar-2 F1 was the first upgraded Milstar with an extra Medium Data Rate payload with a higher throughput. The payload included EHF (44 GHz), SHF (20 GHz) and UHF communications transponders and satellite-to-satellite crosslinks, with narrow beams to avoid jamming.</p></li>
