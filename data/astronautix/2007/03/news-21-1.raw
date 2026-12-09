@@ -1,0 +1,12 @@
+01:10 GMT - .
+<em>Launch Site</em>: <a href="/k/kwajalein.html">Kwajalein</a>.
+<em>Launch Complex</em>: <a href="/k/kwajaleinom.html">Kwajalein OM</a>.
+<em>LV Family</em>: <a href="/f/falcon.html">Falcon</a>.
+<em>Launch Vehicle</em>: <a href="/f/falcon1.html">Falcon 1</a>.
+ <em>FAILURE</em>: Liquid oxygen slosh in the second stage created an oscillation, putting the stage in an uncontrollable roll, starving the engine from propellant..  <em>Failed Stage</em>: 2.
+<ul>
+<li><strong>DemoFlight 2</strong> - .
+<em>Nation</em>: <a href="/u/usa.html">USA</a>.
+<em>Agency</em>: <a href="/d/darpa.html">DARPA</a>.
+<em>Class</em>: <a href="/t/technology.html">Technology</a>.
+ <em>Type</em>: Navigation technology satellite. <p>An oscillation appeared in the upper stage control system 90 seconds into the burn. This instability grew and after 30 seconds induced a roll torque that exceeded the control capability of the second stage roll control thrusters. The propellants were centrifuged away from the outlets, causing flame-out of the Kestrel engine. LOX slosh was believed to be the primary contributor to this instability. Second stage slosh baffles would be included in future boosters to prevent reoccurence of the problem.</p></li>

@@ -1,0 +1,14 @@
+00:00 GMT - .
+<em>Launch Site</em>: <a href="/c/capecanaveral.html">Cape Canaveral</a>.
+<em>Launch Complex</em>: <a href="/c/capecanaverallc37b.html">Cape Canaveral LC37B</a>.
+ <em>Launch Pad</em>: SLC37B. <em>LV Family</em>: <a href="/d/deltaiv.html">Delta IV</a>.
+<em>Launch Vehicle</em>: <a href="/d/delta4m42.html">Delta 4M+(4,2)</a>.
+
+<ul>
+<li><strong>USA 239</strong> - .
+ <em>Payload</em>: Navstar 67 / GPS SVN 65 /IIF-3 /  SV-1 Arcturus. <em>Mass</em>: 1,630 kg (3,590 lb). <em>Nation</em>: <a href="/u/usa.html">USA</a>.
+<em>Agency</em>: <a href="/b/boeing.html">Boeing</a>.
+<em>Class</em>: <a href="/n/navigation.html">Navigation</a>.
+ <em>Type</em>: Navigation satellite. <em>Spacecraft Bus</em>: <a href="/n/navstar.html">Navstar</a>.
+<em>Spacecraft</em>: <a href="/g/gpsblock2f.html">GPS Block 2F</a>.
+ <em>USAF Sat Cat</em>:  38833 .  <em>COSPAR</em>: 2012-053A. <em>Apogee</em>: 20,192 km (12,546 mi). <em>Perigee</em>: 20,174 km (12,535 mi). <em>Inclination</em>: 55.00 deg. <em>Period</em>: 718.00 min. <p>Third GPS Block IIF satellite, spacecraft 65; replaced SVN 39 in the Navstar constellation. The upper stage and payload first entered a 163 km x 394 km x 41.6 deg parking orbit, followed by a 254 km x 20448 km x 43.3 deg transfer orbit and then a  third burn into the final 20426 km x 20481 km x 55.0 deg circular orbit where the satellite was deployed. The RL-10 second stage engine operated at lower than planned thrust during the first two burns, but onboard software compensated by increasing the duration of the engine firings.</p></li>

@@ -1,0 +1,14 @@
+<em>Launch Site</em>: <a href="/k/kourou.html">Kourou</a>.
+<em>Launch Complex</em>: <a href="/k/kourouela3.html">Kourou ELA3</a>.
+<em>LV Family</em>: <a href="/a/ariane5.html">Ariane 5</a>.
+<em>Launch Vehicle</em>: <a href="/a/ariane5g.html">Ariane 5G</a>.
+
+<ul>
+<li><strong>MAQSAT-H/TEAMSAT</strong> - .
+ <em>Payload</em>: MAQSAT-H. <em>Nation</em>: <a href="/e/europe.html">Europe</a>.
+<em>Agency</em>: <a href="/e/esa.html">ESA</a>.
+<em>Manufacturer</em>: <a href="/k/kayser-threde.html">Kayser-Threde</a>.
+<em>Class</em>: <a href="/t/technology.html">Technology</a>.
+ <em>Type</em>: Navigation technology satellite. <em>Spacecraft</em>: <a href="/m/maqsat.html">MAQSAT</a>.
+ <em>USAF Sat Cat</em>:  25023 .  <em>COSPAR</em>: 1997-066A. <em>Apogee</em>: 26,504 km (16,468 mi). <em>Perigee</em>: 545 km (338 mi). <em>Inclination</em>: 7.60 deg. <em>Period</em>: 465.70 min. Dummy communications satellite instrumented to report the actual payload bay environment during launch. It included the TEAMSAT technology experiment payload, developed by ESTEC.
+</li>
