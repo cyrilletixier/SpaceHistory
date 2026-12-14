@@ -1,38 +1,38 @@
 #Code	UCode	StateCode	Type	Class	TStart	TStop	ShortName	Name	Location	Longitude	Latitude	Error	Parent	ShortEName	EName	UName
-# Updated 2026 Dec  6 1019:16
+# Updated 2026 Dec 14 0010:54
 EARTH	EARTH	EARTH	AP	C	-	-	Earth	Earth	Earth	-	-	0.0200 	-	Earth (Terra)	Earth	Earth
 LUNA	LUNA	LUNA	AP	C	-	-	Luna	Luna	Luna	-	-	0.0200 	-	Moon	Moon	Luna
 SSYS	SSYS	SSYS	AP	C	-	-	Solar System	Solar System natural celestial objects	Sol	-	-	0.0200 	-	Solar System	Solar System natural celestial objects	Solar System
-AAT	AAT	AAT	CYP	C	1841	-	Aus. Antarctic	Australian Antarctic Territory	Davis Staton, Princess Elizabeth Land	     77.9700 	  -68.5800 	0.0200 	AU	AAT	Australian Antarctic Territory	Australian Antarctic Territory
+AAT	AAT	AU	CYP	C	1841	-	Aus. Antarctic	Australian Antarctic Territory	Davis Staton, Princess Elizabeth Land	     77.9700 	  -68.5800 	0.0200 	AU	AAT	Australian Antarctic Territory	Australian Antarctic Territory
 ADG	ADG	RU	CYP	C	1991 Jan	-	Adygea	Respublika Adygeya	Maykop	     40.0800 	   44.6000 	0.0200 	RU	Adygea	Adygea, Republic of	Республика Адыгея
 AF	AF	AF	CY	C	2004	-	Afghanistan	Da Afganistan Islami Jomhoriyat	Kabul	     69.1700 	   34.5300 	0.0200 	-	Afganistan	Afghanistan, Islamic Republic of	د افغانستان اسلامي جمهوریت
 AG	AG	AG	CY	C	1981	-	Antigua	Antigua and Barbuda	St John's	    -61.8500 	   17.1200 	0.0200 	-	Antigua	Antigua and Barbuda	Antigua and Barbuda
-AGUK	AG	AGUK	CYP	C	1832	1981	Antigua	Antigua colony	St John's	    -61.8500 	   17.1200 	0.0200 	UK	Antigua	Antigua and Barbuda	Antigua colony
+AGUK	AG	UK	CYP	C	1832	1981	Antigua	Antigua colony	St John's	    -61.8500 	   17.1200 	0.0200 	UK	Antigua	Antigua and Barbuda	Antigua colony
 AM	AM	AM	CY	C	1991	-	Hayastan	Hayastani Hanrapetut'yun	Erevan	     44.5100 	   40.1800 	0.0200 	-	Armenia	Republic of Armenia	Հայաստանի Հանրապետություն
 ANDU	ANDU	E	CYP	C	1978 Apr	-	Andalucia	Junta de Andalucia	Sevilla	     -5.9900 	   37.3900 	0.0200 	E	Andalucia	Regional Govt. of Andulusia	Junta de Andalucía
-ANTN	ANTN	ANTN	CYP	C	1954	2010 Oct	Ned. Antillen	Nederlandse Antillen	Willemstad	    -68.9300 	   12.1200 	0.0200 	NL	Neth. Antilles	Netherlands Antilles	Nederlandse Antillen
+ANTN	ANTN	NL	CYP	C	1954	2010 Oct	Ned. Antillen	Nederlandse Antillen	Willemstad	    -68.9300 	   12.1200 	0.0200 	NL	Neth. Antilles	Netherlands Antilles	Nederlandse Antillen
 AO	AO	AO	CY	C	1975	-	Angola	Republica de Angola	Luanda	     13.2300 	   -8.8400 	0.0200 	-	Angola	Republic of Angola	República de Angola
 AQ	AQ	AQ	CY	C	-	-	Antartica	Antartica	Amundsen-Scott Station	    139.2700 	  -89.9900 	0.0200 	-	Antarctica	Antarctica	Antartica
 AR	AR	AR	CY	C	1816 Jul  9	-	Argentina	Republica Argentina	Buenos Aires	    -58.3800 	  -34.6000 	0.0200 	-	Argentina	Argentine Republic	República Argentina
-ARV	ARV	ARV	CYP	C	1900?	-	Antardida Arg.	Provincia de Tierra del Fuego, Antardida e Islas del Atlantico Sur	Ushuaia, Tierra del Fuego	    -68.3000 	  -54.8000 	0.0200 	AR	Arg. Antarctic	Argentine Antarctic, Tierra Del Fuego Province	Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur
+ARV	ARV	AR	CYP	C	1900?	-	Antardida Arg.	Provincia de Tierra del Fuego, Antardida e Islas del Atlantico Sur	Ushuaia, Tierra del Fuego	    -68.3000 	  -54.8000 	0.0200 	AR	Arg. Antarctic	Argentine Antarctic, Tierra Del Fuego Province	Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur
 AT	AT	AT	CY	C	1955 Jul 27	-	Osterreich	Republik \"Osterreich	Wien	     16.3700 	   48.2000 	0.0200 	-	Austria	Austria, Republic of	Republik Österreich
 AU	AU	AU	CY	C	1901 Jan  1	-	Australia	Commonwealth of Australia	Canberra	    149.1200 	   35.3100 	0.0200 	-	Australia	Australia, Commonwealth of	Commonwealth of Australia
 AZ	AZ	AZ	CY	C	1991 Oct	-	Azerbaycan	Azerbaycan Respublikasi	Baku	     49.8800 	   40.4000 	0.0200 	-	Azerbaijan	Azerbaijan, Republic of	Azərbaycan Respublikası
 B	B	B	CY	C	1830 Oct  4	-	Belgique	Royaume de Belgique (Koninkrijk Belgie)	Brussel	      4.3500 	   50.8500 	0.0200 	-	Belgium	Belgium, Kingdom of	Koninkrijk België, Royaume de Belgique
 BASH	BASH	RU	CYP	C	1919 Mar	-	Bashkiria	Respublika Bashkortostan	Ufa	     55.9500 	   54.7300 	0.0200 	RU	Bashkiria	Bashkortostan, Republic of	Республика Башкортостан
-BAT	BAT	BAT	CYP	C	1908	-	BAT	British Antarctic Territory	Rothera	    -68.1300 	  -67.5700 	0.0200 	UK	BAT	British Antarctic Territory	British Antarctic Territory
+BAT	BAT	UK	CYP	C	1908	-	BAT	British Antarctic Territory	Rothera	    -68.1300 	  -67.5700 	0.0200 	UK	BAT	British Antarctic Territory	British Antarctic Territory
 BB	BB	BB	CY	C	1966	-	Barbados	Barbados	Bridgetown	    -59.6100 	   13.1100 	0.0200 	-	Barbados	Barbados	Barbados
 BBUK	BB	BBUK	CY	C	1628	1966	Barbados	Barbados, British self governing colony	Bridgetown	    -59.6100 	   13.1100 	0.0200 	UK	Barbados	Barbados	Barbados, British self governing colony
 BD	BD	BD	CY	C	1971	-	Bangladesh	Ganaprajatantri Bangladesa	Dhaka	     90.4000 	   23.7200 	0.0200 	-	Bangladesh	Bangladesh, People's Republic of	গণপ্রজাতন্ত্রী বাংলাদেশ
-BG	BG	BG	CY	C	1944	1989	Balgariya	Republika B'lgariya	Sofia	     23.3300 	   42.7000 	0.0200 	-	Bulgaria	Bulgaria, Republic of	Република България
-BGN	BG	BG	CY	C	1989	-	NR Balgariya	Narodna Republika B'lgariya	Sofia	     23.3300 	   42.7000 	0.0200 	-	PR Bulgaria	Bulgaria, People's Republic of	Народна република България
+BG	BG	BG	CY	C	1989	-	Balgariya	Republika B'lgariya	Sofia	     23.3300 	   42.7000 	0.0200 	-	Bulgaria	Bulgaria, Republic of	Република България
+BGN	BG	BG	CY	C	1944	1989	NR Balgariya	Narodna Republika B'lgariya	Sofia	     23.3300 	   42.7000 	0.0200 	-	PR Bulgaria	Bulgaria, People's Republic of	Народна република България
 BH	BH	BH	CY	C	1971	-	Bahrain	Mamlakat al-Bahrayn	Manama	     50.5800 	   26.2200 	0.0200 	-	Bahrain	Bahrain, Kingdom of	مَمْلَكَةُ الْبَحْرَيْن
 BM	BM	BM	CY	C	1684	-	UK/Bermuda	UK Overseas Territory of Bermuda	Hamilton, Bermuda	    -64.7800 	   32.9300 	0.0200 	UK	Bermuda	Bermuda, UK Overseas Territory	UK Overseas Territory of Bermuda
 BO	BO	BO	CY	C	1825	-	Bolivia	Estado Plurinacional de Bolivia (Bulivya Mamallaqta)	La Paz	    -68.1500 	  -16.5000 	0.0200 	-	Bolivia	Bolivia, Plurinational State of	Estado Plurinacional de Bolivia (Bulivya Mamallaqta)
 BR	BR	BR	CY	C	1822 Sep  7	-	Brasil	Republica Federativa do Brasil	Brasilia	    -47.8800 	  -15.7900 	0.0200 	-	Brazil	Brazil, Federal Republic of	República Federativa do Brasil
 BS	BS	BS	CY	C	1964	-	Bahamas	Bahamas, Commonwealth of the	Nassau	    -77.3500 	   25.0600 	0.0200 	-	Bahamas	Bahamas, Commonwealth of	Bahamas, Commonwealth of the
 BT	BT	BT	CY	C	1634	-	Druk Yul	Druk Gyal Khap	Thimphu	     89.6400 	   27.4700 	0.0200 	-	Bhutan	Bhutan, Kingdom of	འབྲུག་རྒྱལ་ཁབ་
-BVI	BVI	BVI	CYP	C	1960	-	BVI	British Virgin Islands	Road Town, Tortola	    -64.6200 	   18.4300 	0.0200 	UK	BVI	British Virgin Islands	British Virgin Islands
+BVI	BVI	UK	CYP	C	1960	-	BVI	British Virgin Islands	Road Town, Tortola	    -64.6200 	   18.4300 	0.0200 	UK	BVI	British Virgin Islands	British Virgin Islands
 BW	BW	BW	CY	C	1966	-	Botswana	Lefatshe la Botswana	Gaborone	     25.9000 	  -24.6600 	0.0200 	-	Botswana	Botswana, Republic of	Lefatshe la Botswana
 BY	BY	BY	CY	C	1990 Jul 27	-	Belarus'	Respublika Belarus'	Minsk	     27.5700 	   53.9000 	0.0200 	-	Belarus	Belarus, Republic of	Рэспубліка Беларусь
 CA	CA	CA	CY	C	1867 Jul  1	-	Canada	Canada	Ottawa, Ontario	    -75.6800 	   45.4200 	0.0200 	-	Canada	Canada	Canada
@@ -70,7 +70,7 @@ CSFR	CZ	CZ	CY	C	1990 Jan  1	1993 Jan  1	CSFR	Ceska a Slovenska federativni repub
 CSSR	CZ	CZ	CY	C	1940 Jan  1	1990 Jan  1	Ceskoslovensko	Ceskoslovenska socialisticka republica	Praha	     14.4200 	   50.0800 	0.0200 	-	Czechoslovakia	Czechoslovak Socialist Republic	Československá socialistická republika
 CU	CU	CU	CY	C	1959	*	Cuba	Republica de Cuba	Havana	    -82.3800 	   23.1300 	0.0200 	-	Cuba	Republic of Cuba	República de Cuba
 CY	CY	CY	CY	C	1959	*	Cyprus	Kupriake Demokratia	Nicosia	     33.3600 	   35.1700 	0.0200 	-	Cyprus	Republic of Cyprus	Κυπριακή Δημοκρατία
-CYM	CYM	CYM	CY	C	1962	*	Cayman Islands	Cayman Islands British Overseas Territory	Georgetown	    -81.3900 	   19.3000 	0.0200 	UK	Cayman Is.	Cayman Islands BOT	Cayman Islands British Overseas Territory
+CYM	CYM	UK	CYP	C	1962	*	Cayman Islands	Cayman Islands British Overseas Territory	Georgetown	    -81.3900 	   19.3000 	0.0200 	UK	Cayman Is.	Cayman Islands BOT	Cayman Islands British Overseas Territory
 CYMRU	CYMRU	UK	CYP	C	1057	-	Cymru	Cymru	Caerdydd	     -3.1800 	   51.4800 	0.0200 	UK	Wales	-	Cymru
 CZ	CZ	CZ	CY	C	1993 Jan  1	*	Ceska Rep.	Ceska Republika	Praha	     14.4200 	   50.0800 	0.0200 	-	Czech Republic	Czech Republic	Česká republika
 D	D	D	CY	C	1949 May 23	*	BRD	Bundesrepublik Deutschland	Bonn, Deutschland  (later Berlin)	      7.1000 	   50.7300 	0.0200 	-	Germany	Germany, Federal Republic of	Bundesrepublik Deutschland
@@ -78,7 +78,7 @@ DAG	DAG	RU	CYP	C	1921	*	Dagestan	Respublika Dagestan	Makhachkala	     47.4800 	 
 DD	DD	DD	CY	C	1949 Oct  1	1990 Oct  3	DDR	Deutsche Demokratische Republik	Berlin	     13.3900 	   52.5200 	0.0200 	-	East Germany	German Democratic Republic	Deutsche Demokratische Republik
 DJ	DJ	DJ	CY	C	1977	-	Djibouti	Republique de Djibouti	Djibouti City	     43.1500 	   11.5900 	0.0200 	-	Djibouti	Republic of Djibouti	République de Djibouti
 DK	DK	DK	CY	C	 700?	-	Danmark	Kongeriget Danmark	Kobenhavn	     12.5700 	   55.6800 	0.0200 	-	Denmark	Denmark, Kingdom of	Kongeriget Danmark
-DML	DML	DML	CY	C	1939 Jan 14	-	Dronning Maud	Dronning Maud Land	Troll, Princess Martha Coast	      2.5400 	  -72.0100 	0.0200 	-	Queen Maud Land	Queen Maud Land, Norwegian Antarctic Territory	Dronning Maud Land
+DML	DML	N	CY	C	1939 Jan 14	-	Dronning Maud	Dronning Maud Land	Troll, Princess Martha Coast	      2.5400 	  -72.0100 	0.0200 	-	Queen Maud Land	Queen Maud Land, Norwegian Antarctic Territory	Dronning Maud Land
 DR	D	DR	CY	C	1933 Feb 27	1949 May 23	Deutsches Reich	Deutsches Reich	Berlin	     13.3900 	   52.5200 	0.0200 	-	Germany (Reich)	German Reich	Deutsches Reich
 DX	D	DX	CY	C	1945 May  8	1949 Oct  1	Deutschland	Deutschland (occupied)	Berlin	     13.3900 	   52.5200 	0.0200 	-	Germany (occ.)	Occupied Germany	Deutschland (occupied)
 DZ	DZ	DZ	CY	C	1962 Jul  5	-	Al Jazair	Al Jumhuriyah al Jaza'iriyah al Dimuqratiyah ash Sha'biyah	Dzayer	      3.0600 	   36.7500 	0.0200 	-	Algeria	Algeria (al Jaza'ir), People's Democratic Republic of	الجمهورية الجزائرية الديمقراطية الشعبية
@@ -94,7 +94,7 @@ F	F	F	CY	C	 509	-	France	Republique Francaise	Paris	      2.3000 	   48.8600 	0.
 FI	FI	FI	CY	C	1917 Dec  6	-	Suomi	Suomen tasavalta	Helsinki	     24.9400 	   60.1700 	0.0200 	-	Finland	Republic of Finland	Suomen tasavalta
 GE	GE	GE	CY	C	1991 Dec 25	-	Sakartvelo	Sakartvelo	Tbilist	     44.7800 	   41.7200 	0.0200 	-	Georgia	Republic of Georgia	საქართველო
 GH	GH	GH	CY	C	1957 Mar	-	Ghana	Republic of Ghana	Accra	     -0.2000 	    5.5500 	0.0200 	-	Ghana	Republic of Ghana	Republic of Ghana
-GI	GI	GI	CY	C	-	-	Gibraltar	Gibraltar	Gibraltar	     -5.3500 	   36.1300 	0.0200 	-	Gibraltar	Gibraltar, British Overseas Terr. of	Gibraltar
+GI	GI	UK	CY	C	-	-	Gibraltar	Gibraltar	Gibraltar	     -5.3500 	   36.1300 	0.0200 	-	Gibraltar	Gibraltar, British Overseas Terr. of	Gibraltar
 GL	GL	GL	CY	C	1979	-	Kalaallit Nunaat	Kalaallit Nunaat (Gronland)	Nuuk (Godthab)	    -51.7400 	   64.1800 	0.0200 	-	Greenland	Greenland	Kalaallit Nunaat (Gronland)
 GR	GR	GR	CY	C	1821 Mar	-	Ellas	Helliniki Dhimokratia	Athenai	     23.7300 	   37.9800 	0.0200 	-	Greece	Hellenic Republic	Ελληνική Δημοκρατία
 GRD	GRD	GRD	CY	C	1974	-	Grenada	Grenada	St George's	    -61.7500 	   12.0500 	0.2000 	-	Grenada	Grenada	Grenada
@@ -143,8 +143,8 @@ KG	KG	KG	CY	C	1991 Aug	-	Kyrgyzstan	Kyrgyz Respublikasy	Bishek	     74.6100 	   
 KGSR	KG	KG	CY	C	1936	1991 Aug	Kyrgyz SSR	Kyrgyz Sovettik Sotsialisttik Respublikasy	Frunze	     74.6100 	   42.8700 	0.0200 	-	Kyrgyz SSR	Kirghiz Soviet Socialist Republic	Кыргыз Советтик Социалисттик Республикасы
 KH	KH	KH	CY	C	1993	-	Kampuchea	Preah Reacheanachak Kampuchea	Phnom Penh	    104.9200 	   11.5500 	0.0200 	-	Cambodia	Kingdom of Cambodia	ព្រះរាជាណាចក្រកម្ពុជា
 KN	KN	KN	CY	C	1967 Feb	-	Saint Kitts	Federation of Saint Kitts and Nevis	Basseterre	    -62.7300 	   17.3000 	0.0200 	-	Kitts and Nevis	St Kitts and Nevis, Federation of	St Kitts and Nevis, Federation of
-KORS	KORS	KORS	CYP	C	2010 Oct	-	Korsou	Korsou (Curacao), Nederlandse autonomous country	Willemstad	    -68.9300 	   12.1200 	0.0200 	NL	Neth. Antilles	Netherlands Antilles	Land Curaçao
-KORSA	KORS	KORS	CYP	C	1954	2010 Oct	Curacao	Curacao, terr. in Nderlandse Antillen	Willemstad	    -68.9300 	   12.1200 	0.0200 	ANTN	Neth. Antilles	Netherlands Antilles	Curaçao, Nederlandse Antillen
+KORS	KORS	NL	CYP	C	2010 Oct	-	Korsou	Korsou (Curacao), Nederlandse autonomous country	Willemstad	    -68.9300 	   12.1200 	0.0200 	NL	Neth. Antilles	Netherlands Antilles	Land Curaçao
+KORSA	KORS	NL	CYP	C	1954	2010 Oct	Curacao	Curacao, terr. in Nderlandse Antillen	Willemstad	    -68.9300 	   12.1200 	0.0200 	ANTN	Neth. Antilles	Netherlands Antilles	Curaçao, Nederlandse Antillen
 KP	KP	KP	CY	C	1948 Sep  9	-	Choson	Choson Minjujuui Inmin Konghwaguk	Pyongyang	    125.7400 	   39.0200 	0.0200 	-	North Korea	Korea (Choson), Democratic People's Republic of	조선민주주의인민공화국
 KR	KR	KR	CY	C	1948 Aug 15	-	Hanguk	Daehan Min'guk	Seoul	    126.9700 	   37.5700 	0.0200 	-	South Korea	Great Han People's Nation	대한민국
 KW	KW	KW	CY	C	1752	-	Kuwayt	Dawlat al-Kuwayt	Kuwait City	     47.9800 	   29.3700 	0.0200 	-	Kuwait	State of Kuwait	دولة الكويت
@@ -162,7 +162,7 @@ MD	MD	MD	CY	C	1991	-	Moldova	Republica Moldova	Chisinau	     28.8400 	   47.0200
 ME	ME	ME	CY	C	2006 May 21	-	Montenegro	Crna Gora	Podgorica	     19.2600 	   42.4400 	0.0200 	-	Montenegro	Montenegro	Crna Gora
 MH	MH	MH	CY	C	1979	-	Marshall Is.	Republic of the Marshall Islands	Majuro, Marshall Is.	    171.3800 	    7.0800 	0.0200 	-	Marshall Is.	Marshall Islands, Republic of	Republic of the Marshall Islands
 MN	MN	MN	CY	C	1911	-	Mongol	Mongol uls	Ulaanbaatar	    106.9200 	   47.9200 	0.0200 	-	Mongolia	Mongolia	Монгол Улс
-MOCN	MOCN	MOCN	CYP	C	1999	-	Macao	Regiao Administrativa Especial de Macau da Republica Popular da China	Macau	    113.5500 	   22.1700 	0.0200 	CN	Macau	Macao Special Administrative Region	Região Administrativa Especial de Macau da República Popular da China
+MOCN	MOCN	CN	CYP	C	1999	-	Macao	Regiao Administrativa Especial de Macau da Republica Popular da China	Macau	    113.5500 	   22.1700 	0.0200 	CN	Macau	Macao Special Administrative Region	Região Administrativa Especial de Macau da República Popular da China
 MR	MR	MR	CY	C	1960 Nov 28	-	Al Muritaniyyah	Al-Jumhuriyyah al-Islamiyyah al-Muritaniyyah (Gannaar)	Nouakchott	    -15.9500 	   18.1000 	0.0200 	-	Mauritania	Mauritania, Islamic Republic of	الجمهورية الإسلامية  الموريتانية
 MT	MT	MT	CY	C	1964 Sep 21	-	Malta	Repubblika ta' Malta	Valletta	     14.5200 	   35.9000 	0.0200 	-	Malta	Malta, Republic of	Repubblika ta' Malta
 MU	MU	MU	CY	C	1968 Mar 12	-	Maurice	Republique de Maurice	Port Louis, Maurice	     57.5000 	  -20.1600 	0.0200 	-	Mauritius	Mauritius, Republic of	République de Maurice
@@ -172,15 +172,15 @@ MY	MY	MY	CY	C	1957 Aug 31	-	Malaysia	Malaysia	Kuala Lumpur	    101.6800 	    3.1
 MYM	MYM	MYM	CY	C	1989	-	Myanmar	Pyidaunzu Thanmada Myama Nainngandaw	Naypyidaw	     96.1200 	   19.7500 	0.0200 	-	Myanmar	Republic of the Union of Myanmar	ပြည်ထောင်စု သမ္မတ မြန်မာနိုင်ငံတော်‌
 N	N	N	CY	C	 872	-	Norge	Kongeriket Norge	Oslo, Norge	     10.7300 	   59.9200 	0.0200 	-	Norway	Norway, Kingdom of	Kongeriket Norge
 NG	NG	NG	CY	C	1960 Oct  1	-	Nigeria	Federal Republic of Nigeria	Abuja, Federal Capital Territory	      7.4800 	    9.0700 	0.0200 	-	Nigeria	Nigeria, Federal Republic of	Federal Republic of Nigeria
-NI	NI	NI	CYP	C	1922	-	Northern Ireland	Northern Ireland	Belfast	     -5.9300 	   54.6000 	0.0200 	UK	N. Ireland	Northern Ireland	Northern Ireland
+NI	NI	UK	CYP	C	1922	-	Northern Ireland	Northern Ireland	Belfast	     -5.9300 	   54.6000 	0.0200 	UK	N. Ireland	Northern Ireland	Northern Ireland
 NL	NL	NL	CY	C	1581 Jul 26	-	Nederland	Koninkrijk der Nederlanden	Amsterdam, Nederland	      4.9000 	   52.3700 	0.0200 	-	Netherlands	Netherlands, Kingdom of	Koninkrijk der Nederlanden
 NP	NP	NP	CY	C	2008	-	Nepal	Sanghiya Lokatantrik Ganatantra Nepal	Kathmandu	     85.3100 	   27.7000 	0.0200 	-	Nepal	Nepal, Federal Democratic Republic Of	सङ्घीय लोकतान्त्रिक गणतन्त्र नेपाल
 NZ	NZ	NZ	CY	C	1907 Sep 26	-	New Zealand	New Zealand	Wellingon, North Island, New Zealand	    174.7800 	  -41.2900 	0.0200 	-	New Zealand	New Zealand, Realm of	New Zealand
-NZRD	NZRD	NZRD	CYP	C	1841	-	Ross Dependency	Ross Dependency, New Zealand Antarctic Territory	Scott Base	    166.7700 	  -77.8500 	0.0200 	NZ	Ross Dep.	Ross Dependency, New Zealand Antarctic Terr.	Ross Dependency, New Zealand Antarctic Territory
+NZRD	NZRD	NZ	CYP	C	1841	-	Ross Dependency	Ross Dependency, New Zealand Antarctic Territory	Scott Base	    166.7700 	  -77.8500 	0.0200 	NZ	Ross Dep.	Ross Dependency, New Zealand Antarctic Terr.	Ross Dependency, New Zealand Antarctic Territory
 OM	OM	OM	CY	C	1970	-	Oman	Saltanat 'Uman	Muscat	     58.4000 	   23.5900 	0.0200 	-	Oman	Sultanate of Oman	سلطنة عُمان
 P	P	P	CY	C	1139 Jul 25	-	Portugal	Republica Portuguesa	Lisboa, Portugal	     -9.1400 	   38.7100 	0.0200 	-	Portugal	Portuguese Republic	República Portuguesa
 PAR	PAR	PAR	CY	C	1903	-	Panama	Republica de Panama	Panama, Panama province	    -79.5200 	    8.9800 	0.0200 	-	Panama	Republic of Panama	República de Panamá
-PCZ	PCZ	PCZ	CYP	C	1903	1979	Panama Canal Zone	Panama Canal Zone, US territory	Balboa	    -79.5700 	    8.9500 	0.0200 	US	Canal Zone	Panama Canal Zone	Panama Canal Zone, US territory
+PCZ	PCZ	US	CYP	C	1903	1979	Panama Canal Zone	Panama Canal Zone, US territory	Balboa	    -79.5700 	    8.9500 	0.0200 	US	Canal Zone	Panama Canal Zone	Panama Canal Zone, US territory
 PE	PE	PE	CY	C	1821	-	Peru	Republica del Peru (Piruw Republika)	Lima	    -77.0300 	  -12.0400 	0.0200 	-	Peru	Peru, Republic of	República del Perú
 PG	PG	PG	CY	C	1949	-	Papua Niugini	Independen Stet bilong Papua Niugini	Port Moresby	    147.1500 	   -9.4800 	0.0200 	-	Papua New Guinea	Independent State of Papua New Guinea	Independen Stet bilong Papua Niugini
 PK	PK	PK	CY	C	1947 Aug 14	-	Pakistan	Islami Jamhuriya-i-Pakistan	Islamabad, Pakistan	     73.0700 	   33.7200 	0.0200 	-	Pakistan	Pakistan, Islamic Republic of	اسلامی جمہوریۂ پاكستان
@@ -215,7 +215,7 @@ TM	TM	TM	CY	C	1991 Dec	-	Turkmenistan	Turkmenistan	Ashgabat	     58.3700 	   37.
 TN	TN	TN	CY	C	2014	-	Tunisiyah	al-Jumhuriyah at-Tunisiyah	Tunis	     10.1800 	   36.8100 	0.0200 	-	Tunisia	Republic of Tunisia	الجمهورية التونسية
 TO	TO	TO	CY	C	1970	-	Tonga	Pule'anga Fakatu'i 'o Tonga	Nuku'alofa	   -175.2000 	  -21.1300 	0.0200 	-	Tonga	Tonga, Kingdom of	Pule'anga Fakatu'i 'o Tonga
 TR	TR	TR	CY	C	1919 May 19	-	Turkiye	Turkiye Cumhuriyeti	Ankara, Turkiye	     32.8700 	   39.9300 	0.0200 	-	Turkey	Turkey, Republic of	Türkiye Cumhuriyeti
-TTPI	MH	TTPI	CYP	C	1947 Jul 18	1979	TTPI	Trust Territory of the Pacific Islands	Saipan	    145.7500 	   15.1800 	0.0200 	US	TTPI	Pacific Islands, Trust Territory of	Trust Territory of the Pacific Islands
+TTPI	MH	US	CYP	C	1947 Jul 18	1979	TTPI	Trust Territory of the Pacific Islands	Saipan	    145.7500 	   15.1800 	0.0200 	US	TTPI	Pacific Islands, Trust Territory of	Trust Territory of the Pacific Islands
 TUVA	TUVA	RU	CY	C	1944	-	Tyva	Tyva Respublika	Kyzyl	     94.4500 	   51.7200 	0.0200 	RU	Tuva	Tuva Republic	Тыва Республика
 TW	TW	TW	CY	C	1949 Dec  7	-	Taiwan	Zhonghua Minguo	Taipei, Taiwan	    121.5200 	   25.0700 	0.0200 	-	Taiwan	China, Republic of (Taiwan)	中華民國
 UA	UA	UA	CY	C	1991 Dec 26	-	Ukraina	Ukraina	Kyiv, Ukraina	     30.5200 	   50.4500 	0.0200 	-	Ukraine	Ukraine	Україна
@@ -225,8 +225,8 @@ UAE DB	UAE DB	UAE	CYP	C	1971 Dec  2	-	Dubai	Imarat Dubayy	Dubai	     55.3000 	  
 UAE SH	UAE SH	UAE	CYP	C	1971 Dec  2	-	Sharjah	Imarat As-Sariqah	Sharjah	     55.3900 	   25.3600 	0.0200 	UAE	UAE Sharjah	Emirate of Sharjah	إِمَارَة ٱلشَّارِقَة‎
 UG	UG	UG	CY	C	1962 Oct  9	-	Uganda	Jamhuri ya Uganda	Kampala	     32.5800 	    0.3100 	0.0200 	-	Uganda	Republic of Uganda	Jamhuri ya Uganda
 UK	UK	UK	CY	C	1707 May  1	-	UK	United Kingdom of Great Britain and Northern Ireland	London	     -0.1300 	   51.5000 	0.0200 	-	UK	United Kingdom of Great Britain and Northern Ireland	United Kingdom of Great Britain and Northern Ireland
-UM67	UM67	UM67	CYP	C	1945	-	Johnston Atoll	Johnston Atoll, US Minor Outlying Islands	Johnston Island	   -169.5200 	   16.7400 	0.0200 	US	Johnston I.	US Minor Outlying Islands, Johnston Atoll	Johnston Atoll, US Minor Outlying Islands
-UM79	UM79	UM79	CYP	C	1945	-	Wake Island	Wake Island, US Minor Outlying Islands	Wake Island	    166.6300 	   19.3000 	0.0200 	US	Wake I.	US Minor Outlying Islands, Wake I	Wake Island, US Minor Outlying Islands
+UM67	UM67	US	CYP	C	1945	-	Johnston Atoll	Johnston Atoll, US Minor Outlying Islands	Johnston Island	   -169.5200 	   16.7400 	0.0200 	US	Johnston I.	US Minor Outlying Islands, Johnston Atoll	Johnston Atoll, US Minor Outlying Islands
+UM79	UM79	US	CYP	C	1945	-	Wake Island	Wake Island, US Minor Outlying Islands	Wake Island	    166.6300 	   19.3000 	0.0200 	US	Wake I.	US Minor Outlying Islands, Wake I	Wake Island, US Minor Outlying Islands
 US	US	US	CY	C	1776 Jul  4	-	USA	United States of America	Washington, DC	    -77.0200 	   38.9000 	0.0200 	-	USA	United States of America	United States of America
 UY	UY	UY	CY	C	1825	-	Uruguay	Republica Oriental del Uruguay	Montevideo	    -56.1800 	  -34.8800 	0.0200 	-	Uruguay	Eastern Republic of Uruguay	República Oriental del Uruguay
 UZ	UZ	UZ	CY	C	1991 Sep  1	-	Uzbekistan	O'zbekiston Respublikasi	Toshkent	     69.2700 	   41.3000 	0.0200 	-	Uzbekistan	Uzbekistan, Republic of	Oʻzbekiston Respublikasi
@@ -539,6 +539,7 @@ AMROC	AMROC	US	LA/LV/E/S	B	1985	1996	AMROC	American Rocket Company	Camarillo, Ca
 AMSC	AMSC	US	O	B	1988 May	2000 Jun	AMSC	American Mobile Satellite Corp.	Reston, Virginia	    -77.3500 	   38.9500 	0.0200 	-	-	-	American Mobile Satellite Corp.
 AMUK	AMUK	UK	O	A	1975	-	AMSAT-UK	AMSAT-UK	Milton Keynes?	     -0.7600 	   52.0400 	0.0200 	-	-	-	AMSAT-UK
 AMVU	AMVU	IN	O/PL	A	2001 Oct	-	AMSAT-VU	AMSAT India (AMSAT-VU)	Bangalore	     77.5800 	   12.9800 	0.0200 	-	-	-	AMSAT India (AMSAT-VU)
+AMZLFG	KGS	US	O	B	2025 Nov	-	AMZLFG	Amazon Leo for Government LLC	Arlington, Virginia	    -77.0800 	   38.8800 	0.0200 	KUIP	-	-	Amazon Leo for Government LLC
 AN	AN	SU	O/LA/W/LS/S	C	-	1991	AN SSSR	Akademia Nauk SSSR	Moskva, Rossiya	     37.6200 	   55.7500 	0.0200 	-	-	Soviet Academy of Sciences	Академия наук СССР
 ANBEL	ANBEL	BY	O	C	1929	-	AN Belarus	Natsionalnaya Akademia Navuk Belarusi	Minsk, Belarus	     27.5700 	   53.9000 	0.0200 	-	-	Belarus Academy of Sciences	Нацыянальная акадэмія навук Беларусі
 ANCZ	ANCZ	CZ	P	C	1992	-	AN Czechia	Akademie ved Ceske republiky	Praha	     14.4200 	   50.0800 	0.0200 	-	-	Czech Academy of Sciences	Akademie věd České republiky
@@ -1991,6 +1992,7 @@ KESA	KESA	KE	O	C	2017	-	Kenya Space	Kenya Space Agency	Nairobi	     36.8000 	   
 KGB	KGB	SU	-	D	1954	1995	KGB	Komitet gosudarstvennoy besopasnosti SSSR	Moskva	     37.6200 	   55.7500 	0.0200 	-	-	-	Комитет государственной безопасности
 KGI	KGO	S	S	C	1973	1987	KGI	Kiruna Geofysiska Institut	Kiruna	     20.2200 	   67.8500 	0.0200 	-	-	Kiruna Geophysical Institute	Kiruna Geofysiska Institut
 KGO	KGO	S	S	C	1957	1973	KGO	Kiruna Geofysiska Observatorium	Kiruna	     20.2200 	   67.8500 	0.0200 	-	-	Kiruna Geophysical Observatory	Kiruna Geofysiska Observatorium
+KGS	KGS	US	O	B	2022 Apr	2025 Nov	KGS	Kuiper Government Solutions LLC	Arlington, Virginia	    -77.0800 	   38.8800 	0.0200 	KUIP	-	-	Kuiper Government Solutions LLC
 KGTU	KGTU	RU	O	A	1918	-	Kuban GTU	Kubanskiy gosudarstvenniy tekhnologicheskiy universitet	Krasnodar, Kuban	     39.0000 	   45.0500 	0.0200 	-	-	Kuban State Technical University	Кубанский государственный технологический университет
 KHMM	ISAEV	SU	PL/E	C	1966	-	KB Khimmash	KB Khimmash	Moskva:Korolev (Podlipki)	     37.8200 	   55.9300 	0.0200 	-	-	-	Конструкторское бюро химического машиностроения имени А.М.Исаева
 KHRO	KHRU	RU	O/LA/LV/PL	C	2014 Mar	-	Khrunichev	GKNPTs im. M.V. Khrunichev, fil. ORKK	Moskva:Fili	     37.5000 	   55.7500 	0.0200 	ORKK	-	Khrunichev State Research and Production Center	ФГУП Государственный космический научно-производственный центр имени М. В. Хруничева

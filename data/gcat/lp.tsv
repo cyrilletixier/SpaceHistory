@@ -1,5 +1,5 @@
 #Site	Code	UCode	Type	StateCode	TStart	TStop	ShortName	Name	Location	Longitude	Latitude	Error	Parent	ShortEName	EName	UName
-# Updated 2026 Dec  6 1019:17
+# Updated 2026 Dec 14 0010:54
 A51	RW14/32	-	LP	-	1955	*	Area 51 RW14/32	Runway 14/32, Groom Lake Air Force Base, Area 51, Nevada	Groom Lake, Nevada	   -115.8020 	   37.2375 	0.0001 	NRO	-	-	-
 A51	X1	-	LP	-	1967 Sep 28	1967 Sep 28	Drone 501 Drop	Accidental Drop Location, D-51B 501, Nevada	Groom Lake, Nevada	   -115.8000 	   38.1000 	0.2000 	NRO	-	-	-
 ABER	A	-	LP	-	-	-	Launch Site A	Skylark Tower, Apron A, RAF Aberporth	Aberporth	     -4.5734 	   52.1415 	0.0001 	RAE	-	-	-
@@ -468,8 +468,8 @@ GIK-2	LC5	-	LP	-	1990	*	GIK-2 LC5	Ploshchadka 5, GIK-2, Svobodniy	-	    128.1850
 GIK-5	LC1	-	LP	-	1957	*	GIK-5 LC1	Ploshchadka 1 PU 17P32-5, GIK-5, Baykonur, Kazakstan	-	     63.3423 	   45.9203 	0.0001 	RVSN	-	-	-
 GIK-5	LC101	-	LP	-	1986	1980s?	GIK-5 LC101	Ploshchadka 101, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
 GIK-5	LC101/93	-	LP	-	1986	1980s?	GIK-5 LC101	Ploshchadka 101, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
-GIK-5	LC102	-	LP	-	1965	1980s?	GIK-5 LC102	Ploshchadka 102, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
-GIK-5	LC102/32	-	LP	-	1965	1980s?	GIK-5 LC102	Ploshchadka 102, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
+GIK-5	LC102	-	LP	-	1965	1980s?	GIK-5 LC102	Ploshchadka 102, GIK-5, Baykonur, Kazakstan	-	     63.4358 	   45.9328 	0.0005 	RVSN	-	-	-
+GIK-5	LC102/32	-	LP	-	1965	1980s?	GIK-5 LC102	Ploshchadka 102, GIK-5, Baykonur, Kazakstan	-	     63.4358 	   45.9328 	0.0005 	RVSN	-	-	-
 GIK-5	LC103	-	LP	-	1965	1980s?	GIK-5 LC103	Ploshchadka 103, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
 GIK-5	LC103/94	-	LP	-	1965	1980s?	GIK-5 LC103	Ploshchadka 103, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
 GIK-5	LC104	-	LP	-	1965	1980s?	GIK-5 LC104	Ploshchadka 104, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
@@ -494,13 +494,13 @@ GIK-5	LC131N/57	-	LP	-	1965	*	GIK-5 LC131	Ploshchadka 131, GIK-5, Baykonur, Kaza
 GIK-5	LC132	-	LP	-	1965	1980s?	GIK-5 LC132	Ploshchadka 132, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
 GIK-5	LC132/30	-	LP	-	1965	1980s?	GIK-5 LC132	ShPU-30,Ploshchadka 132, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
 GIK-5	LC133	-	LP	-	1965	1980s?	GIK-5 LC133	Ploshchadka 133, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
-GIK-5	LC140/18	LC80/18	LP	-	1965	1980s?	GIK-5 LC140/18	PU18, Ploshchadka 140, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
-GIK-5	LC140/33	-	LP	-	1965	1980s?	GIK-5 LC140/18	PU33, Ploshchadka 140, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
-GIK-5	LC140/96	-	LP	-	1965	1980s?	GIK-5 LC140/96	PU96, Ploshchadka 140, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
-GIK-5	LC141	-	LP	-	1965	1980s?	GIK-5 LC141	Ploshchadka 141, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
-GIK-5	LC141/31	-	LP	-	1965	1980s?	GIK-5 LC141	Ploshchadka 141, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
-GIK-5	LC142-1B/35	-	LP	-	1965	1980s?	GIK-5 LC142/34	Ploshchadka 142, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
-GIK-5	LC142/34	-	LP	-	1965	1980s?	GIK-5 LC142/34	Ploshchadka 142, GIK-5, Baykonur, Kazakstan (Also PL142-1a)	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
+GIK-5	LC140/18	LC80/18	LP	-	1965	1980s?	GIK-5 LC140/18	PU18, Ploshchadka 140, GIK-5, Baykonur, Kazakstan	-	     63.5333 	   45.9967 	0.0005 	RVSN	-	-	-
+GIK-5	LC140/33	-	LP	-	1965	1980s?	GIK-5 LC140/18	PU33, Ploshchadka 140, GIK-5, Baykonur, Kazakstan	-	     63.5333 	   45.9967 	0.0005 	RVSN	-	-	-
+GIK-5	LC140/96	-	LP	-	1965	1980s?	GIK-5 LC140/96	PU96, Ploshchadka 140, GIK-5, Baykonur, Kazakstan	-	     63.5333 	   45.9967 	0.0005 	RVSN	-	-	-
+GIK-5	LC141	-	LP	-	1965	1980s?	GIK-5 LC141	Ploshchadka 141, GIK-5, Baykonur, Kazakstan	-	     63.3489 	   45.9103 	0.0005 	RVSN	-	-	-
+GIK-5	LC141/31	-	LP	-	1965	1980s?	GIK-5 LC141	Ploshchadka 141, GIK-5, Baykonur, Kazakstan	-	     63.3489 	   45.9103 	0.0005 	RVSN	-	-	-
+GIK-5	LC142-1B/35	-	LP	-	1965	1980s?	GIK-5 LC142/34	Ploshchadka 142, GIK-5, Baykonur, Kazakstan	-	     63.4619 	   45.9408 	0.0005 	RVSN	-	-	-
+GIK-5	LC142/34	-	LP	-	1965	1980s?	GIK-5 LC142/34	Ploshchadka 142, GIK-5, Baykonur, Kazakstan (Also PL142-1a)	-	     63.4619 	   45.9408 	0.0005 	RVSN	-	-	-
 GIK-5	LC145/75	-	LP	-	1965	1980s?	GIK-5 LC145/75	Ploshchadka 145, GIK-5, Baykonur, Kazakstan	-	     63.0000 	   46.0000 	0.2000 	RVSN	-	-	-
 GIK-5	LC160	-	LP	-	1965	1980s?	GIK-5 LC160	Ploshchadka 160, GIK-5, Baykonur, Kazakstan	-	     62.9460 	   46.0730 	0.0150 	RVSN	-	-	-
 GIK-5	LC161/35	-	LP	-	1965	1980s?	GIK-5 LC161/35	Ploshchadka 161, GIK-5, Baykonur, Kazakstan (Also PL142-16)	-	     63.0770 	   46.0380 	0.0300 	RVSN	-	-	-
