@@ -50,6 +50,7 @@ jobs:
             classements/familles.html \
             classements/familles-annee.html \
             classements/familles-olympiade.html \
+            classements/exploration.html \
             donnees/index.html \
             donnees/pays.html \
             donnees/organisations.html \
