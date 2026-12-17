@@ -228,7 +228,7 @@ jobs:
           payload_pages=$(ls _site/charges/cu-*.html | wc -l)
           test "$payload_pages" -ge 25000 \
             || { echo "pages de charge utile insuffisantes : $payload_pages" ; exit 1 ; }
-          sample=$(ls _site/charges/cu-*.html | head -n 1)
+          sample=$(find _site/charges -name 'cu-*.html' -print -quit)
           for key in 'class="data-table"' 'Événements' 'charges-utiles.html?vol=' ; do
             grep -q "$key" "$sample" \
               || { echo "contenu absent de $sample : $key" ; exit 1 ; }
