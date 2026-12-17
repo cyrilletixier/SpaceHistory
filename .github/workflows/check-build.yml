@@ -128,6 +128,18 @@ jobs:
           # rendu disparaît le lecteur ne sait plus ce qui manque au catalogue.
           grep -q 'non listé' _site/assets/js/charges-utiles.js \
             || { echo "décompte des objets non listés absent de charges-utiles.js" ; exit 1 ; }
+          # Fin d'activité des charges utiles : colonne, filtre et légende de la
+          # page, et provenance (« es ») écrite pour chaque charge dans le JSON.
+          for id in f-end ; do
+            grep -q "id=\"$id\"" _site/charges-utiles.html \
+              || { echo "filtre « Fin d'activité » absent de charges-utiles.html" ; exit 1 ; }
+          done
+          grep -q 'data-sort="end"' _site/charges-utiles.html \
+            || { echo "colonne « Fin d'activité » absente de charges-utiles.html" ; exit 1 ; }
+          grep -q 'class="end end-e"' _site/charges-utiles.html \
+            || { echo "légende des fins d'activité absente de charges-utiles.html" ; exit 1 ; }
+          grep -q '"es":"donnee"' _site/data/charges-utiles.json \
+            || { echo "provenance des fins d'activité absente de data/charges-utiles.json" ; exit 1 ; }
           # Les pages de détail par lanceur sont rendues au build : si le
           # regroupement par LV_Type casse, l'explorateur publierait des liens
           # morts et le classement des lanceurs des liens vides.

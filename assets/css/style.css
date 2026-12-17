@@ -623,6 +623,16 @@ code {
   background: rgba(255, 90, 77, 0.08);
 }
 
+/* Fin d'activité des charges utiles : trois provenances, trois couleurs. */
+.end { display: inline-block; font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.end small {
+  margin-left: 0.5em; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85;
+}
+.end.end-d { color: #6cb4ff; }
+.end.end-e { color: #f5b841; }
+.end.end-c { color: #c39bff; }
+.end.end-a { color: var(--ok); }
+
 /* Icône « vol habité », à côté du nombre CU. */
 .crew-icon { display: inline-flex; vertical-align: middle; margin-left: 0.45em; color: var(--ok); }
 

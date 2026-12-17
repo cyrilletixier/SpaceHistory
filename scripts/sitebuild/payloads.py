@@ -319,6 +319,7 @@ def read_payloads(data_dir: Path, translator: Translator | None = None) -> list[
                 "launch": tag,
                 "name": name,
                 "year": year,
+                "launch_date": table.cell(row, idx["LDate"]).strip(),
                 "mass_gcat": mass_gcat,
                 "mass_corrected": mass_corrected,
                 "orbit": orbit_label(orbit_code),

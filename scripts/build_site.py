@@ -64,6 +64,7 @@ from sitebuild.gcat import Translator, read_gcat_tsv
 from sitebuild.launchers import build_launcher_pages
 from sitebuild.launches import build_launches
 from sitebuild.links import Links
+from sitebuild.fin_activite import attach_end_of_activity
 from sitebuild.payloads import attach_payloads, read_payloads
 from sitebuild.points import attach_points, check_destinations, read_thrust
 from sitebuild.rendering import (
@@ -117,6 +118,13 @@ def main() -> int:
     # (objets catalogués) et de ftocat.tsv (charges perdues en échec).
     payloads = read_payloads(data_dir, translator)
     attach_payloads(launches, payloads)
+    end_counts = attach_end_of_activity(payloads, data_dir)
+    print(
+        "fin d'activité des charges utiles : "
+        f"{end_counts['donnee']} donnée(s), {end_counts['estimation']} estimation(s), "
+        f"{end_counts['conception']} conception, "
+        f"{end_counts['aujourdhui']} aujourd'hui, {end_counts['aucune']} sans date"
+    )
 
     # Points par lancement (décollage et mise en orbite), voir sitebuild/points.py.
     points_report = attach_points(launches, payloads, read_thrust(data_dir))
@@ -438,6 +446,8 @@ def main() -> int:
                     "cr": 1 if item["crewed"] else 0,
                     "ty": item["type"],
                     **({"fd": item["end_date"]} if item["end_date"] else {}),
+                    **({"ea": item["end_label"], "es": item["end_source"],
+                        "en": item["end_note"]} if item["end_label"] else {}),
                     **({"a": item["aliases"]} if item["aliases"] else {}),
                 }
                 for item in payloads
