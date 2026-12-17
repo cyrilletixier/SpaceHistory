@@ -18,6 +18,14 @@
         <span class="go">Ouvrir →</span>
       </a>
       {% endfor %}
+      {% for rk in extra_rankings | default([]) %}
+      <a class="card" href="{{ rk.slug }}.html">
+        <span class="index">{{ '%02d' % (rankings | length + loop.index) }} / {{ rk.nav }}</span>
+        <h2>{{ rk.title }}</h2>
+        <p>{{ rk.sub }}</p>
+        <span class="go">Ouvrir →</span>
+      </a>
+      {% endfor %}
     </div>
 
     <p class="note">

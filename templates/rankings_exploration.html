@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+{% block title %}Classement exploration — SpaceHistory{% endblock %}
+{% block description %}Classement exploration des nations : points des missions lunaires et héliocentriques du GCAT, global et par olympiade.{% endblock %}
+{% block content %}
+
+  <section class="wrap">
+    <div class="page-head">
+      <p class="kicker">Classement · {{ exploration.missions | int_fr }} charges utiles · {{ exploration.nations | int_fr }} nations</p>
+      <h1 class="page-title">Classement exploration des nations</h1>
+      <p class="page-sub">Points des missions lunaires et héliocentriques, du lancement à la fin de mission, reportés sur l'année où ils se produisent.</p>
+    </div>
+
+    <h2 class="section-title">Global</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="num" style="width:3.5em;padding-right:1.6em">Rang</th>
+            <th>Nation</th>
+            <th class="num">Missions</th>
+            <th class="num">Part</th>
+            <th class="num">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in exploration.global %}
+          <tr>
+            <td class="num dim" style="padding-right:1.6em">{{ row.rank }}</td>
+            <td class="rank-name"{% if row.code %} title="Code GCAT : {{ row.code }}"{% endif %}>
+              {% if row.slug %}
+              <a class="name-link" href="{{ root }}launches.html?pays={{ row.slug | urlencode }}" title="Tous les tirs de ce pays dans l'explorateur">{{ row.name }}</a>
+              {% else %}
+              {{ row.name }}
+              {% endif %}
+            </td>
+            <td class="num">{{ row.missions | int_fr }}</td>
+            <td class="num dim">{{ row.share | pct }}</td>
+            <td class="num rank-points">{{ row.points | int_fr }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Par olympiade</h2>
+    <p class="note">Une olympiade regroupe quatre années civiles, de 1957 à 1960, puis 1961 à 1964, etc. Seuls les dix premiers de chaque olympiade sont affichés.</p>
+    {% for period in exploration.olympiads %}
+    <h3 class="section-title">{{ period.label }}</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="num" style="width:3.5em;padding-right:1.6em">Rang</th>
+            <th>Nation</th>
+            <th class="num">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in period.rows %}
+          <tr>
+            <td class="num dim" style="padding-right:1.6em">{{ row.rank }}</td>
+            <td class="rank-name">{{ row.name }}</td>
+            <td class="num rank-points">{{ row.points | int_fr }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endfor %}
+
+    <p class="note">
+      Modèle repris du tableur « Classement des nations : exploration ». Une activité a un
+      coefficient (lancement 1, injection 2, année en orbite 2, continuation héliocentrique 0,3),
+      une durée se compte en semaines, une localité a un coefficient calculé d'après son Δv,
+      sa distance au Soleil et son puits gravitationnel (Terre 4,45, Lune 15, Soleil 17,8), et la
+      masse multiplie les points par son logarithme décimal.
+      GCAT ne distingue pas les planètes dans son catalogue de l'espace lointain : une sonde
+      martienne ou vénusienne compte donc avec le coefficient du Soleil. Les lignes sans masse
+      connue comptent avec un facteur 1. Hypothèses complètes dans <code>scripts/sitebuild/exploration.py</code>.
+      <a href="{{ root }}classements/index.html">Tous les classements</a>.
+    </p>
+  </section>
+
+{% endblock %}

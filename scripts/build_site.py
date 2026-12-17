@@ -58,6 +58,7 @@ from sitebuild.constants import (
     SITE_URL,
 )
 from sitebuild.countries import build_country_pages
+from sitebuild.exploration import EXPLORATION_CARD, build_exploration_rankings
 from sitebuild.families import build_family_pages
 from sitebuild.periods import VIEWS, periods_of
 from sitebuild.gcat import Translator, read_gcat_tsv
@@ -258,7 +259,17 @@ def main() -> int:
     render(
         env, "rankings_index.html", out_dir / "classements" / "index.html",
         root="../", page_path="classements/", active="rankings",
-        rankings=RANKINGS, **base,
+        rankings=RANKINGS, extra_rankings=[EXPLORATION_CARD], **base,
+    )
+    # Classement exploration : points par nation sur les missions lunaires et
+    # héliocentriques de deepcat.tsv (voir sitebuild/exploration.py).
+    exploration, exploration_skipped = build_exploration_rankings(data_dir, translator)
+    for reason, count in sorted(exploration_skipped.items()):
+        print(f"classement exploration : {reason} — {count} charge(s) utile(s)")
+    render(
+        env, "rankings_exploration.html", out_dir / "classements" / "exploration.html",
+        root="../", page_path="classements/exploration.html", active="rankings",
+        exploration=exploration, **base,
     )
     render(
         env, "data_index.html", out_dir / "donnees" / "index.html",
@@ -487,6 +498,7 @@ def main() -> int:
 
     pages = ["", "launches.html", "charges-utiles.html", "objets.html", "classements/index.html"]
     pages += [f"classements/{ranking['slug']}.html" for ranking in RANKINGS]
+    pages += ["classements/exploration.html"]
     pages += period_pages
     pages += ["donnees/index.html"] + [f"donnees/{page['slug']}.html" for page in DATA_PAGES]
     pages += [f"lanceurs/fusee-{rocket['slug']}.html" for rocket in rockets]
