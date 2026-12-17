@@ -59,6 +59,7 @@
           <option value="">toutes</option>
           <option value="donnee">donnée</option>
           <option value="estimation">estimation</option>
+          <option value="conception">conception</option>
           <option value="aujourdhui">aujourd'hui</option>
         </select>
       </label>
@@ -138,8 +139,10 @@
       compte des charges encore en service. Une estimation reste indicative.
       <span class="end end-a">aujourd'hui<small>en service</small></span> : charge encore active
       (<code>active.tsv</code>), ou estimée encore en vie ; la date affichée est celle du build.
-      Sans pastille, aucune date n'est disponible : rien ne permet de l'estimer honnêtement (ex.
-      orbite géostationnaire, où le catalogue ne compte encore aucune charge rentrée).
+      <span class="end end-c">conception<small>constructeur</small></span> : pas de donnée ni de charge
+      comparable (géostationnaire) ; date du lancement plus la durée de vie de conception publiée par
+      le constructeur (15 ans, fiche Boeing Inmarsat-5).
+      Sans pastille, aucune date n'est disponible.
       Le détail de chaque estimation est au survol.
     </p>
 

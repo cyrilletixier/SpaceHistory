@@ -122,6 +122,7 @@ def main() -> int:
     print(
         "fin d'activité des charges utiles : "
         f"{end_counts['donnee']} donnée(s), {end_counts['estimation']} estimation(s), "
+        f"{end_counts['conception']} conception, "
         f"{end_counts['aujourdhui']} aujourd'hui, {end_counts['aucune']} sans date"
     )
 

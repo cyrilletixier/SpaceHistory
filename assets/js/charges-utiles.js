@@ -53,6 +53,7 @@ function statusOf(item) {
 const END_SOURCES = {
   donnee: { label: 'donnée', cls: 'end-d', tip: 'Date fournie par le GCAT' },
   estimation: { label: 'estimation', cls: 'end-e', tip: 'Estimation d\'après des charges comparables' },
+  conception: { label: 'conception', cls: 'end-c', tip: 'Durée de vie de conception publiée par le constructeur' },
   aujourdhui: { label: 'en service', cls: 'end-a', tip: 'Encore en service : date du build' },
 };
 

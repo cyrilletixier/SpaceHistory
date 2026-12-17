@@ -32,6 +32,14 @@ from .gcat import read_gcat_tsv
 SOURCE_DATA = "donnee"
 SOURCE_ESTIMATE = "estimation"
 SOURCE_TODAY = "aujourdhui"
+SOURCE_DESIGN = "conception"
+
+# Durée de vie de conception à défaut de donnée ni de charge comparable.
+# Seule la géostationnaire en bénéficie : le catalogue n'y compte aucune charge
+# rentrée. Valeur de la fiche constructeur Boeing (famille Inmarsat-5, « 15-year
+# design life ») : https://www.boeing.com/content/dam/boeing/boeingdotcom/space/boeing_satellites/pdf/Bkgd_SatFam_Inmarsat-5.pdf
+DESIGN_LIFE_YEARS = {"GEO": 15}
+DESIGN_LIFE_NOTE = "durée de vie de conception de {years} ans (fiche constructeur Boeing, Inmarsat-5)"
 
 # Statuts qui closent une vie : la fin est alors une donnée fiable.
 ENDED_FAMILIES = {"rentré", "posé", "détruit"}
@@ -221,7 +229,7 @@ def attach_end_of_activity(
     active = read_active_jcats(data_dir)
     cohorts = lifetime_cohorts(payloads, active, today)
     cache: dict = {}
-    counts = {SOURCE_DATA: 0, SOURCE_ESTIMATE: 0, SOURCE_TODAY: 0, "aucune": 0}
+    counts = {SOURCE_DATA: 0, SOURCE_ESTIMATE: 0, SOURCE_DESIGN: 0, SOURCE_TODAY: 0, "aucune": 0}
 
     for payload in payloads:
         label, source, note = "", "", ""
@@ -253,6 +261,15 @@ def attach_end_of_activity(
                     guessed = start[0] + dt.timedelta(days=median_days)
                     label, source = format_day(guessed, "mois"), SOURCE_ESTIMATE
                     note = description
+            elif payload.get("orbit") in DESIGN_LIFE_YEARS:
+                years = DESIGN_LIFE_YEARS[payload["orbit"]]
+                guessed = start[0] + dt.timedelta(days=round(years * 365.25))
+                note = DESIGN_LIFE_NOTE.format(years=years)
+                if guessed > today:
+                    label, source = today.isoformat(), SOURCE_TODAY
+                    note = "encore en vie selon la " + note
+                else:
+                    label, source = format_day(guessed, "mois"), SOURCE_DESIGN
 
         payload["end_label"] = label
         payload["end_source"] = source

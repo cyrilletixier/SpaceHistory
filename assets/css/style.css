@@ -630,6 +630,7 @@ code {
 }
 .end.end-d { color: #6cb4ff; }
 .end.end-e { color: #f5b841; }
+.end.end-c { color: #c39bff; }
 .end.end-a { color: var(--ok); }
 
 /* Icône « vol habité », à côté du nombre CU. */
