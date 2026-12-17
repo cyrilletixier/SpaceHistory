@@ -208,6 +208,26 @@ jobs:
               echo "liste complète des tirs encore présente dans $page" ; exit 1
             fi
           done
+          # Liens filtrés entre les pages : chaque lien ouvre l'explorateur sur
+          # une entité, et l'explorateur doit lire le paramètre correspondant.
+          # Sans cela, le lien s'affiche et la liste reste complète sans rien dire.
+          for param in lanceur famille agence pays site statut equipage annee ; do
+            grep -q "params.get('$param')\|params.get(\"$param\")\|'$param'" _site/assets/js/explorer.js \
+              || { echo "paramètre d'URL non lu par explorer.js : $param" ; exit 1 ; }
+          done
+          grep -q 'launches.html?pays=' _site/donnees/pays.html \
+            || { echo "liens filtrés par pays absents de donnees/pays.html" ; exit 1 ; }
+          grep -q 'launches.html?agence=' _site/donnees/organisations.html \
+            || { echo "liens filtrés par agence absents de donnees/organisations.html" ; exit 1 ; }
+          grep -q 'launches.html?famille=' _site/donnees/familles.html \
+            || { echo "liens filtrés par famille absents de donnees/familles.html" ; exit 1 ; }
+          grep -q 'launches.html?lanceur=' _site/donnees/lanceurs.html \
+            || { echo "liens filtrés par lanceur absents de donnees/lanceurs.html" ; exit 1 ; }
+          grep -q 'launches.html?statut=' _site/index.html \
+            || { echo "lien vers les échecs absent de index.html" ; exit 1 ; }
+          grep -q 'launches.html?annee=' _site/index.html \
+            || { echo "lien vers l'année la plus chargée absent de index.html" ; exit 1 ; }
+
           echo "--- poids ---"
           du -sh _site
           du -h _site/data/launches.json _site/data/charges-utiles.json
