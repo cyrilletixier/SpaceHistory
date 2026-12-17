@@ -53,6 +53,15 @@
           <option value="échec">échec</option>
         </select>
       </label>
+      <label class="field">
+        <span>Fin d'activité</span>
+        <select id="f-end">
+          <option value="">toutes</option>
+          <option value="donnee">donnée</option>
+          <option value="estimation">estimation</option>
+          <option value="aujourdhui">aujourd'hui</option>
+        </select>
+      </label>
       <button class="btn" id="f-reset" type="button">Réinitialiser</button>
     </div>
 
@@ -83,6 +92,7 @@
             <th><button type="button" data-sort="orbit">Destination</button></th>
             <th><button type="button" data-sort="owner">Propriétaire</button></th>
             <th><button type="button" data-sort="status">Statut</button></th>
+            <th><button type="button" data-sort="end">Fin d'activité</button></th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -116,6 +126,24 @@
       <em>détruit</em> : explosion ou collision ; <em>échec</em> : perdu au lancement
       (<code>ftocat.tsv</code>). Le code brut et la date de fin de phase (<code>DDate</code>)
       restent visibles au survol.
+    </p>
+
+    <p class="note">
+      <strong>Fin d'activité</strong> : date à laquelle la charge utile a cessé de fonctionner,
+      avec sa provenance. <span class="end end-d">donnée<small>GCAT</small></span> : date fournie
+      par le catalogue (fin de phase, ou date du lancement pour une charge perdue).
+      <span class="end end-e">estimation<small>durée</small></span> : pas de date ni de signe de vie ;
+      date du lancement plus la durée de vie médiane de charges comparables (même famille d'orbite,
+      classe de masse et décennie de lancement), calculée par la méthode de Kaplan-Meier pour tenir
+      compte des charges encore en service. Une estimation reste indicative.
+      <span class="end end-a">aujourd'hui<small>en service</small></span> : charge encore active
+      (<code>active.tsv</code>), ou estimée encore en vie ; la date affichée est celle du build.
+      Sans pastille, aucune date n'est disponible : rien ne permet de l'estimer honnêtement (ex.
+      orbite géostationnaire, où le catalogue ne compte encore aucune charge rentrée).
+      Le détail de chaque estimation est au survol.
+    </p>
+
+    <p class="note">
       Sous le nom du GCAT, tiré de l'opérateur (<code>1-y ISZ</code>), figurent ses autres noms
       au catalogue : nom constructeur (<code>PLName</code>, <code>PS-1</code>) et nom d'usage de
       <code>psatcat.tsv</code> (<code>First Sputnik</code>). La recherche porte sur tous.

@@ -16,12 +16,15 @@
    table `statuts` du JSON, calculée au build : une charge cataloguée a été mise
    en orbite, elle n'y est pas forcément restée (Sputnik 1 : `R`, rentré le
    4 janvier 1958). `fd` est la date de fin de phase (`DDate`), `a` les noms
-   alternatifs du catalogue (`PLName`, nom d'usage de `psatcat.tsv`). */
+   alternatifs du catalogue (`PLName`, nom d'usage de `psatcat.tsv`).
+
+   Fin d'activité : `ea` est la date retenue, `es` sa provenance (`donnee`,
+   `estimation`, `aujourdhui`), `en` la note de méthode (estimations). */
 
 const fmt = new Intl.NumberFormat('fr-FR');
 
 const state = {
-  q: '', vol: '', orbit: '', crewed: '', yMin: null, yMax: null, status: '',
+  q: '', vol: '', orbit: '', crewed: '', yMin: null, yMax: null, status: '', end: '',
   sort: 'year', dir: -1, page: 1, pageSize: 50,
 };
 
@@ -46,6 +49,13 @@ function statusOf(item) {
   return statuses[item.sc] || item.sc;
 }
 
+/* Fin d'activité : provenance → libellé, classe de couleur, explication. */
+const END_SOURCES = {
+  donnee: { label: 'donnée', cls: 'end-d', tip: 'Date fournie par le GCAT' },
+  estimation: { label: 'estimation', cls: 'end-e', tip: 'Estimation d\'après des charges comparables' },
+  aujourdhui: { label: 'en service', cls: 'end-a', tip: 'Encore en service : date du build' },
+};
+
 const statusClass = (label) => {
   if (label === 'en orbite') return ' ok';
   if (label === 'échec' || label === 'détruit') return ' ko';
@@ -65,6 +75,7 @@ function sortValue(item, key) {
     case 'owner': return (item.ow || '').toLowerCase();
     case 'crewed': return item.cr || 0;
     case 'status': return statusOf(item);
+    case 'end': return item.ea || '';
     default: return (item.n || '').toLowerCase();
   }
 }
@@ -76,6 +87,7 @@ function matches(item) {
   if (state.crewed === '1' && !item.cr) return false;
   if (state.crewed === '0' && item.cr) return false;
   if (state.status && statusOf(item) !== state.status) return false;
+  if (state.end && item.es !== state.end) return false;
 
   if (state.vol) {
     const needle = state.vol.trim().toLowerCase();
@@ -205,6 +217,17 @@ function aliasLine(item) {
   return `<span class="alias">${esc(item.a.join(' · '))}</span>`;
 }
 
+/* Date de fin d'activité, colorée selon sa provenance. Le libellé de
+   provenance reste écrit à côté de la date (lisibilité sans la couleur). */
+function endCell(item) {
+  if (!item.ea) {
+    return '<span class="dim" title="Aucune donnée ni charge comparable pour l\'estimer">—</span>';
+  }
+  const src = END_SOURCES[item.es] || { label: '', cls: '', tip: '' };
+  const tip = [src.tip, item.en].filter(Boolean).join(' — ');
+  return `<span class="end ${src.cls}" title="${esc(tip)}">${esc(item.ea)}<small>${esc(src.label)}</small></span>`;
+}
+
 /* Pastille de statut. Le code `Status` brut et la date de fin de phase
    (`DDate`, gardée vague quand le GCAT l'est) restent au survol. */
 function statusCell(item) {
@@ -231,6 +254,7 @@ function render() {
       <td${item.r ? ` title="Code GCAT : ${esc(item.r)}"` : ''}>${esc(item.o) || '<span class="dim">—</span>'}</td>
       <td class="dim">${esc(item.ow) || '—'}</td>
       <td>${statusCell(item)}</td>
+      <td>${endCell(item)}</td>
     </tr>`).join('');
 
   $('count').textContent = `${fmt.format(view.length)} charge${view.length > 1 ? 's' : ''} utile${view.length > 1 ? 's' : ''}`;
@@ -300,6 +324,12 @@ function bind() {
     apply();
   });
 
+  $('f-end').addEventListener('change', (event) => {
+    state.end = event.target.value;
+    state.page = 1;
+    apply();
+  });
+
   $('page-size').addEventListener('change', (event) => {
     state.pageSize = Number(event.target.value) || 50;
     state.page = 1;
@@ -308,8 +338,9 @@ function bind() {
 
   $('f-reset').addEventListener('click', () => {
     Object.assign(state, {
-      q: '', vol: '', orbit: '', crewed: '', yMin: null, yMax: null, status: '', page: 1,
+      q: '', vol: '', orbit: '', crewed: '', yMin: null, yMax: null, status: '', end: '', page: 1,
     });
+    $('f-end').value = '';
     $('f-query').value = '';
     $('f-vol').value = '';
     $('f-orbit').value = '';
