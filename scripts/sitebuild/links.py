@@ -10,10 +10,17 @@ affiche alors le nom sans lien plutôt qu'un lien mort.
 
 from __future__ import annotations
 
+from typing import Iterable
+
 from .countries import country_slugs
 from .families import family_slugs
 from .gcat import Translator
 from .sites import site_slugs
+
+
+def payload_slug(jcat: str | None) -> str:
+    """Slug d'une charge utile : son code JCAT en minuscules (unique au GCAT)."""
+    return (jcat or "").strip().lower()
 
 
 class Links:
@@ -23,6 +30,7 @@ class Links:
         translator: Translator,
         launcher_slugs: dict[str, str],
         agency_slugs: dict[str, str],
+        payload_jcats: Iterable[str] = (),
     ) -> None:
         site_codes = sorted({item["site_code"] for item in launches if item.get("site_code")})
         country_codes = sorted({item["country_code"] for item in launches if item.get("country_code")})
@@ -33,6 +41,7 @@ class Links:
         self.site, _ = site_slugs(site_codes, translator)            # code → slug
         self.country, _ = country_slugs(country_codes, translator)   # code → slug
         self.family, _ = family_slugs(family_names)                  # nom → slug
+        self.payload = {jcat: payload_slug(jcat) for jcat in payload_jcats}  # JCAT → slug
 
         # Les libellés traduits servent aussi de clé : plusieurs tableaux ne
         # connaissent que le nom affiché. Le premier code rencontré l'emporte.
@@ -70,6 +79,10 @@ class Links:
     def family_url(self, name: str | None) -> str:
         return self._path("familles/famille-", self.family.get(name or "", ""))
 
+    def payload_url(self, jcat: str | None) -> str:
+        jcat = jcat or ""
+        return self._path("charges/cu-", self.payload[jcat]) if jcat in self.payload else ""
+
     def register(self, env) -> None:
         env.globals.update(
             launcher_url=self.launcher_url,
@@ -77,4 +90,5 @@ class Links:
             site_page_url=self.site_url,
             country_url=self.country_url,
             family_url=self.family_url,
+            payload_url=self.payload_url,
         )

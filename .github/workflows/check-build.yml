@@ -220,6 +220,25 @@ jobs:
               echo "liste complète des tirs encore présente dans $page" ; exit 1
             fi
           done
+          # Pages de données par charge utile : une page par code JCAT, avec
+          # ses événements rendus par payload_pages.py. Le compte doit suivre
+          # le catalogue (~28 800 charges) ; une page vide ou un gabarit cassé
+          # ne passerait pas `test -s`, d'où les contrôles de contenu.
+          test -d _site/charges || { echo "dossier _site/charges absent" ; exit 1 ; }
+          payload_pages=$(ls _site/charges/cu-*.html | wc -l)
+          test "$payload_pages" -ge 25000 \
+            || { echo "pages de charge utile insuffisantes : $payload_pages" ; exit 1 ; }
+          sample=$(ls _site/charges/cu-*.html | head -n 1)
+          for key in 'class="data-table"' 'Événements' 'charges-utiles.html?vol=' ; do
+            grep -q "$key" "$sample" \
+              || { echo "contenu absent de $sample : $key" ; exit 1 ; }
+          done
+          grep -q 'charges/cu-' _site/assets/js/charges-utiles.js \
+            || { echo "lien vers les charges utiles absent de charges-utiles.js" ; exit 1 ; }
+          grep -q '"ps":"' _site/data/charges-utiles.json \
+            || { echo "code de page (ps) absent de data/charges-utiles.json" ; exit 1 ; }
+          grep -q 'charges/cu-' _site/sitemap.xml \
+            || { echo "pages de charge utile absentes du sitemap" ; exit 1 ; }
           echo "--- poids ---"
           du -sh _site
           du -h _site/data/launches.json _site/data/charges-utiles.json

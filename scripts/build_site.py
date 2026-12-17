@@ -63,7 +63,8 @@ from sitebuild.periods import VIEWS, periods_of
 from sitebuild.gcat import Translator, read_gcat_tsv
 from sitebuild.launchers import build_launcher_pages
 from sitebuild.launches import build_launches
-from sitebuild.links import Links
+from sitebuild.links import Links, payload_slug
+from sitebuild.payload_pages import build_payload_pages
 from sitebuild.fin_activite import attach_end_of_activity
 from sitebuild.payloads import attach_payloads, read_payloads
 from sitebuild.points import attach_points, check_destinations, read_thrust
@@ -198,7 +199,10 @@ def main() -> int:
     # canonique et la date de synchronisation sortaient vides.
     env.globals["site_url"] = SITE_URL
     env.globals["sync_label"] = sync_label
-    links = Links(launches, translator, slug_of, agency_slug_of)
+    links = Links(
+        launches, translator, slug_of, agency_slug_of,
+        payload_jcats=[item["jcat"] for item in payloads],
+    )
     links.register(env)
 
     if out_dir.exists():
@@ -223,6 +227,13 @@ def main() -> int:
     # Pages de détail par famille de lanceur : regroupement par `LV_Family`.
     family_slugs = build_family_pages(launches, slug_of, out_dir, "../", env)
     print(f"pages de famille : {len(family_slugs)}")
+
+    # Pages de données par charge utile : une page par code JCAT, dans charges/.
+    # Voir sitebuild/payload_pages.py.
+    payload_page_slugs = build_payload_pages(
+        payloads, launches, links, env, out_dir, base,
+    )
+    print(f"pages de charge utile : {len(payload_page_slugs)}")
 
     # Pages de premier niveau
     render(
@@ -445,6 +456,7 @@ def main() -> int:
                     "sc": item["status_code"],
                     "cr": 1 if item["crewed"] else 0,
                     "ty": item["type"],
+                    "ps": payload_slug(item["jcat"]),
                     **({"fd": item["end_date"]} if item["end_date"] else {}),
                     **({"ea": item["end_label"], "es": item["end_source"],
                         "en": item["end_note"]} if item["end_label"] else {}),
@@ -482,6 +494,7 @@ def main() -> int:
     pages += [f"sites/site-{slug}.html" for slug in site_slugs]
     pages += [f"pays/pays-{slug}.html" for slug in country_slugs]
     pages += [f"familles/famille-{slug}.html" for slug in family_slugs]
+    pages += [f"charges/cu-{slug}.html" for slug in payload_page_slugs]
     urls = "".join(f"  <url><loc>{SITE_URL}/{page}</loc></url>\n" for page in pages)
     (out_dir / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
