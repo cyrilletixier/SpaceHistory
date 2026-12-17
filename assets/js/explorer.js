@@ -27,8 +27,8 @@ const fmt = new Intl.NumberFormat('fr-FR');
 const state = {
   q: '', yMin: null, yMax: null, launcher: '', site: '', destination: '',
   country: '', crewed: '', status: '', sort: 'date', dir: -1, page: 1, pageSize: 50,
-  // Filtres venus de l'URL (fiches de lanceur et de famille) : slug exact.
-  lanceur: '', famille: '',
+  // Filtres venus de l'URL (fiches et tableaux des autres pages) : slug exact.
+  lanceur: '', famille: '', agence: '',
 };
 
 let launches = [];
@@ -68,6 +68,7 @@ function matches(item) {
   if (state.crewed === '0' && item.cr) return false;
   if (state.lanceur && item.lvs !== state.lanceur) return false;
   if (state.famille && item.fs !== state.famille) return false;
+  if (state.agence && item.ags !== state.agence) return false;
 
   if (state.launcher) {
     const needle = state.launcher.trim().toLowerCase();
@@ -388,7 +389,7 @@ function bind() {
   $('f-reset').addEventListener('click', () => {
     Object.assign(state, {
       q: '', yMin: null, yMax: null, launcher: '', site: '', destination: '',
-      country: '', crewed: '', status: '', page: 1, lanceur: '', famille: '',
+      country: '', crewed: '', status: '', page: 1, lanceur: '', famille: '', agence: '',
     });
     $('f-query').value = '';
     $('f-year-min').value = '';
@@ -418,12 +419,16 @@ function bind() {
   }
 }
 
-/* Paramètres d'URL venant des fiches : ?lanceur=<slug>&annee=<année>, ou
-   ?famille=<slug>&annee=<année>. Les slugs sont ceux des pages de détail. */
+/* Paramètres d'URL venant des autres pages, tous en slug (ceux des pages de détail) :
+   ?lanceur=<slug>, ?famille=<slug>, ?agence=<slug>, ?pays=<slug>, ?site=<slug>,
+   ?annee=<année> (seule ou avec les précédents), ?statut=succès|échec|inconnu,
+   ?equipage=1|0. Un slug inconnu ne filtre rien de plus : la liste est vide, et
+   le bandeau affiche le slug tel quel. */
 function readUrlFilters() {
   const params = new URLSearchParams(window.location.search);
   state.lanceur = params.get('lanceur') || '';
   state.famille = params.get('famille') || '';
+  state.agence = params.get('agence') || '';
   const year = Number(params.get('annee')) || null;
   if (year) {
     state.yMin = year;
@@ -432,6 +437,29 @@ function readUrlFilters() {
     $('f-year-max').value = year;
   }
   if (state.famille) $('f-family').value = state.famille;
+
+  const pays = params.get('pays') || '';
+  if (pays) {
+    const item = launches.find((entry) => entry.cs === pays);
+    state.country = item ? item.c : pays;
+    $('f-country').value = state.country;
+  }
+  const site = params.get('site') || '';
+  if (site) {
+    const item = launches.find((entry) => entry.ss === site);
+    state.site = item ? item.s : site;
+    $('f-site').value = state.site;
+  }
+  const statut = params.get('statut') || '';
+  if (['succès', 'échec', 'inconnu'].includes(statut)) {
+    state.status = statut;
+    $('f-status').value = statut;
+  }
+  const equipage = params.get('equipage') || '';
+  if (equipage === '1' || equipage === '0') {
+    state.crewed = equipage;
+    $('f-crewed').value = equipage;
+  }
   renderUrlFilters();
 }
 
@@ -448,6 +476,15 @@ function renderUrlFilters() {
     const item = launches.find((entry) => entry.fs === state.famille);
     parts.push(`famille : ${item ? item.f : state.famille}`);
   }
+  if (state.agence) {
+    const item = launches.find((entry) => entry.ags === state.agence);
+    parts.push(`agence : ${item ? item.a : state.agence}`);
+  }
+  if (state.country) parts.push(`pays : ${state.country}`);
+  if (state.site) parts.push(`site : ${state.site}`);
+  if (state.status) parts.push(`statut : ${state.status}`);
+  if (state.crewed === '1') parts.push('vols habités');
+  if (state.crewed === '0') parts.push('vols sans équipage');
   if (state.yMin && state.yMin === state.yMax) parts.push(`année : ${state.yMin}`);
   note.hidden = parts.length === 0;
   note.replaceChildren();

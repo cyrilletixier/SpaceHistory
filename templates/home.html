@@ -37,7 +37,7 @@
       <div class="kpi">
         <span class="kpi-label">Échecs</span>
         <strong class="kpi-value">{{ stats.failures | int_fr }}</strong>
-        <span class="kpi-note">{% if stats.unknown %}dont {{ stats.unknown | int_fr }} au statut indéterminé{% else %}lancements perdus{% endif %}</span>
+        <span class="kpi-note">{% if stats.unknown %}dont {{ stats.unknown | int_fr }} au statut indéterminé{% else %}lancements perdus{% endif %} · <a class="name-link" href="{{ root }}launches.html?statut={{ 'échec' | urlencode }}">voir les échecs</a></span>
       </div>
       <div class="kpi">
         <span class="kpi-label">Objets mis en orbite</span>
@@ -56,7 +56,7 @@
       {% for item in highlights %}
       <div class="kpi">
         <span class="kpi-label">{{ item.label }}</span>
-        <strong class="kpi-value" style="font-size:1.35rem">{{ item.value }}</strong>
+        <strong class="kpi-value" style="font-size:1.35rem">{% if item.url %}<a class="name-link" href="{{ root }}{{ item.url }}">{{ item.value }}</a>{% else %}{{ item.value }}{% endif %}</strong>
         <span class="kpi-note">{{ item.detail }}</span>
       </div>
       {% endfor %}

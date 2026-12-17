@@ -47,7 +47,10 @@
           <span class="dim" style="display:block;font-size:.78rem;line-height:1.35">{{ row.detail_one }}</span>
           {% endif %}
         </td>
-        <td class="num">{{ row.attempts | int_fr }}</td>
+        {# Le nombre de tentatives mène à l'explorateur, filtré sur la même
+           entité : le slug et le paramètre viennent de la même table de liens. #}
+        {% set explorer_param = {'launcher': 'lanceur', 'agency': 'agence', 'site': 'site', 'country': 'pays', 'family': 'famille'}.get(rk.slug_func) %}
+        <td class="num">{% if row.slug and explorer_param %}<a class="name-link" href="{{ root }}launches.html?{{ explorer_param }}={{ row.slug | urlencode }}" title="Tous les tirs de cette ligne dans l'explorateur">{{ row.attempts | int_fr }}</a>{% else %}{{ row.attempts | int_fr }}{% endif %}</td>
         <td class="num dim">{{ row.share | pct }}</td>
         <td class="num">{{ row.successes | int_fr }}</td>
         <td class="num">{{ row.failures | int_fr }}</td>

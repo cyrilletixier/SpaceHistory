@@ -215,6 +215,8 @@ def build_highlights(launches: list[dict]) -> list[dict]:
             "label": "Année la plus chargée",
             "value": year["name"],
             "detail": f"{format_int(year['attempts'])} tentatives",
+            # Ouvre l'explorateur sur cette seule année.
+            "url": f"launches.html?annee={year['name']}",
         })
     if decade:
         highlights.append({
