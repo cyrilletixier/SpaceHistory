@@ -16,7 +16,8 @@
    table `statuts` du JSON, calculée au build : une charge cataloguée a été mise
    en orbite, elle n'y est pas forcément restée (Sputnik 1 : `R`, rentré le
    4 janvier 1958). `fd` est la date de fin de phase (`DDate`), `a` les noms
-   alternatifs du catalogue (`PLName`, nom d'usage de `psatcat.tsv`).
+   alternatifs du catalogue (`PLName`, nom d'usage de `psatcat.tsv`). `ps` est
+   le code JCAT en minuscules : le nom mène à la fiche de la charge utile.
 
    Fin d'activité : `ea` est la date retenue, `es` sa provenance (`donnee`,
    `estimation`, `aujourdhui`), `en` la note de méthode (estimations). */
@@ -213,6 +214,14 @@ function crewBadge(item) {
 
 /* Noms alternatifs du catalogue, sous le nom principal du GCAT : `1-y ISZ`
    devient reconnaissable comme `PS-1 · First Sputnik`. */
+/* Nom de la charge utile, lien vers sa page de données (charges/cu-<ps>.html)
+   quand le build en a écrit une : `ps` est le code JCAT en minuscules. */
+function nameCell(item) {
+  const name = esc(item.n) || '<span class="dim">sans nom</span>';
+  if (!item.ps) return name;
+  return `<a class="name-link" href="charges/cu-${esc(item.ps)}.html" title="Fiche de la charge utile">${name}</a>`;
+}
+
 function aliasLine(item) {
   if (!item.a || !item.a.length) return '';
   return `<span class="alias">${esc(item.a.join(' · '))}</span>`;
@@ -247,7 +256,7 @@ function render() {
 
   tbody.innerHTML = slice.map((item) => `
     <tr>
-      <td class="name"${item.ty ? ` title="Type GCAT : ${esc(item.ty)}"` : ''}>${esc(item.n) || '<span class="dim">sans nom</span>'}${crewBadge(item)}${aliasLine(item)}</td>
+      <td class="name"${item.ty ? ` title="Type GCAT : ${esc(item.ty)}"` : ''}>${nameCell(item)}${crewBadge(item)}${aliasLine(item)}</td>
       <td><a class="pill mono" href="charges-utiles.html?vol=${encodeURIComponent(item.t)}"
              title="Voir les charges utiles de ce vol">${esc(item.t)}</a></td>
       <td class="num">${item.y ? fmt.format(item.y) : '<span class="dim">—</span>'}</td>

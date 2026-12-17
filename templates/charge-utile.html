@@ -1,0 +1,145 @@
+{% extends "layout.html" %}
+{% block title %}{{ payload.name or payload.jcat }} — Charge utile — SpaceHistory{% endblock %}
+{% block description %}{{ payload.name or payload.jcat }} : charge utile{% if launch and launch.launcher %} lancée par {{ launch.launcher }}{% endif %}{% if payload.year %} en {{ payload.year }}{% endif %}{% if payload.mass_corrected %}, {{ payload.mass_corrected | int_fr }} kg{% endif %}. Destination, statut et événements d'après le GCAT.{% endblock %}
+{% block content %}
+
+  <section class="wrap">
+    <div class="page-head">
+      <p class="kicker">Charge utile · <span class="mono">satcat.tsv</span>{% if payload.failed %} + <span class="mono">ftocat.tsv</span>{% endif %}</p>
+      <h1 class="page-title">{{ payload.name or payload.jcat }}</h1>
+      {% if payload.aliases %}
+      <p class="page-sub">Aussi connue sous {{ payload.aliases | join(' · ') }}.</p>
+      {% endif %}
+      <ul class="head-facts">
+        <li>
+          <span class="dim">Code GCAT</span>
+          <span class="pill mono" title="Champ JCAT de satcat.tsv">{{ payload.jcat }}</span>
+        </li>
+        <li>
+          <span class="dim">Vol</span>
+          <a class="pill mono" href="{{ root }}charges-utiles.html?vol={{ payload.launch | urlencode }}" title="Toutes les charges utiles de ce vol">{{ payload.launch }}</a>
+        </li>
+        {% if launch and launcher_url(launch.launcher) %}
+        <li>
+          <span class="dim">Lanceur</span>
+          <span class="pill"><a class="name-link" href="{{ root }}{{ launcher_url(launch.launcher) }}">{{ launch.launcher }}</a></span>
+        </li>
+        {% endif %}
+        {% if launch and family_url(launch.family) %}
+        <li>
+          <span class="dim">Famille</span>
+          <span class="pill"><a class="name-link" href="{{ root }}{{ family_url(launch.family) }}">{{ launch.family }}</a></span>
+        </li>
+        {% endif %}
+        {% if launch and agency_url(launch.agency_code) %}
+        <li>
+          <span class="dim">Agence</span>
+          <span class="pill"><a class="name-link" href="{{ root }}{{ agency_url(launch.agency_code) }}">{{ launch.agency }}</a></span>
+        </li>
+        {% endif %}
+        {% if launch and site_page_url(launch.site_code or launch.site) %}
+        <li>
+          <span class="dim">Site</span>
+          <span class="pill"><a class="name-link" href="{{ root }}{{ site_page_url(launch.site_code or launch.site) }}">{{ launch.site }}</a></span>
+        </li>
+        {% endif %}
+        {% if launch and country_url(launch.country_code or launch.country) %}
+        <li>
+          <span class="dim">Pays</span>
+          <span class="pill"><a class="name-link" href="{{ root }}{{ country_url(launch.country_code or launch.country) }}">{{ launch.country }}</a></span>
+        </li>
+        {% endif %}
+        {% if payload.owner %}
+        <li><span class="dim">Propriétaire</span> <b>{{ payload.owner }}</b></li>
+        {% endif %}
+        <li><a class="name-link" href="{{ root }}charges-utiles.html">Toutes les charges utiles →</a></li>
+      </ul>
+    </div>
+
+    <div class="kpis" style="margin-top:clamp(22px,3vw,34px)">
+      <div class="kpi">
+        <span class="kpi-label">Masse</span>
+        <strong class="kpi-value">{{ payload.mass_corrected | mass }}</strong>
+        <span class="kpi-note">{{ mass_note }}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Destination</span>
+        <strong class="kpi-value">{{ payload.orbit or '—' }}</strong>
+        <span class="kpi-note">{% if payload.orbit_code %}<span class="mono">OpOrbit</span> {{ payload.orbit_code }}{% else %}orbite non renseignée{% endif %}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Statut</span>
+        <strong class="kpi-value">{{ payload.status or '—' }}</strong>
+        <span class="kpi-note">{% if payload.status_code %}code <span class="mono">Status</span> {{ payload.status_code }}{% else %}code absent{% endif %}</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Fin d'activité</span>
+        <strong class="kpi-value">{{ payload.end_label or '—' }}</strong>
+        <span class="kpi-note">{% if payload.end_label %}{{ {'donnee': 'donnée GCAT', 'estimation': 'estimation', 'conception': 'durée de conception', 'aujourdhui': 'encore en service'}.get(payload.end_source, payload.end_source) }}{% else %}aucune date disponible{% endif %}</span>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Événements</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">du plus ancien au plus récent</span>
+    </div>
+    {% if events %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="num">Date</th>
+            <th>Événement</th>
+            <th>Provenance</th>
+            <th>Précision</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for event in events %}
+          <tr>
+            <td class="num mono">{{ event.date or '—' }}</td>
+            <td>{{ event.label }}</td>
+            <td class="dim">{{ event.source }}</td>
+            <td class="dim">{{ event.note or '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="note">Aucun événement daté pour cette charge utile dans le GCAT.</p>
+    {% endif %}
+
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Caractéristiques</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">champs du GCAT</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tbody>
+          <tr><th>Nom au catalogue</th><td>{{ payload.name or '—' }}</td></tr>
+          <tr><th>Autres noms</th><td>{{ payload.aliases | join(' · ') if payload.aliases else '—' }}</td></tr>
+          <tr><th>Type GCAT</th><td class="mono" title="Champ Type de satcat.tsv">{{ payload.type or '—' }}</td></tr>
+          <tr><th>Année de lancement</th><td class="num">{{ payload.year or '—' }}</td></tr>
+          <tr><th>Masse retenue</th><td class="num">{{ payload.mass_corrected | mass }}</td></tr>
+          <tr><th>Masse du champ Mass</th><td class="num">{{ payload.mass_gcat | mass }}</td></tr>
+          <tr><th>Destination</th><td>{{ payload.orbit or '—' }}{% if payload.orbit_code %} <span class="dim mono">({{ payload.orbit_code }})</span>{% endif %}</td></tr>
+          <tr><th>Vol habité</th><td>{{ 'oui' if payload.crewed else 'non' }}</td></tr>
+          <tr><th>Statut</th><td>{{ payload.status or '—' }}{% if payload.status_code %} <span class="dim mono">({{ payload.status_code }})</span>{% endif %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">
+      Chaque ligne d'événement indique sa provenance. <em>GCAT</em> : date portée par le catalogue
+      (lancement, <code>LDate</code> ; fin de phase, <code>DDate</code>). <em>estimation</em> et
+      <em>constructeur</em> : fin d'activité calculée par la méthode décrite sur la page des charges
+      utiles. <em>en service</em> : charge encore active, la date étant celle du build.
+      La masse retenue est celle de <code>Mass</code>, sauf pour les premiers vaisseaux habités
+      corrigés, où c'est la masse orbitale publiée par la NASA (NSSDCA).
+      Le statut, la destination et les événements viennent du même catalogue que
+      <a href="{{ root }}charges-utiles.html">le catalogue des charges utiles</a>.
+    </p>
+  </section>
+
+{% endblock %}
