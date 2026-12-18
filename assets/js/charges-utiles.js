@@ -20,13 +20,16 @@
    le code JCAT en minuscules : le nom mène à la fiche de la charge utile.
 
    Fin d'activité : `ea` est la date retenue, `es` sa provenance (`donnee`,
-   `estimation`, `aujourdhui`), `en` la note de méthode (estimations). */
+   `estimation`, `aujourdhui`), `en` la note de méthode (estimations).
+
+   Exploration : `xp` (présent seulement si la charge a des points d'exploration)
+   est le total des points du classement exploration, filtrable à part. */
 
 const fmt = new Intl.NumberFormat('fr-FR');
 
 const state = {
   q: '', vol: '', orbit: '', crewed: '', yMin: null, yMax: null, status: '', end: '',
-  sort: 'year', dir: -1, page: 1, pageSize: 50,
+  explo: '', sort: 'year', dir: -1, page: 1, pageSize: 50,
 };
 
 let payloads = [];
@@ -90,6 +93,8 @@ function matches(item) {
   if (state.crewed === '0' && item.cr) return false;
   if (state.status && statusOf(item) !== state.status) return false;
   if (state.end && item.es !== state.end) return false;
+  if (state.explo === '1' && !item.xp) return false;
+  if (state.explo === '0' && item.xp) return false;
 
   if (state.vol) {
     const needle = state.vol.trim().toLowerCase();
@@ -340,6 +345,12 @@ function bind() {
     apply();
   });
 
+  $('f-explo').addEventListener('change', (event) => {
+    state.explo = event.target.value;
+    state.page = 1;
+    apply();
+  });
+
   $('page-size').addEventListener('change', (event) => {
     state.pageSize = Number(event.target.value) || 50;
     state.page = 1;
@@ -348,9 +359,11 @@ function bind() {
 
   $('f-reset').addEventListener('click', () => {
     Object.assign(state, {
-      q: '', vol: '', orbit: '', crewed: '', yMin: null, yMax: null, status: '', end: '', page: 1,
+      q: '', vol: '', orbit: '', crewed: '', yMin: null, yMax: null, status: '', end: '',
+      explo: '', page: 1,
     });
     $('f-end').value = '';
+    $('f-explo').value = '';
     $('f-query').value = '';
     $('f-vol').value = '';
     $('f-orbit').value = '';

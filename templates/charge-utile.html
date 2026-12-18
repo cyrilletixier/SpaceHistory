@@ -110,6 +110,48 @@
     <p class="note">Aucun événement daté pour cette charge utile dans le GCAT.</p>
     {% endif %}
 
+    {% if payload.exploration %}
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Exploration</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">classement des nations</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi">
+        <span class="kpi-label">Points gagnés</span>
+        <strong class="kpi-value num">{{ payload.exploration.points | round(1) | int_fr }}</strong>
+        <span class="kpi-note">lancement, injection et années en orbite, d'après le classement</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Cible retenue</span>
+        <strong class="kpi-value">{{ payload.exploration.target }}</strong>
+        <span class="kpi-note">{% if payload.exploration.target_precise %}liste de destinations (Wikipédia){% else %}destination GCAT par défaut{% endif %}</span>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="num">Année</th>
+            <th class="num">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for year, points in payload.exploration.years %}
+          <tr>
+            <td class="num mono">{{ year }}</td>
+            <td class="num">{{ points | round(1) | int_fr }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Points de la charge utile dans le <a href="{{ root }}classements/exploration.html">classement exploration des nations</a>,
+      comptés l'année où ils se produisent. Ils viennent de la mission deepcat.tsv liée à cette charge
+      (numéro SATCAT).
+    </p>
+    {% endif %}
+
     <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
       <p class="kicker" style="margin:0">Caractéristiques</p>
       <span class="mono dim" style="font-size:11px;letter-spacing:.14em">champs du GCAT</span>

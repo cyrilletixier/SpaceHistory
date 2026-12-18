@@ -1,0 +1,787 @@
+{{Short description|None}}
+{{Use British English|date=January 2014}}
+{{Use dmy dates|date=January 2014}}
+[[File:VenusLanderTopo.png|thumb|upright=1.5|Global topographic map of Venus, with all the Soviet probe landings marked (red: returned images; with additional black dot: analyzed samples).]]
+
+There have been 47 [[space mission]]s to the planet [[Venus]] (including [[Gravity assist|gravity-assist]] flybys). Missions to Venus constitute part of the [[Observations and explorations of Venus|exploration of Venus]]. The [[Soviet Union]], followed by the [[United States]], have soft landed probes on the surface. [[Venera 7]] was the first lander overall and first for the Soviet Union, touching down on 15 December 1970. [[Pioneer Venus Multiprobe|Pioneer Venus 2]] contained the first spacecraft to land from the United States, the Day Probe. It soft landed on 9 December 1978.<ref name="pioneer_venus">{{Cite web |title=Pioneer Venus Project Information |url=https://nssdc.gsfc.nasa.gov/planetary/pioneer_venus.html |access-date=30 December 2023}}</ref><ref name="pioneer-venus-2">{{Cite web |title=Pioneer Venus 2 |url=https://science.nasa.gov/mission/pioneer-venus-2/ |access-date=30 December 2023 |quote=The so-called Day Probe transmitted data from the surface for 67 minutes, 37 seconds, before succumbing to the high temperatures, pressures and power depletion.}}</ref><ref name="pvprobes">{{Cite web |title=Pioneer Venus Probes |url=https://nssdc.gsfc.nasa.gov/planetary/pvprobes.html |access-date=30 December 2023}}</ref><ref name="drewexmachina-20160613" /><ref name="venus">{{Cite web |title=Summary of the Pioneer Venus MIssion |url=https://atmos.nmsu.edu/data_and_services/atmospheres_data/PIONEER_Venus/venus.html |access-date=30 December 2023}}</ref><ref name="nasa-20181210">{{Cite web |title=40 Years Ago, Pioneers Encounter Venus |date=10 December 2018 |url=https://www.nasa.gov/centers-and-facilities/ames/40-years-ago-pioneers-encounter-venus/ |access-date=30 December 2023 |quote=Amazingly, two of the probes survived touchdown and continued to return data from the surface – Night Probe for just 2 seconds (it likely tipped over after landing) and Day Probe for 68 minutes.}}</ref> The most recent lander was part of the [[Vega 2]] mission, which soft landed on 15 June 1985.
+
+==List==
+As of 2020, the [[Soviet Union]], [[United States]], [[European Space Agency]] and [[Japan]] have conducted missions to Venus.
+{{Table TOC|1960|1970|1980|2000|2010}}
+;Mission Type Legend: {{legend|#f8f9fa|Mission to Venus}}{{legend|#cccccc|Gravity assist, destination elsewhere}}
+{{clear}}
+{| class="wikitable sortable sticky-header" style="font-size:small;"
+! colspan="2"|Spacecraft
+! Launch date<ref>{{cite web|url=http://planet4589.org/space/log/launchlog.txt|title=Launch Log|first=Jonathan|last=McDowell|work=Jonathan's Space Page|access-date=21 January 2013}}</ref>
+! width=80|Operator
+! Mission
+! Outcome
+! class=unsortable|Remarks
+! Carrier rocket<ref>{{cite web|url=http://space.skyrocket.de/doc_sat/ip_probe.htm|title=Interplanetary Probes|work=Gunter's Space Page|first=Gunter|last=Krebs|access-date=21 January 2013}}</ref>
+|-id="1960"
+| 1
+| {{nowrap|[[Tyazhely Sputnik]]}}<br/><small>(1VA No.1)</small> 
+| {{dts|4 February 1961}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Impactor<ref name="DSC61">{{cite book|chapter-url=https://history.nasa.gov/monograph24/1961.pdf|last=Siddiqi|first=Asif A.|title=Deep Space Chronicle: A Chronology of Deep Space and Planetary Probes 1958-2000|series=Monographs in Aerospace History, No. 24|date=2002|publisher=NASA History Office|chapter=1961|pages=29–32}}</ref>
+| {{no|{{hs|0}}Launch failure}}
+| Power transformer failure, upper stage failed to ignite, never left [[Low Earth orbit|LEO]]<ref name="DSC61"/>
+| [[Molniya (rocket)|Molniya]]
+|-
+| 2
+| [[Venera 1]]<br/><small>(1VA No.2)</small>
+| {{dts|12 February 1961}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Impactor<ref name="DSC61"/>
+| {{no2|{{hs|1}}Spacecraft failure}}
+| Communications failure. '''First flyby past another planet''', on 19 May 1961 at less than {{convert|100000|km}}; no data returned
+| [[Molniya (rocket)|Molniya]]
+|-
+| 3
+| [[Mariner 1]]<br/><small>(P-37)</small> 
+| {{dts|22 July 1962}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Flyby
+| {{no|{{hs|0}}Launch failure}}
+| Failed to orbit Earth; destroyed by [[range safety]] following guidance failure<ref name="DSC62">{{cite book|chapter-url=https://history.nasa.gov/monograph24/1962.pdf|last=Siddiqi|first=Asif A.|title=Deep Space Chronicle: A Chronology of Deep Space and Planetary Probes 1958-2000|series=Monographs in Aerospace History, No. 24|date=2002|publisher=NASA History Office|chapter=1962|pages=34–37}}</ref>
+| {{hs|Atlas-Agena B}}[[Atlas-Agena|Atlas-LV3 Agena-B]]
+|-
+| 4
+| [[Venera 2MV-1 No.1|2MV-1 No.1]] 
+| {{dts|25 August 1962}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Lander 
+| {{no|{{hs|0}}Launch failure}}
+| Premature upper stage cutoff due to ullage motor malfunction; never left LEO<ref name="DSC62"/>
+| [[Molniya (rocket)|Molniya]]
+|-
+| 5
+| [[Mariner 2]]<br/><small>(P-38)</small>
+| {{dts|27 August 1962}}
+| [[NASA]]<br/><small>{{USA}}</small>
+| Flyby
+| {{yes|{{hs|4}}Successful}}
+| '''First successful flyby past another planet''' on 14 December 1962
+| {{hs|Atlas-Agena B}}[[Atlas-Agena|Atlas-LV3 Agena-B]]
+|-
+| 6
+| [[Venera 2MV-1 No.2|2MV-1 No.2]] 
+| {{dts|1 September 1962}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Lander 
+| {{no|{{hs|0}}Launch failure}}
+| Upper stage fuel valve failed to open, resulting in failure to ignite; never left LEO<ref name="DSC62"/>
+| [[Molniya (rocket)|Molniya]]
+|-
+| 7
+| [[Venera 2MV-2 No.1|2MV-2 No.1]] 
+| {{dts|12 September 1962}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Flyby 
+| {{no|{{hs|0}}Launch failure}}
+| Anomalous third stage cutoff resulted in air bubbles forming in fourth stage fuel; fourth stage shut down less than a second after ignition; failed to leave LEO<ref name="DSC62"/>
+| [[Molniya (rocket)|Molniya]]
+|-
+| 8
+| [[Zond 3MV-1 No.2|3MV-1 No.2]] 
+| {{dts|19 February 1964}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Flyby 
+| {{no|{{hs|0}}Launch failure}}
+| Third stage oxidizer leak caused propellant to freeze in feed lines, which subsequently cracked; failed to orbit<ref name="DSC64">{{cite book|chapter-url=https://history.nasa.gov/monograph24/1964.pdf|last=Siddiqi|first=Asif A.|title=Deep Space Chronicle: A Chronology of Deep Space and Planetary Probes 1958-2000|series=Monographs in Aerospace History, No. 24|date=2002|publisher=NASA History Office|chapter=1964|pages=41–45}}</ref>
+| [[Molniya-M]]
+|-
+| 9
+| [[Kosmos 27]]<br/><small>(3MV-1 No.3)</small>
+| {{dts|27 March 1964}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Flyby/Lander
+| {{no|{{hs|0}}Launch failure}}
+| Upper stage attitude control failure, never left LEO<ref name="DSC64"/>
+| [[Molniya-M]]
+|-
+| 10
+| [[Zond 1]]<br/><small>(3MV-1 No.4)</small>
+| {{dts|2 April 1964}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Flyby/Lander<!--or impactor?-->
+| {{no2|{{hs|1}}Spacecraft failure}}
+| Electronics shorted out, communications lost before flyby.<ref name="DSC64"/> Flew past Venus on 14 July 1964.
+| [[Molniya-M]]
+|-
+| 11
+| [[Venera 2]]<br/><small>(3MV-4 No.4)</small>
+| {{dts|12 November 1965}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Flyby
+| {{no2|{{hs|1}}Spacecraft failure}}
+|  Flew past Venus on 27 February 1966, closest approach at 02:52 UTC. Communications lost after flyby, before any data could be returned.<ref name="DSC65">{{cite book|chapter-url=https://history.nasa.gov/monograph24/1965.pdf|last=Siddiqi|first=Asif A.|title=Deep Space Chronicle: A Chronology of Deep Space and Planetary Probes 1958-2000|series=Monographs in Aerospace History, No. 24|date=2002|publisher=NASA History Office|chapter=1965|pages=47–52}}</ref>
+| [[Molniya-M]]
+|-
+| 12
+| [[Venera 3]]<br/><small>(3MV-3 No.1)</small>
+| {{dts|16 November 1965}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Lander
+| {{no2|{{hs|1}}Spacecraft failure}}
+| Communications lost as soon as spacecraft entered atmosphere on 1 March 1966, no data returned. '''First atmospheric entry and impact on another planet'''.
+| [[Molniya-M]]
+|-
+| 13
+| [[Kosmos 96]]<br/><small>(3MV-4 No.6)</small>
+| {{dts|23 November 1965}}
+| [[OKB-1]]<br/><small>{{USSR}}</small>
+| Flyby
+| {{no|{{hs|0}}Launch failure}}
+| Third stage combustion chamber exploded, resulting in loss of control, upper stage failed to ignite; Never left LEO<ref name="DSC65"/>
+| [[Molniya-M]]
+|-
+| 14
+| [[Venera 4]]<br/><small>(4V-1 No.310)</small>
+| {{dts|12 June 1967}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Atmospheric
+| {{yes|{{hs|4}}Successful}}
+| Returned atmospheric data during entry on 18 October 1967. '''First successful atmospheric entry'''. Never intended to work on surface<ref>{{cite web|url=http://mentallandscape.com/V_Lavochkin1.htm|title=Venera-4: Plumbing the Atmosphere of Venus}}</ref>
+| [[Molniya-M]]
+|-
+| 15 
+| [[Mariner 5]] 
+| {{dts|14 June 1967}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Flyby
+| {{yes|{{hs|4}}Successful}}
+| Flyby on 19 October 1967, closest approach at 17:34:56 UTC<ref name="DSC67">{{cite book|chapter-url=https://history.nasa.gov/monograph24/1967.pdf|last=Siddiqi|first=Asif A.|title=Deep Space Chronicle: A Chronology of Deep Space and Planetary Probes 1958-2000|series=Monographs in Aerospace History, No. 24|date=2002|publisher=NASA History Office|chapter=1967|pages=61–68}}</ref>
+| {{hs|Atlas-Agena D}}[[Atlas-Agena|Atlas SLV-3 Agena-D]]
+|-
+| 16
+| [[Kosmos 167]]<br/><small>(4V-1 No.311)</small>
+| {{dts|17 June 1967}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Lander
+| {{no|{{hs|0}}Launch failure}}
+| Upper stage failed to ignite; turbopump cooling malfunction. Never left LEO<ref name="DSC67"/>
+| [[Molniya-M]]
+|-
+| 17  
+| [[Venera 5]]<br/><small>(4V-1 No.330)</small>
+| {{dts|5 January 1969}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Atmospheric
+| {{yes|{{hs|4}}Successful}}
+| Entered atmosphere on 16 May 1969, operated for 53 minutes
+| [[Molniya-M]]
+|-
+| 18   
+| [[Venera 6]]<br/><small>(4V-1 No.331)</small>
+| {{dts|10 January 1969}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Atmospheric
+| {{yes|{{hs|4}}Successful}}
+| Entered atmosphere on 17 May 1969, operated for 51 minutes
+| [[Molniya-M]]
+|- id="1970"
+| 19
+| [[Venera 7]]<br/><small>(4V-1 No.630)</small>
+| {{dts|17 August 1970}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Lander
+| {{partial|{{hs|2}}Partial success}}
+| Landed at 05:37:10 UTC on 15 December 1970, rolled upon landing and returned severely limited data. '''First soft landing on another planet.'''
+| [[Molniya-M]]
+|-
+| 20
+| [[Kosmos 359]]<br/><small>(4V-1 No.631)</small>
+| {{dts|22 August 1970}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Lander
+| {{no|{{hs|0}}Launch failure}}
+| Never left LEO
+| [[Molniya-M]]
+|-
+| 21
+| [[Venera 8]]<br/><small>(4V-1 No.670)</small>
+| {{dts|27 March 1972}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Lander
+| {{yes|{{hs|4}}Successful}}
+| Landed at 09:32 UTC on 22 July 1972. '''First fully successful landing on another planet.'''
+| [[Molniya-M]]
+|-
+| 22
+| [[Kosmos 482]]<br/><small>(4V-1 No.671)</small>
+| {{dts|31 March 1972}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Lander
+| {{no|{{hs|0}}Launch failure}}
+| Never left LEO
+| [[Molniya-M]]
+|-
+| 23 
+| [[Mariner 10]] 
+| {{dts|3 November 1973}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Flyby
+| {{yes|{{hs|4}}Successful}}
+| Flyby on 5 February 1974; closest approach at 17:01 UTC; observed Venus and performed [[gravity assist]] to reach [[Mercury (planet)|Mercury]]
+| {{hs|Atlas-Centaur D1A}}[[Atlas-Centaur|Atlas SLV-3D Centaur-D1A]]
+|-
+| 24
+| [[Venera 9]]<br/><small>(4V-1 No.660)</small>
+| {{dts|8 June 1975}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| {{hs|Lander/O}}Orbiter/Lander
+| {{yes|{{hs|4}}Successful}}
+| Entered orbit on 20 October 1975; lander landed at 05:13 UTC on 22 October. '''First orbiter of Venus''' and '''first images from the surface of another planet.'''
+| [[Proton-K]]/[[Blok D|D]]
+|-
+| 25
+| [[Venera 10]]<br/><small>(4V-1 No.661)</small>
+| {{dts|14 June 1975}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| {{hs|Lander/O}}Orbiter/Lander
+| {{yes|{{hs|4}}Successful}}
+| Entered orbit on 23 October 1975; lander landed at 05:17 UTC on 25 October
+| [[Proton-K]]/[[Blok D|D]]
+|-
+| 26 
+| [[Venera 11]]<br/><small>(4V-1 No.360)</small>
+| {{dts|9 September 1978}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| {{hs|Lander/F}}Flyby/Lander
+| {{yes2|{{hs|3}}Mostly successful}}
+| Flyby on 25 December; Lander landed at 03:24 UTC the same day. Multiple instrument failures on lander
+| [[Proton-K]]/[[Blok D-1|D-1]]
+|-
+| 27 
+| [[Venera 12]]<br/><small>(4V-1 No.361)</small>
+| {{dts|14 September 1978}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| {{hs|Lander/F}}Flyby/Lander
+| {{yes2|{{hs|3}}{{nowrap|Mostly successful}}}}
+| Lander landed at 03:20 UTC on 21 December 1978. Both cameras on lander failed
+| [[Proton-K]]/[[Blok D-1|D-1]]
+|-
+| 28
+| [[Pioneer Venus Orbiter|Pioneer Venus 1]]<br/><small>(PV Orbiter)</small>
+| {{dts|20 May 1978}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Orbiter
+| {{yes|{{hs|4}}Successful}}
+| Entered orbit on 4 December 1978, decayed on 22 October 1992
+| {{hs|Atlas-Centaur D1AR}}{{nowrap|[[Atlas-Centaur|Atlas SLV-3D Centaur-D1AR]]}}
+|-
+| 29
+| [[Pioneer Venus Multiprobe|Pioneer Venus 2]]<br/><small>(PV Multiprobe)</small>
+| {{dts|8 August 1978}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Atmospheric
+| {{yes|{{hs|4}}Successful}}
+| Entered the atmosphere on 9 December 1978; consisted of five spacecraft, two of which continued transmitting after reaching the surface<ref name="drewexmachina-20160613">{{cite web|url=http://www.drewexmachina.com/2016/06/13/nasas-unintentional-venus-lander/|title=NASA's Unintentional Venus Lander|date=June 13, 2016|access-date=March 18, 2017}}</ref><ref name="pioneer_venus" /><ref name="pioneer-venus-2" /><ref name="pvprobes" /><ref name="venus" /><ref name="nasa-20181210" />
+| {{hs|Atlas-Centaur D1AR}}[[Atlas-Centaur|Atlas SLV-3D Centaur-D1AR]]
+|- id="1980"
+| 30
+| [[Venera 13]]<br/><small>(4V-1M No.760)</small>
+| {{dts|30 October 1981}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| {{hs|Lander/F}}Flyby/Lander
+| {{yes|{{hs|4}}Successful}}
+| Lander landed at 03:20 UTC on 1 March 1982. '''First recording of sounds from another planet.'''
+| [[Proton-K]]/[[Blok D-1|D-1]]
+|-
+| 31 
+| [[Venera 14]]<br/><small>(4V-1M No.761)</small>
+| {{dts|4 November 1981}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| {{hs|Lander/F}}Flyby/Lander
+| {{yes|{{hs|4}}Successful}}
+| Lander landed on 5 March 1982.
+| [[Proton-K]]/[[Blok D-1|D-1]]
+|-
+| 32
+| [[Venera 15]]<br/><small>(4V-2 No.860)</small>
+| {{dts|2 June 1983}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Orbiter
+| {{yes|{{hs|4}}Successful}}
+| Entered orbit 10 October 1983, operated until July 1984
+| [[Proton-K]]/[[Blok D-1|D-1]]
+|-
+| 33 
+| [[Venera 16]]<br/><small>(4V-2 No.861)</small>
+| {{dts|7 June 1983}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| Orbiter
+| {{yes|{{hs|4}}Successful}}
+| Entered orbit 11 October 1983, operated until July 1984
+| [[Proton-K]]/[[Blok D-1|D-1]]
+|-
+| 34 
+| [[Vega 1]]<br/><small>(5VK No.901)</small>
+| {{dts|15 December 1984}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| {{hs|Lander/FA}}Flyby/Atmospheric/Lander
+| {{yes2|{{hs|3}}Mostly successful}}
+| Landed 11 June 1985. Atmospheric probe deployed during entry operated for two days. Main bus continued to explore comet [[1P/Halley]]
+| [[Proton-K]]/[[Blok D-1|D-1]]
+|-
+| 35
+| [[Vega 2]]<br/><small>(5VK No.902)</small>
+| {{dts|21 December 1984}}
+| [[Lavochkin]]<br/><small>{{USSR}}</small>
+| {{hs|Lander/FA}}Flyby/Atmospheric/Lander
+| {{yes|{{hs|4}}Successful}}
+| Landed 15 June 1985. Atmospheric probe deployed during entry operated for two days. Main bus continued to explore comet [[1P/Halley]]
+| [[Proton-K]]/[[Blok D-1|D-1]]
+|-
+| 36 
+| ''[[Magellan (spacecraft)|Magellan]]'' 
+| {{dts|4 May 1989}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Orbiter
+| {{yes|{{hs|4}}Successful}}
+| Entered orbit 10 October 1990, deorbited 13 October 1994 
+| {{OV|104}}<br/>[[STS-30]] / [[Inertial Upper Stage|IUS]]
+|-  style="background-color:#cccccc;"
+| -
+| ''[[Galileo (spacecraft)|Galileo]]'' 
+| {{dts|18 October 1989}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Gravity assist at Venus
+| {{yes|{{hs|4}}Successful}}
+| Flyby on 10 February 1990 en route to [[Jupiter]]; observed Venus during closest pass.
+| {{OV|104}}<br/>[[STS-34]] / [[Inertial Upper Stage|IUS]]
+|- style="background-color:#cccccc;"
+| -
+| ''[[Cassini–Huygens|Cassini]]'' 
+| {{dts|15 October 1997}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Gravity assist
+| {{yes|{{hs|4}}Successful}}
+| Flybys on 26 April 1998 and 24 June 1999 en route to [[Saturn]]; observed Venus during closest pass.
+| [[Titan IV|Titan IV(401)B]]
+|- style="background-color:#cccccc;"
+| -
+| ''[[MESSENGER]]'' 
+| {{dts|3 August 2004}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Gravity assist
+| {{yes|{{hs|4}}Successful}}
+| Flybys on 24 October 2006 and 5 June 2007 en route to [[Mercury (planet)|Mercury]]; observed Venus during closest pass.
+| [[Delta II|Delta II 7925H]]
+|- id="2000"
+| 37
+| ''[[Venus Express]]'' 
+| {{dts|9 November 2005}}
+| [[European Space Agency|ESA]]<br/>
+| Orbiter
+| {{yes|{{hs|5}}Successful}}
+| Entered orbit 11 April 2006. Full communications lost on 28 November 2014<ref>[http://sci.esa.int/venus-express/55141-venus-express-goes-gently-into-the-night/ ESA Science & Technology: Venus Express goes gently into the night]</ref>
+| [[Soyuz-FG]]/[[Fregat]]
+|- id="2010"
+| 38
+| ''[[Akatsuki (spacecraft)|Akatsuki]]'' 
+| {{dts|20 May 2010}}
+| [[Japan Aerospace Exploration Agency|JAXA]]<br/><small>{{JPN}}</small>
+| Orbiter
+| {{yes2|{{hs|3}}Mostly successful}}
+| Flew past Venus on 6 December 2010 after failing to enter orbit. Insertion was successfully reattempted on 7 December 2015.
+Last contact April 2024
+| [[H-IIA|H-IIA 202]]
+|-
+| 39
+| [[IKAROS]] 
+| {{dts|20 May 2010}}
+| [[Japan Aerospace Exploration Agency|JAXA]]<br/><small>{{JPN}}</small>
+| Flyby
+| {{yes|{{hs|4}}Successful}}
+| Experimental [[solar sail]] released from the ''Akatsuki'' spacecraft.  Flew past Venus on 8 December 2010 but did not make observations.
+| [[H-IIA|H-IIA 202]]
+|-
+| 40
+| ''[[Shin'en (spacecraft)|Shin'en]]'' 
+| {{dts|20 May 2010}}
+| [[UNISEC]]<br/><small>{{JPN}}</small>
+| Flyby
+| {{no2|{{hs|1}}Spacecraft failure}}
+| Communications never established after launch. Flew past Venus in December 2010
+| [[H-IIA|H-IIA 202]]
+|- style="background-color:#cccccc;"
+| -
+| ''[[Parker Solar Probe]]'' 
+| {{dts|12 August 2018}}
+| [[NASA]]<br/><small>{{US}}</small>
+| Gravity assist
+| {{usually|{{hs|5}}Operational}}
+| Flybys on 10 October 2018, 26 December 2019, 11 July 2020, 20 February 2021, 16 October 2021, 21 August 2023, and 6 November 2024 to lower perihelion for [[solar observation]].
+| [[Delta IV Heavy]]/[[Star 48|Star 48BV]]
+|- style="background-color:#cccccc;"
+| -
+| ''[[BepiColombo]]'' 
+| {{dts|20 October 2018}}
+| [[European Space Agency|ESA]]<br/>
+| Gravity assist
+| {{yes|{{hs|4}}Successful}}
+| Flybys on 15 October 2020 and 11 August 2021 en route to [[Mercury (planet)|Mercury]]; observed Venus during closest pass.
+| [[Ariane 5 ECA]]
+|- style="background-color:#cccccc;"
+| -
+|[[Solar Orbiter]]
+|{{dts|10 February 2020}}
+|[[European Space Agency|ESA]]<br />
+|Gravity assist
+| {{usually|{{hs|5}}Operational}}
+|Flybys on 27 Dec 2020, 8 Aug 2021, 3 Sep 2022, 18 Feb 2025, 24 Dec 2026, 17 Mar 2028, 10 Jun 2029, and 2 Sep 2030 to adjust orbital inclination.
+|[[Atlas V|Atlas V 411]]
+|- style="background-color:#cccccc;"
+| -
+| ''[[Jupiter_Icy_Moons_Explorer|Juice]]''
+| {{dts|31 August 2025}}
+| [[European Space Agency|ESA]]<br/>
+| Gravity assist
+| {{yes|{{hs|4}}Successful}}
+| Flyby en route to [[Jupiter (planet)|Jupiter]].
+| [[Ariane 5 ECA|Ariane 5 ECA+]]
+|- 
+|}
+
+==Statistics==
+===Launches by decade===
+{{Bar graph
+| title = Launches to Venus
+| float = right
+| bar_width = 16
+| width_units = em
+| data_max = 20
+| label_type = Decade
+| data_type = #
+| label2 = [[#1960|1960s]]
+| data2 = 18
+| label3 = [[#1970|1970s]]
+| data3 = 11
+| label4 = [[#1980|1980s]]
+| data4 = 7
+| label5 = [[#1990|1990s]]
+| data5 = 0
+| label6 = [[#2000|2000s]]
+| data6 = 1
+| label7 = [[#2010|2010s]]
+| data7 = 3
+| label8 = [[#2020|2020s]]
+| data8 = 0
+}}
+This is a list of 40 missions (including failed ones) to Venus. It includes Flybys (not gravity assists), Impact probes, orbiters, landers, rovers by decade.
+
+===Mission milestone by country===
+;Legend
+{{legend inline|#9EFF9E|Achieved|outline=silver}}<br/> 
+{{legend inline|#FFC7C7|Failed attempt|outline=silver}}<br/>
+† First to achieve
+
+{| class="wikitable"
+|-
+!Country
+!Flyby
+!Orbit
+!Atmospheric entry
+!Impact 
+!Lander
+!Rover
+|-
+|{{flagicon|USSR}} [[Soviet Union]]
+| {{yes|[[Venera 1|Venera 1, 1961]]}} †
+| {{yes|[[Venera 9|Venera 9, 1975]]}} †
+| {{yes|[[Venera 3|Venera 3, 1966]]}} †
+| {{yes|Venera 3, 1966}} †
+| {{yes|[[Venera 7|Venera 7, 1970]]}} †
+|{{n/a}}
+|-
+|{{Flagicon|USA}} [[United States]]
+| {{yes|[[Mariner 2|Mariner 2, 1962]]}}
+| {{yes|[[Pioneer Venus Orbiter|Pioneer Venus 1, 1978]]}}
+| {{yes|[[Pioneer Venus Multiprobe|Pioneer Venus 2, 1978]]}}
+| {{yes|Pioneer Venus 2, 1978}}
+| {{yes|Pioneer Venus 2, 1978}}
+|{{n/a}}
+|-
+|[[File:European_Space_Agency_logo.svg|23px]] [[ESA]]
+| {{yes|[[Venus Express|Venus Express, 2006]]}}
+| {{yes|Venus Express, 2006}}
+|{{n/a}}
+|{{n/a}}
+|{{n/a}}
+|{{n/a}}
+|-
+|{{flagicon|Japan}} [[Japan]]
+| {{yes|[[Akatsuki (spacecraft)|Akatsuki, 2010]]}}
+| {{yes|Akatsuki, 2015}}
+|{{n/a}}
+|{{n/a}}
+|{{n/a}}
+|{{n/a}}
+|}
+
+===By organization===
+{| class="wikitable sortable"
+!Country
+!Agency<br/>or company
+!Successful
+!Partial failure
+!Failure
+!Operational
+![[Gravity assist]]
+!Total
+|-
+| rowspan="2" |{{flagicon|USSR}} [[Soviet Union|USSR]]
+|[[Energia (corporation)|Energia]]
+| -
+| -
+|11
+| -
+| -
+|11
+|-
+| [[Lavochkin]]
+|14
+|1
+|3
+| -
+| -
+|18
+|-
+|{{flag|USA}}
+|[[NASA]]
+|6
+| -
+|1
+|1
+|4
+|11
+|-
+|[[File:European_Space_Agency_logo.svg|23px]] [[ESA]]
+|[[European Space Agency|ESA]]
+|1
+| -
+| -
+| 1
+|2
+|3
+|-
+| rowspan="2" |{{flag|Japan}}
+|[[JAXA]]
+|1
+| -
+| -
+| -
+| -
+|2
+|-
+|[[UNISEC]]
+| -
+| -
+|1
+| -
+| -
+|1
+|}
+
+==Future missions ==
+
+===Under development===
+
+{| class="wikitable sortable"
+! Name
+! Operator
+! Proposed <br/>launch date 
+! Type
+! Status
+! Reference
+|- 
+| [[Venus Life Finder]]
+| {{flagicon|USA}}{{flagicon|New Zealand}} [[Massachusetts Institute of Technology|MIT]]/[[Rocket Lab]]
+| NET 2027
+| Atmospheric probe 
+| style="background:#ECECEC | under development - waiting rocket readiness
+|
+|-
+| [[Venus Orbiter Mission]]
+| {{flagicon|India}} [[ISRO]]
+| July 19th 2028 <ref>{{Cite web | title=Mission to the Venus, and to the Moon: Configuration and Scientific Objectives | url=https://www.isro.gov.in/UnionCabinetApprovesIndiasMission.html | access-date=2025-08-15 | website=www.isro.gov.in}}</ref>
+| Orbiter/atmospheric probe
+| style="background:#ECECEC" | under development
+|<ref>{{cite web |last=Jones |first=Andrew |url=https://spacenews.com/india-approves-moon-sample-return-venus-orbiter-space-station-module-and-reusable-launcher/ |title=India approves moon sample return, Venus orbiter, space station module and reusable launcher |work=[[SpaceNews]] |date=18 September 2024 |access-date=18 September 2024}}</ref>
+|-
+| [[MBR Explorer]]
+| {{flagicon|UAE}} [[UAESA]]
+| NET 2028
+|Flyby
+|style="background:#ECECEC" | under development 
+|<Ref>{{cite web|first=Elizabeth|last=Howell|url=https://www.space.com/uae-asteroid-mission-details-landing-2034|title=UAE Asteroid Mission details|date=28 May 2023|publisher=Space.com}}</ref><ref>{{cite web|first=Leonard|last=Davis|url=https://www.space.com/uae-asteroid-belt-mission-progress-2028-launch|title=UAE on track to launch bold 7-asteroid mission in 2028|publisher=Space.com|date=4 September 2024}}</ref>
+|-
+| [[DAVINCI]]
+| {{flagicon|USA}} NASA
+| 2030
+| Atmospheric probe
+| style="background:#ECECEC" | under development
+|<ref name="n944">{{cite web |last=Clark |first=Stephen |title=Things are finally looking up for NASA's first missions to Venus in a generation |publisher=Ars Technica |date=2026-10-14 |url=https://arstechnica.com/space/2026/10/nasas-embattled-venus-missions-are-back-on-track-after-cancellation-threat/ |access-date=2026-10-20}}</ref>
+|-
+|[[EnVision (spacecraft)|EnVision]]
+| [[File:European_Space_Agency_logo.svg|23px]] [[ESA]]
+|2032
+|Orbiter
+| style="background:#ECECEC" | under development
+|<ref>{{Cite web |last=Clark |first=Stephen |date=2026-09-10 |title=Europe will go it alone on Venus mission after NASA yanks radar instrument |url=https://arstechnica.com/space/2026/09/europe-will-go-it-alone-on-venus-mission-after-nasa-yanks-radar-instrument/ |access-date=2026-09-16 |website=Ars Technica |language=en |archive-url=https://web.archive.org/web/20260916034353/https://arstechnica.com/space/2026/09/europe-will-go-it-alone-on-venus-mission-after-nasa-yanks-radar-instrument/ |archive-date=16 September 2026 |url-status=live}}</ref>
+|-
+| [[VERITAS (spacecraft)|VERITAS]]
+| {{flagicon|USA}} [[NASA]]
+| 2032
+| Orbiter
+| style="background:#ECECEC" | under development
+|<ref name="n944"/>
+|}
+
+===Proposed missions===
+{| class="wikitable sortable"
+! Name
+! Operator
+! Proposed <br/>launch year 
+! Type
+! Status
+! Reference 
+|-
+| Atmospheric sample return mission
+| {{flagicon|China}} CNSA
+| 2030s
+| Sample return
+| Proposed
+| <ref>{{cite web |title=Could China's Bold Mission Unlock the Secrets of Venusian Clouds and Reveal Life Beyond Earth? |website=IEEE Spectrum |date=2025-05-05 |url=https://spectrum.ieee.org/china-venus-mission |access-date=2026-10-20}}</ref>
+|-
+| [[Venus Explorer for Reduced Vapours in the Environment|VERVE]]
+| {{flagicon|UK}} [[File:ESA logo simple.svg|20px|link=European Space Agency|European Space Agency]] [[European Space Agency|ESA]]
+| 2031
+| CubeSat
+| Proposed
+| <ref>{{cite web |title=Will VERVE Uncover Signs of Life on Venus? |website=IEEE Spectrum |date=2025-07-17 |url=https://spectrum.ieee.org/life-on-venus-verve-mission |access-date=2026-10-20}}</ref>
+|-
+| [[Venera-D]]
+| {{flagicon|Russia}} [[Roscosmos]]
+| 2036
+| Orbiter and lander
+| Proposed
+| <ref>{{cite web |url=https://meduza.io/news/2025/08/22/prezident-ran-soobschil-o-perenose-srokov-rossiyskih-missiy-na-lunu-i-veneru|title=Президент РАН сообщил о переносе сроков российских миссий на Луну и Венеру|website=Meduza}}</ref>
+|-
+| [[Venus Volcano Imaging and Climate Explorer|VOICE]]
+| {{flagicon|China}} CNSA
+| 2026
+| Orbiter
+| Not selected
+|<ref>{{cite web |url=https://www.space.com/china-venus-mission-details |title=Andrew Jones published (July 14, 2022). "China's proposed Venus mission would investigate the planet's atmosphere and geology |work=[[Space.com]] |date=14 July 2022 |access-date=10 March 2023}}</ref><ref>{{cite web |last1=Jones |first1=Andrew |title=Venus atmosphere sample return noted in China’s long-term space science roadmap |url=https://spacenews.com/venus-atmosphere-sample-return-noted-in-chinas-long-term-space-science-roadmap/ |website=SpaceNews |access-date=31 October 2024 |date=22 October 2024}}</ref>
+|-
+| [[AREE]]
+| {{Flagicon|USA}} NASA
+| 2020
+| Wind-powered surface rover
+| Concept study
+|<ref name="NASA-20200221">{{cite news |last1=Segal |first1=Matthew |last2=Skelly |first2=Claire A. |title=NASA Wants Your Help Designing a Venus Rover Concept |url=https://www.jpl.nasa.gov/news/news.php?feature=7604 |date=21 February 2020 |work=[[NASA]] |access-date=22 February 2020 }}</ref>
+|-
+| [[CubeSat UV Experiment|CUVE]]
+| {{Flagicon|USA}} [[NASA]]
+| 2017
+| Orbiter
+| Not selected
+|<ref name='PhysOrg Keesey'>[https://phys.org/news/2017-08-nasa-cubesat-mission-venusian-mystery.html NASA studies CubeSat mission to solve Venusian mystery]. Lori Keesey. Published by PhysOrg. August 15, 2017.</ref>
+|-
+| [[European Venus Explorer|EVE]]
+| [[File:ESA logo simple.svg|20px|link=European Space Agency|European Space Agency]] [[European Space Agency|ESA]]
+| 2005
+| Orbiter/Lander/Balloon
+| Not selected
+|<ref>{{Cite journal|last1=Chassefière|first1=E.|last2=Korablev|first2=O.|last3=Imamura|first3=T.|last4=Baines|first4=K. H.|last5=Wilson|first5=C. F.|last6=Titov|first6=D. V.|last7=Aplin|first7=K. L.|last8=Balint|first8=T.|last9=Blamont|first9=J. E.|date=2009-03-01|title=European Venus Explorer (EVE): an in-situ mission to Venus|journal=Experimental Astronomy|language=en|volume=23|issue=3|pages=741–760|doi=10.1007/s10686-008-9093-x|issn=0922-6435|bibcode=2009ExA....23..741C|doi-access=free|hdl=11577/3545593|hdl-access=free}}</ref>
+|-
+| [[High Altitude Venus Operational Concept|HAVOC]]
+| {{Flagicon|USA}} NASA
+| 2015
+| Crewed aircraft
+| Concept study
+|<ref name="ArneyJones2015">{{cite conference |url=https://ntrs.nasa.gov/search.jsp?R=20160006329 |title=HAVOC: High Altitude Venus Operational Concept - An Exploration Strategy for Venus |conference=SPACE 2015: AIAA Space and Astronautics Forum and Exposition. 31 August-2 September 2015. Pasadena, California. |first1=Dale |last1=Arney |first2=Chris |last2=Jones |date=2015}}</ref>
+|-
+| [[Hyperspectral Observer for Venus Reconnaissance|HOVER]]
+| {{Flagicon|USA}} NASA
+| 2019
+| Orbiter
+| Concept study
+|<ref name='HOVER EPSC 2019'>[https://meetingorganizer.copernicus.org/EPSC-DPS2019/EPSC-DPS2019-340-2.pdf Hyperspectral Observer for Venus Reconnaissance (HOVER)]. Larry W. Esposito, and the HOVER Team. EPSC Abstracts Vol. 13, EPSC-DPS2019-340-2, 2019.</ref>
+|-
+| [[Venus Atmospheric Maneuverable Platform|VAMP]]
+| {{Flagicon|USA}} NASA
+| 2012
+| Inflatable semi-buoyant aircraft
+| Not selected
+|<ref name='Specs 2015'>[http://www.northropgrumman.com/Capabilities/VAMP/Documents/Key_Vehicle_Parameters.pdf VAMP' Key Vehicle Parameters] – Northrop Grumman</ref>
+|-
+| [[Venus_In_situ_Composition_Investigations|VICI]]
+| {{Flagicon|USA}} NASA
+| 2027
+| Lander
+| Not selected
+|<ref name='VICI 2017'>[http://meetingorganizer.copernicus.org/EPSC2017/EPSC2017-346.pdf VICI: Venus In situ Composition Investigations]. (PDF) L. Glaze, J. Garvin, N. Johnson, G. Arney, D. Atkinson, S. Atreya, A. Beck, B. Bezard, J. Blacksberg, B. Campbell, S. Clegg, D. Crisp, D. Dyar, F. Forget, M. Gilmore, D. Grinspoon, Juliane Gross, S. Guzewich, N. Izenberg, J. Johnson, W. Kiefer, D. Lawrence, S. Lebonnois, R. Lorenz, P. Mahaffy, S. Maurice, M. McCanta, A. Parsons, A. Pavlov, S. Sharma, M. Trainer, C. Webster, R. Wiens, K. Zahnle, M. Zolotov. EPSC Abstracts, Vol. 11, EPSC2017-346, 2017. European Planetary Science Congress 2017.</ref><ref name="spacenews-20200925">{{Cite web|date=2020-09-25|title=NASA delays Dragonfly launch by a year|url=https://spacenews.com/nasa-delays-dragonfly-launch-by-a-year/|access-date=2021-03-16|website=SpaceNews|language=en-US}}</ref>
+|-
+| [[Venus In Situ Atmospheric and Geochemical Explorer|VISAGE]]
+| {{Flagicon|USA}} NASA
+| 2027
+| Lander
+| Not selected
+|<ref name='VISAGE 2017'>[https://www.hou.usra.edu/meetings/lpsc2017/pdf/2444.pdf Venus In Situ Atmospheric and Geochemical Explorer (VISAGE): A Proposed New Frontiers Mission]. (PDF) Esposito, L. W. ''Lunar and Planetary Science'' XLVIII (2017)</ref><ref name='VISAGE EPSC2017'>[http://meetingorganizer.copernicus.org/EPSC2017/EPSC2017-275-1.pdf The New Frontiers Venus In Situ Atmospheric and Geochemical Explorer (VISAGE) Mission Proposal]. (PDF) L.W. Esposito, D.H. Atkinson, K.H. Baines, A. Allwood, F. Altieri, S. Atreya, M. Bullock, A. Colaprete, M. Darrach, J. Day, M. Dyar, B. Ehlmann, K. Farley, J. Filiberto, D. Grinspoon, J. Head, J. Helbert, S. Madzunkov, G. Piccioni, W. Possel, M. Ravine, A. Treiman, Y. Yung, K. Zahnle. EPSC Abstracts. Vol. 11, EPSC2017-275-1, 2017. European Planetary Science Congress 2017.</ref><ref name="spacenews-20200925"/>
+|-
+| [[Venus In Situ Explorer|VISE]]
+| {{Flagicon|USA}} NASA
+| 2003
+| Lander
+| Not selected
+|<ref>{{Cite book|url=https://archive.org/details/MissionConceptVenusinsituExplorer|title=Mission Concept: Venus in situ Explorer (VISE)|last=LARRY W ESPOSITO|language=en}}</ref>
+|-
+| [[Venus Multiprobe Mission|VMPM]]
+| {{Flagicon|USA}} NASA
+| 1994
+| Atmospheric probes
+| Concept study
+|<ref>[https://ntrs.nasa.gov/search.jsp?R=20020038535 Venus Multiprobe Mission]</ref>
+|-
+| [[Venus Origins Explorer|VOX]]
+| {{Flagicon|USA}} NASA
+| 2017
+| Orbiter
+| Not selected
+|<ref name="VOX proposed">{{cite conference |title=Venus Origins Explorer (VOX), a Proposed New Frontier Mission |url=https://www.hou.usra.edu/meetings/vexag2017/pdf/8031.pdf |conference=The Venus Exploration Analysis Group |conference-url=https://www.lpi.usra.edu/vexag/ |editor-last=Smrekar |editor-first=Suzanne |editor2-last=Dyar |editor2-first=M. D.  |display-editors=etal}}</ref><ref name="spacenews-20200925"/>
+|-
+| [[Zephyr (rover)|Zephyr]]
+| {{Flagicon|USA}} NASA
+| 2016
+| Sail-driven surface rover
+| Feasibility study
+|<ref name='Zephyr 2015 Report'>[https://ntrs.nasa.gov/archive/nasa/casi.ntrs.nasa.gov/20150000879.pdf Zephyr: A Landsailing Rover For Venus]. (PDF) Geoffrey A. Landis, Steven R. Oleson, David Grantier, and the COMPASS team. NASA John Glenn Research Center. 65th International Astronautical Congress, Toronto, Canada. February 24, 2015.  Report: IAC-14,A3,P,31x26111</ref>
+|}
+
+==See also==
+* [[Timeline of Solar System exploration]]
+** [[List of missions to the Moon]]
+** [[List of missions to Mars]]
+** [[List of missions to minor planets]]
+** [[List of missions to the outer planets]]
+** [[List of missions to comets]]
+
+==References==
+{{Reflist|30em}}
+
+==External links==
+*{{cite web|url=https://ssed.gsfc.nasa.gov/davinci|title=Official DAVINCI mission website|accessdate=2023-01-11}}
+*{{cite magazine|magazine=Popular Science|author=Bonnier Corporation|title=Is There Life on Venus?|url=https://books.google.com/books?id=iDdUVbjhXTsC&pg=PA49|year=2003|publisher=Bonnier Corporation|page=49}}
+
+{{Spacecraft by destination}}
+{{Venus spacecraft}} 
+{{Venus}}
+
+[[Category:Missions to Venus|*]]
+[[Category:Missions to the planets|Venus]]
+[[Category:Lists of space missions|Venus]]
+[[Category:Venus landing|*]]
