@@ -595,6 +595,19 @@ code {
 /* Noms alternatifs du catalogue, sous le nom principal (charges utiles). */
 .data-table td.name .alias { display: block; font-size: 11px; color: var(--dim); }
 
+/* Charges utiles : le tableau n'a pas d'ascenseur propre, c'est la page qui défile. */
+.table-wrap.flat { max-height: none; overflow-y: visible; }
+
+/* Pays du propriétaire, sous son nom. */
+.data-table td .country { display: block; font-size: 11px; color: var(--dimmer); }
+
+/* Statut au-dessus, fin d'activité dessous (charges utiles). */
+.data-table td.se .se-status { margin-bottom: 4px; }
+
+/* Fin d'activité estimée ou conçue : gris ; charge perdue : rouge. */
+.data-table .end.end-g { color: #8b8b93; }
+.data-table .end.end-x { color: var(--ko); }
+
 .data-table td.key { color: var(--fg); }
 
 .data-table td.muted { color: var(--dim); }

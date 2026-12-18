@@ -12,7 +12,10 @@ from .constants import (
     ORBIT_ORDER,
     UNKNOWN_CODES,
 )
+from .constants import REPO_ROOT
 from .gcat import Translator, parse_date, read_gcat_tsv
+
+OWNER_COUNTRY_FILE = REPO_ROOT / "data" / "lookups" / "proprietaires.tsv"
 
 
 # --------------------------------------------------------------------------- #
@@ -134,6 +137,27 @@ def alias_names(name: str, *candidates: str) -> list[str]:
         seen.add(value.lower())
         aliases.append(value)
     return aliases
+
+
+def read_owner_countries(path: Path = OWNER_COUNTRY_FILE) -> dict[str, str]:
+    """Pays de rattachement de chaque propriétaire, lu dans `proprietaires.tsv`.
+
+    Clé : code `Owner` du GCAT ; valeur : code pays, au même format que
+    `pays.tsv`. Les lignes commençant par `#` sont des commentaires. Fichier
+    absent : aucun rattachement, et chaque charge garde le champ `State` de son
+    propre catalogue.
+    """
+    if not path.exists():
+        return {}
+    owners: dict[str, str] = {}
+    with path.open(encoding="utf-8", newline="") as handle:
+        lines = [line for line in handle if line.strip() and not line.startswith("#")]
+    for line in lines[1:]:  # ligne d'en-tête : code, pays, source
+        code, _, rest = line.rstrip("\r\n").partition("\t")
+        country = rest.split("\t")[0].strip()
+        if code.strip() and country:
+            owners[code.strip()] = country
+    return owners
 
 
 def read_psatcat_names(data_dir: Path) -> dict[str, str]:
@@ -269,6 +293,7 @@ def read_payloads(data_dir: Path, translator: Translator | None = None) -> list[
     """
     payloads: dict[tuple[str, str], dict] = {}
     usual_names = read_psatcat_names(data_dir)
+    owner_countries = read_owner_countries()
 
     for filename, failed in (("satcat.tsv", False), ("ftocat.tsv", True)):
         path = data_dir / filename
@@ -280,7 +305,7 @@ def read_payloads(data_dir: Path, translator: Translator | None = None) -> list[
             name: table.col(name)
             for name in (
                 "JCAT", "Launch_Tag", "Name", "PLName", "Type", "Mass",
-                "OpOrbit", "Owner", "LDate", "Status", "DDate",
+                "OpOrbit", "Owner", "State", "LDate", "Status", "DDate",
             )
         }
         if idx["Type"] < 0 or idx["Launch_Tag"] < 0:
@@ -309,6 +334,10 @@ def read_payloads(data_dir: Path, translator: Translator | None = None) -> list[
             override = orbital_mass_override(name)
             mass_corrected = override["orbital_mass"] if override else mass_gcat
 
+            # Pays : celui du propriétaire (proprietaires.tsv), à défaut le
+            # champ State de la charge elle-même.
+            country_code = owner_countries.get(owner_code) or table.cell(row, idx["State"]).strip()
+
             status_code = table.cell(row, idx["Status"]).strip()
             end_date = " ".join(table.cell(row, idx["DDate"]).split())
             if end_date in UNKNOWN_CODES:
@@ -325,6 +354,10 @@ def read_payloads(data_dir: Path, translator: Translator | None = None) -> list[
                 "orbit": orbit_label(orbit_code),
                 "orbit_code": orbit_code,
                 "owner": translator.org(owner_code) if translator else owner_code,
+                "country_code": country_code,
+                "country": (
+                    translator.pays_label(country_code) if translator else country_code
+                ) if country_code not in UNKNOWN_CODES else "",
                 "failed": failed,
                 "status": PAYLOAD_FAILED if failed else payload_status(status_code),
                 "status_code": status_code,

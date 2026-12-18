@@ -121,6 +121,10 @@ def main() -> int:
     payloads = read_payloads(data_dir, translator)
     attach_payloads(launches, payloads)
     end_counts = attach_end_of_activity(payloads, data_dir)
+    print(
+        f"pays des charges utiles : {sum(1 for item in payloads if item['country'])} "
+        f"sur {len(payloads)} (proprietaires.tsv, à défaut le champ State)"
+    )
     # Classement exploration : points par nation sur les missions lunaires et
     # héliocentriques de deepcat.tsv (voir sitebuild/exploration.py). Calculé ici
     # pour que chaque charge utile reçoive ses points avant les pages.
@@ -470,6 +474,7 @@ def main() -> int:
                     "o": item["orbit"],
                     "r": item["orbit_code"],
                     "ow": item["owner"],
+                    **({"pa": item["country"]} if item["country"] else {}),
                     "f": 1 if item["failed"] else 0,
                     "sc": item["status_code"],
                     "cr": 1 if item["crewed"] else 0,
