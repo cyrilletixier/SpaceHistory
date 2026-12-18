@@ -24,10 +24,12 @@ par olympiade).
 
 Hypothèses et limites (à relire, elles ne figurent pas dans le tableur) :
 
-- **Destinations** : GCAT ne distingue pas les planètes dans `deepcat.tsv`. Seules
-  deux cibles sont donc reconnues : `Luna` → Lune, `HCO` (orbite héliocentrique)
-  → Soleil. Une sonde martienne ou vénusienne tombe donc dans « Soleil » : c'est
-  une approximation, signalée dans le journal du build.
+- **Destinations** : `deepcat.tsv` ne distingue pas les planètes (`HCO` vaut pour
+  Vénus, Mars ou Jupiter). La cible réelle vient donc de `data/lookups/destinations.tsv`,
+  qui reprend les listes Wikipédia de missions (copies dans `data/destinations/`),
+  nom par nom (colonne `Name`). Une charge absente de cette table garde la cible
+  du GCAT : `Luna` → Lune, `HCO` → Soleil. Le journal du build compte les charges
+  sans destination précise.
 - **Activité** : une seule règle par mission. Première année à destination : `O`
   (une année en orbite). Années suivantes : `Oc` (continuation). Le lancement
   compte `St` en Terre. Pas d'atterrissage, de survol ni de retour : `deepcat.tsv`
@@ -47,13 +49,26 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from .gcat import Translator, parse_date, read_gcat_tsv
+from .constants import REPO_ROOT
 from .periods import periods_of
 
-# Référentiel du tableur (onglet `regles`) : Δv en m/s, UA, puits gravitationnel.
+# Référentiel du tableur (onglet `regles`, Localité) : Δv en m/s, UA, puits gravitationnel.
 LOCALITY = {
     "Terre": {"dv": 7000, "ua": 0.0, "well": 0.5, "earth": True},
     "Lune": {"dv": 10260, "ua": 0.0, "well": 0.3},
     "Soleil": {"dv": 10210, "ua": 1.0, "well": 0.5},
+    "Mercure": {"dv": 18860, "ua": 1.39, "well": 0.3},
+    "Vénus": {"dv": 10850, "ua": 1.72, "well": 1.0},
+    "Mars": {"dv": 11270, "ua": 3.04, "well": 0.33},
+    "Phobos": {"dv": 11370, "ua": 3.04, "well": 0.0},
+    "Astéroïde": {"dv": 11000, "ua": 4.0, "well": 0.0},
+    "Cérès": {"dv": 12000, "ua": 4.0, "well": 0.2},
+    "Comète": {"dv": 11000, "ua": 4.0, "well": 0.0},
+    "Jupiter": {"dv": 13570, "ua": 10.4, "well": 2.5},
+    "Saturne": {"dv": 14710, "ua": 19.08, "well": 2.0},
+    "Uranus": {"dv": 15490, "ua": 38.36, "well": 1.5},
+    "Neptune": {"dv": 15600, "ua": 72.14, "well": 1.5},
+    "Pluton": {"dv": 16000, "ua": 78.88, "well": 0.5},
 }
 
 # Activités retenues (onglet `regles`, colonnes Code / Coef / bonus date).
@@ -64,8 +79,31 @@ ACTIVITY = {
     "Oc": {"coef": 0.3, "bonus": 0},
 }
 
-# Destination GCAT → localité du tableur.
+# Destination GCAT → localité du tableur, quand la table des destinations ne
+# précise pas la cible (voir `load_destinations`).
 DESTINATION = {"Luna": "Lune", "HCO": "Soleil"}
+
+DESTINATIONS_FILE = REPO_ROOT / "data" / "lookups" / "destinations.tsv"
+
+
+def load_destinations() -> dict[str, str]:
+    """Cible réelle par nom GCAT (`Name`), lue dans `data/lookups/destinations.tsv`.
+
+    Les lignes commençant par `#` sont des commentaires. Une localité absente de
+    `LOCALITY` est ignorée et signalée par le journal, pas inventée.
+    """
+    path = DESTINATIONS_FILE
+    if not path.exists():
+        return {}
+    targets: dict[str, str] = {}
+    with path.open(encoding="utf-8", newline="") as handle:
+        lines = [line for line in handle if line.strip() and not line.startswith("#")]
+    for line in lines[1:]:  # ligne d'en-tête : Name, Localite, Source
+        name, _, rest = line.rstrip("\r\n").partition("\t")
+        locality = rest.split("\t")[0].strip()
+        if locality in LOCALITY and name.strip():
+            targets[name.strip()] = locality
+    return targets
 
 # Coefficient de réussite (onglet `regles`, colonne Success).
 SUCCESS_LOST = 0.8
@@ -122,6 +160,8 @@ def read_missions(data_dir: Path, translator: Translator) -> tuple[list[dict], C
     c_name, c_ldate, c_ddate = col("Name"), col("LDate"), col("DDate")
     c_dest, c_state, c_status = col("Dest"), col("State"), col("Status")
     c_mass, c_dry = col("Mass"), col("DryMass")
+    c_satcat = col("Satcat")
+    precise = load_destinations()
 
     # Fin des données : 31 décembre de l'année du dernier lancement du catalogue,
     # utilisée quand une charge utile n'a pas de date de fin.
@@ -136,7 +176,10 @@ def read_missions(data_dir: Path, translator: Translator) -> tuple[list[dict], C
         cell = dataset.cell
         if not cell(row, c_type).strip().startswith("P"):
             continue
-        target = DESTINATION.get(cell(row, c_dest).strip())
+        name = cell(row, c_name).strip() or cell(row, c_piece).strip()
+        target = precise.get(cell(row, c_name).strip())
+        if target is None:
+            target = DESTINATION.get(cell(row, c_dest).strip())
         if target is None:
             skipped["destination non reconnue"] += 1
             continue
@@ -151,10 +194,12 @@ def read_missions(data_dir: Path, translator: Translator) -> tuple[list[dict], C
         state = cell(row, c_state).strip()
         missions.append({
             "piece": cell(row, c_piece).strip(),
-            "name": cell(row, c_name).strip() or cell(row, c_piece).strip(),
+            "name": name,
+            "satcat": cell(row, c_satcat).strip(),
             "state": state,
             "country": translator.pays_label(state) or state,
             "target": target,
+            "target_precise": cell(row, c_name).strip() in precise,
             "start": start,
             "end": end,
             "mass_factor": mass_factor,
@@ -194,12 +239,24 @@ def mission_entries(mission: dict) -> list[dict]:
 
 
 def build_exploration(data_dir: Path, translator: Translator) -> tuple[dict, Counter]:
-    """Points par pays et par année, et les exclusions du journal."""
+    """Points par pays et par année, points par charge utile, et les exclusions du journal."""
     missions, skipped = read_missions(data_dir, translator)
     nations: dict[str, dict] = {}
     yearly_rows: list[dict] = []
+    # Points par charge utile, clé = numéro SATCAT (la page `cu-S<numéro>`) :
+    # une mission deepcat ne porte que ce lien, pas le code JCAT du satcat.
+    by_satcat: dict[str, dict] = {}
     for mission in missions:
         entries = mission_entries(mission)
+        if mission["satcat"]:
+            payload = by_satcat.setdefault(mission["satcat"], {
+                "points": 0.0, "years": defaultdict(float), "target": mission["target"],
+                "target_precise": mission["target_precise"], "entries": [],
+            })
+            for entry in entries:
+                payload["points"] += entry["points"]
+                payload["years"][entry["year"]] += entry["points"]
+                payload["entries"].append(entry)
         nation = nations.setdefault(mission["state"], {
             "code": mission["state"],
             "name": mission["country"],
@@ -217,7 +274,15 @@ def build_exploration(data_dir: Path, translator: Translator) -> tuple[dict, Cou
                 "points": entry["points"],
                 "mission": mission["name"],
             })
-    return {"nations": nations, "yearly": yearly_rows, "missions": len(missions)}, skipped
+    precise = sum(1 for m in missions if m["target_precise"])
+    return {
+        "nations": nations,
+        "yearly": yearly_rows,
+        "missions": len(missions),
+        "by_satcat": by_satcat,
+        "precise_targets": precise,
+        "gcat_targets": len(missions) - precise,
+    }, skipped
 
 
 # Carte d'accueil de la page Classements (voir templates/rankings_index.html).
@@ -256,6 +321,31 @@ def ranking_rows(
     return rows
 
 
+def attach_exploration(payloads: list[dict], by_satcat: dict[str, dict]) -> int:
+    """Ajoute à chaque charge utile ses points d'exploration (`exploration`, ou None).
+
+    Le lien est le numéro SATCAT : `S00938` (JCAT de satcat.tsv) ↔ `00938`
+    (deepcat.tsv). Les codes `F…` de ftocat.tsv ne sont pas comparables (numérotation
+    propre, qui recouperait d'autres objets) : une charge perdue n'a donc pas de
+    points ici. Une charge sans mission d'exploration n'a pas de champ.
+    Retourne leur nombre.
+    """
+    count = 0
+    for payload in payloads:
+        jcat = payload.get("jcat") or ""
+        found = by_satcat.get(jcat[1:]) if jcat.startswith("S") else None
+        payload["exploration"] = None
+        if found and found["points"] > 0:
+            payload["exploration"] = {
+                "points": found["points"],
+                "target": found["target"],
+                "target_precise": found["target_precise"],
+                "years": sorted(found["years"].items()),
+            }
+            count += 1
+    return count
+
+
 def build_exploration_rankings(data_dir: Path, translator: Translator) -> tuple[dict, Counter]:
     """Classement global et par olympiade, prêts pour le gabarit."""
     model, skipped = build_exploration(data_dir, translator)
@@ -278,4 +368,7 @@ def build_exploration_rankings(data_dir: Path, translator: Translator) -> tuple[
         "olympiads": olympiads,
         "missions": model["missions"],
         "nations": len(model["nations"]),
+        "by_satcat": model["by_satcat"],
+        "precise_targets": model["precise_targets"],
+        "gcat_targets": model["gcat_targets"],
     }, skipped

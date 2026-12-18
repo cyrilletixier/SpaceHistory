@@ -1,0 +1,1281 @@
+{{Short description|None}}
+{{use British English|date=November 2020}}
+{{use dmy dates|date=November 2020}}
+{{Spaceflight sidebar}}
+
+This is a list of spacecraft missions (including unsuccessful ones) to the planet [[Mars]], such as orbiters, landers, and rovers. Mission time is often measured in [[Mars sol]]s, solar days on Mars.
+
+==Missions==
+<!--"chrono" is not a reliable source for Soviet missions as it is based on the CIA/NASA's contemporary assessment of missions and not on the details which have since been released. Names such as "Marsnik" and "Sputnik" (for any number above 3) were made up by the Western sources to identify spacecraft whose names the Soviet government did not confirm for many years.-->
+;Mission Type Legend: {{legend|#eaecf0|Mission to Mars}}{{legend|#cccccc|Gravity assist, destination elsewhere}}
+{{Table TOC|1960|1970|1980|1990|2000|2010|2020}}
+{{sticky header}}
+{| class="wikitable sticky-header"
+|-
+! colspan="2" | Mission
+! Launch date
+! Operator
+! Carrier rocket<ref name="rusweb">{{Cite web|title=Russia's unmanned missions to Mars|url=http://www.russianspaceweb.com/spacecraft_planetary_mars.html|access-date=2021-02-12|website=www.russianspaceweb.com}}</ref>
+! Spacecraft
+! Mission type<ref name="chrono">[http://nssdc.gsfc.nasa.gov/planetary/chronology_mars.html Chronology of Mars Exploration]. NASA. Retrieved on 1 December 2011.</ref>
+! Outcome
+|- id="1960"
+| rowspan="2" | 1
+| rowspan="2" | [[Mars 1M No.1|1M No.1]] <!--see note at top of section-->
+| {{dts|10 October 1960}}
+| {{flagicon|USSR}} [[OKB-1]]
+| [[Molniya (rocket)|Molniya]]
+| 1M No.1
+| Flyby
+| {{no|Launch failure}}
+|- 
+| colspan="6" | <small>Failed to achieve Earth orbit.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 2
+| rowspan="2" | [[Mars 1M No.2|1M No.2]] <!--see note at top of section-->
+| {{dts|14 October 1960}}
+| {{flagicon|USSR}} [[OKB-1]]
+| [[Molniya (rocket)|Molniya]]
+| 1M No.2
+| Flyby
+| {{failure|Launch failure}}
+|- 
+| colspan="6" | <small>Failed to achieve Earth orbit.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 3
+| rowspan="2" | [[Mars 2MV-4 No.1|2MV-4 No.1]] <!--see note at top of section-->
+| {{dts|24 October 1962}}
+| {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| [[Molniya (rocket)|Molniya]]
+| 2MV-4 No.1
+| Flyby
+| {{failure|Launch failure}}
+|- 
+| colspan="6" | <small>Booster stage ("Block L") disintegrated in [[Low Earth orbit|LEO]].{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 4
+| rowspan="2" | [[Mars 1]] <!--see note at top of section-->
+| {{dts|1 November 1962}}
+| {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| [[Molniya (rocket)|Molniya]]
+| 2MV-4 No.2
+| Flyby
+| {{no2|Spacecraft failure}}
+|- 
+| colspan="6" | <small>Communications lost '''before first flyby'''.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 5
+| rowspan="2" | [[Mars 2MV-3 No.1|2MV-3 No.1]]
+| {{dts|4 November 1962}}
+| {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| [[Molniya (rocket)|Molniya]]
+| 2MV-3 No.1
+| Lander
+| {{failure|Launch failure}}
+|- 
+| colspan="6" | <small>Never left [[Low Earth orbit]].{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 6
+| rowspan="2" | [[Mariner 3]]
+| {{dts|5 November 1964}}
+| {{flagicon|USA}} [[NASA]]
+| [[Atlas-Agena|Atlas LV-3 Agena-D]]
+| Mariner 3
+| Flyby
+| {{failure|Launch failure}}
+|- 
+| colspan="6" | <small>[[Payload fairing]] failed to separate.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 7
+| rowspan="2" | [[Mariner 4]]
+| {{dts|28 November 1964}}
+| {{flagicon|USA}} [[NASA]]
+| [[Atlas-Agena|Atlas LV-3 Agena-D]]
+| Mariner 4
+| Flyby
+| {{Success}}
+|- 
+| colspan="6" | <small>'''First successful flyby''' of Mars on 15 July 1965.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 8
+| rowspan="2" | [[Zond 2]]
+| {{dts|30 November 1964}}
+| {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| [[Molniya (rocket)|Molniya]]
+| 3MV-4A No.2
+| Flyby
+| {{no2|Spacecraft failure}}
+|- 
+| colspan="6" | <small>Communications lost before flyby.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 9
+| rowspan="2" | [[Mariner 6 and 7|Mariner 6]]
+| {{dts|25 February 1969}}
+| {{flagicon|USA}} [[NASA]]
+| [[Atlas-Centaur|{{nowrap|Atlas SLV-3C}} Centaur-D]]
+| Mariner 6
+| Flyby
+| {{Success}}
+|- 
+| colspan="6" | <small>Part of a dual mission to Mars along with Mariner 7.<ref name="mariner6">{{cite web | url= https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-014A | title= Mariner 6 | website= nssdc.gsfc.nasa.gov | publisher= [[NASA]] | access-date= 28 December 2011 | archive-date= July 14, 2019 | archive-url= https://web.archive.org/web/20190714112749/https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-014A | url-status= dead
+}}</ref></small>
+|-
+| rowspan="2" | 10
+| rowspan="2" | [[Mars 2M No.521|2M No.521]]
+| {{dts|27 March 1969}}
+| {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| [[Proton-K]] / [[Blok D|D]]
+| 1969A<ref name="researchgate chronology">{{Cite journal|url=https://www.researchgate.net/publication/328715311|title=Chronology of Mars Missions |website=ResearchGate|language=en|doi=10.13140/rg.2.2.29797.65768 |url-status=dead |archive-url=https://web.archive.org/web/20181210015825/https://www.researchgate.net/publication/328715311_Chronology_of_Mars_Missions
+|archive-date=10 December 2018}}</ref>
+| Orbiter
+| {{failure|Launch failure}}
+|- 
+| colspan="6" | <small>Failed to achieve Earth orbit.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 11
+| rowspan="2" | [[Mariner 6 and 7|Mariner 7]]
+| {{dts|27 March 1969}}
+| {{flagicon|USA}} [[NASA]]
+| [[Atlas-Centaur|Atlas SLV-3C Centaur-D]]
+| Mariner 7
+| Flyby
+| {{Success}}
+|- 
+| colspan="6" | <small>Part of a dual mission to Mars along with Mariner 6. Closest approach to Mars was five days after Mariner 6.<ref name="mariner7">{{cite web | url= https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-030A | title= Mariner 7 | website= nssdc.gsfc.nasa.gov | publisher= [[NASA]] | access-date= 28 December 2011 | archive-date= February 27, 2017 | archive-url= https://web.archive.org/web/20170227065600/http://nssdc.gsfc.nasa.gov/nmc/spacecraftDisplay.do?id=1969-030A | url-status= dead
+}}</ref></small>
+|-
+| rowspan="2" | 12
+| rowspan="2" | [[Mars 2M No.522|2M No.522]]
+| {{dts|2 April 1969}}
+| {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| [[Proton-K]] / [[Blok D|D]]
+| 1969B<ref name="researchgate chronology"/>
+| Orbiter
+| {{failure|Launch failure}}
+|- 
+| colspan="6" | <small>Failed to achieve Earth orbit.{{citation needed|date=March 2026}}</small>
+|- id="1970"
+| rowspan="2" | 13
+| rowspan="2" | [[Mariner 8]]
+| {{dts|9 May 1971}}
+| {{flagicon|USA}} [[NASA]]
+| [[Atlas-Centaur|Atlas SLV-3C Centaur-D]]
+| Mariner 8
+| Orbiter
+| {{failure|Launch failure}}
+|-
+| colspan="6" | <small>Failed to achieve Earth orbit.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 14
+| rowspan="2" | [[Kosmos 419]]
+| {{dts|10 May 1971}}
+| {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| [[Proton-K]] / [[Blok D|D]]
+| 3MS No.170
+| Orbiter
+| {{failure|Launch failure}}
+|- 
+| colspan="6" | <small>Never left [[Low Earth orbit]]; booster stage burn timer set incorrectly.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="4" | 15
+| rowspan="4" | [[Mars 2]]
+| rowspan="3" | {{dts|19 May 1971}}
+| rowspan="3" | {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| rowspan="3" | [[Proton-K]] / [[Blok D|D]]
+| 4M No.171
+| Orbiter
+| {{Success}}
+|-
+| SA 4M No.171
+| Lander
+| {{no2|Spacecraft failure}}
+|-
+| [[PrOP-M]]
+| Rover
+| {{failure|Precluded}}
+|- 
+| colspan="6" | <small>On November 27, the Mars 2 Orbiter became in short sequence the second spacecraft to orbit another planet.<ref name="Smith 2017">{{cite web | last=Smith | first=Kiona N. | title=The Mariner 9 Spacecraft And The Race To Orbit Mars | website=Forbes | date=2017-05-30 | url=https://www.forbes.com/sites/kionasmith/2017/05/30/the-mariner-9-spacecraft-and-the-race-to-mars/ | access-date=2022-02-16}}</ref> The lander became the '''first human-made object to impact Mars.''' Deployed from Mars 2, failed to land during attempt on 27 November 1971.<ref name="NSSDC_Mars-2">{{Cite web |title=NASA Space Science Data Coordinated Archive Status - NASA |url=https://www.nasa.gov/nssdc/ |access-date=2026-03-08 |language=en-US}}</ref> Operated for 362 orbits<ref name="coord">{{cite web|url=http://www.planetary.org/explore/space-topics/space-missions/missions-to-mars.html#mars2 |title=Missions to Mars |publisher=The Planetary Society}}</ref> PrOP-M was the '''first rover launched to Mars.''' Lost when the Mars 2 lander crashed into the surface of Mars.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="4" | 16
+| rowspan="4" | [[Mars 3]]
+| rowspan="3" | {{dts|28 May 1971}}
+| rowspan="3" | {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| rowspan="3" | [[Proton-K]] / [[Blok D|D]]
+| 4M No.172
+| Orbiter
+| {{Success}}
+|-
+| SA 4M No.172
+| Lander
+| {{Partial|Partial failure}}<ref>{{cite news |url=https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-049F|title=Mars 3 Lander|quote=Mars 3 was the first spacecraft to make a successful soft landing on Mars.|work=[[NASA]]}}</ref><ref>{{cite news |url=https://www.planetary.org/articles/tpr_1990_4_anderson|title=The First Rover on Mars - The Soviets Did It in 1971|quote=The Mars 2 and 3 rover, which landed on Mars in 1971.|work=[[Planetary Society]]}}</ref>
+|-
+| [[PrOP-M]]
+| Rover
+| {{failure|Precluded}}
+|- 
+| colspan="6" | <small>On December 2, it became in short sequence the third spacecraft to orbit another planet.<ref name="Smith 2017"/> Operated for 20 orbits.<ref name="Perminov1">{{cite book|last=Perminov|first=V.G.|title=The Difficult Road to Mars - A Brief History of Mars Exploration in the Soviet Union|date=July 1999|publisher=NASA Headquarters History Division|isbn=0-16-058859-6|pages=[https://archive.org/details/difficultroadtom00perm/page/34 34–60]|url=https://archive.org/details/difficultroadtom00perm/page/34}}</ref><ref name="NASA-20130411">{{cite web |last=Webster |first=Guy |title=NASA Mars Orbiter Images May Show 1971 Soviet Lander |url=http://www.nasa.gov/mission_pages/MRO/news/mro2013411.html|date=11 April 2013 |work=[[NASA]] |access-date=12 April 2013 }}</ref> Mars 3 Lander was the '''first lander to make a soft landing on Mars''' on 2 December 1971. First partial image (70 lines) transmitted showing "gray background with no details".<ref name="Perminov1" /> Contact lost 20 seconds after transmission started, 110 seconds after landing.<ref name=":1">{{Cite web|title=Mars 3 Spacecraft and Subsystems, NSSDCA cat|url=https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-049F|access-date=February 11, 2021}}</ref><ref name="NSSDC_Mars-3:">NASA Space Science Data Center, [https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-049F Mars 3 Lander]. Retrieved 11 Feb. 2021.</ref> PrOP-M was the '''first rover to make a soft landing on another planet.''' 4.5&nbsp;kg (9.9&nbsp;lb) rover connected to the Mars 3 lander by a tether. Deployment status unknown due to loss of communications with the Mars 3 lander.<ref name=":1" /></small>
+|-
+| rowspan="2" | 17
+| rowspan="2" | [[Mariner 9]]
+| {{dts|30 May 1971}}
+| {{flagicon|USA}} [[NASA]]
+| [[Atlas-Centaur|Atlas SLV-3C Centaur-D]]
+| Mariner 9
+| Orbiter
+| {{Success}}
+|- 
+| colspan="6" | <small>'''First spacecraft to orbit another planet''', two weeks ahead of Mars 2 on November 14.<ref name="Smith 2017"/> Deactivated 516 days after entering orbit.<ref name=Pyle2012-M9>
+{{cite book |last=Pyle|first=Rod |title=Destination Mars |year=2012 |publisher=Prometheus Books |isbn=978-1-61614-589-7 |pages=73–78 |quote=It was the first spacecraft to enter orbit around another world.}}</ref></small>
+|-
+| rowspan="2" | 18
+| rowspan="2" | [[Mars 4]]
+| {{dts|21 July 1973}}
+| {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| [[Proton-K]] / [[Blok D|D]]
+| 3MS No.52S
+| Orbiter
+| {{Partial|Partial failure}}
+|- 
+| colspan="6" | <small>Failed to perform orbital insertion burn. Returned photographs of Mars during flyby.<ref>{{Cite web|url=http://mentallandscape.com/C_CatalogMars.htm|title=Soviet Mars Images|website=mentallandscape.com}}</ref></small>
+|-
+| rowspan="2" | 19
+| rowspan="2" | [[Mars 5]]
+| {{dts|25 July 1973}}
+| {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| [[Proton-K]] / [[Blok D|D]]
+| 3MS No.52S
+| Orbiter
+| {{Success}}
+|- 
+| colspan="6" | <small>Contact lost after 9 days in Mars orbit. Returned 180 frames.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="3" | 20
+| rowspan="3" | [[Mars 6]]
+| rowspan="2" | {{dts|5 August 1973}}
+| rowspan="2" | {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| rowspan="2" | [[Proton-K]] / [[Blok D|D]]
+| 3MS No.50P
+| Orbiter
+| {{Success}}
+|-
+| Mars 6 lander
+| Lander
+| {{no2|Spacecraft failure}}
+|- 
+| colspan="6" | <small>Flyby bus collected data.<ref>{{Cite web|url=https://www.nasa.gov/nssdc/|title=NASA Space Science Data Coordinated Archive Status - NASA}}</ref> Contact lost upon landing, atmospheric data mostly unusable.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="3" | 21
+| rowspan="3" | [[Mars 7]]
+| rowspan="2" | {{dts|9 August 1973}}
+| rowspan="2" | {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| rowspan="2" | [[Proton-K]] / [[Blok D|D]]
+| 3MP No.51P
+| Flyby
+| {{Success}}
+|-
+| Mars 7 lander
+| Lander
+| {{no2|Spacecraft failure}}
+|- 
+| colspan="6" | <small>Flyby bus collected data.{{citation needed|date=March 2026}} Lander separated from coast stage prematurely, failed to enter Martian atmosphere.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="3" | 22
+| rowspan="3" | ''[[Viking 1]]''
+| rowspan="2" | {{dts|20 August 1975}}
+| rowspan="2" | {{flagicon|USA}} [[NASA]]
+| rowspan="2" | [[Titan IIIE|Titan IIIE Centaur-D1T]]
+| ''Viking 1'' orbiter
+| Orbiter
+| {{Success}}
+|-
+| ''Viking 1'' lander
+| Lander
+| {{Success}}
+|- 
+| colspan="6" | <small>Entered Mars orbit on 19 June 1976 and operated until 1385 orbits.{{citation needed|date=March 2026}} Viking 1 lander was the '''First successful Mars lander.''' Deployed from ''Viking 1'' orbiter. Landed on Mars on 20 July 1976. Operated for 2245 sols.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="3" | 23
+| rowspan="3" | ''[[Viking 2]]''
+| rowspan="2" | {{dts|9 September 1975}}
+| rowspan="2" | {{flagicon|USA}} [[NASA]]
+| rowspan="2" | [[Titan IIIE|Titan IIIE Centaur-D1T]]
+| ''Viking 2'' orbiter
+| Orbiter
+| {{Success}}
+|-
+| ''Viking 2'' lander
+| Lander
+| {{Success}}
+|- 
+| colspan="6" | <small>Operated for 700 orbits. Entered Mars orbit on 7 August 1976.{{citation needed|date=March 2026}} Viking 2 lander was deployed from ''Viking 2'' orbiter. Landed on Mars in September 1976. Operated for 1281 sols (11 April 1980).{{citation needed|date=March 2026}}</small>
+|- id="1980"
+| rowspan="3" | 24
+| rowspan="3" | [[Phobos 1]]
+| rowspan="2" | {{dts|7 July 1988}}
+| rowspan="2" | {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| rowspan="2" | [[Proton-K]] / [[Blok D-2|D-2]]
+| 1F No.101
+| Orbiter
+| {{no2|Spacecraft failure}}
+|-
+| DAS
+| Lander (Phobos)
+| {{failure|Precluded}}
+|- 
+| colspan="6" | <small>Communications lost before reaching Mars; failed to enter orbit. Phobos lander was to have been deployed by the spacecraft.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="4" | 25
+| rowspan="4" | [[Phobos 2]]
+| rowspan="3" | {{dts|12 July 1988}}
+| rowspan="3" | {{flagicon|USSR}} [[Soviet space program|Soviet Union]]
+| rowspan="3" | [[Proton-K]] / [[Blok D-2|D-2]]
+| 1F No.102
+| Orbiter
+| {{yes2|Mostly successful}}
+|-
+| DAS
+| Lander (Phobos)
+| {{failure|Precluded}}
+|-
+| Prop-F
+| Rover (Phobos)
+| {{failure|Precluded}}
+|- 
+| colspan="6" | <small>Orbital observations successful, communications lost before lander and rover deployment.{{citation needed|date=March 2026}}</small>
+|- id="1990"
+| rowspan="2" | 26
+| rowspan="2" |  ''[[Mars Observer]]''
+| {{dts|25 September 1992}}
+| {{flagicon|USA}} [[NASA]]
+| [[Commercial Titan III]]
+| ''Mars Observer''
+| Orbiter
+| {{no2|Spacecraft failure}}
+|- 
+| colspan="6" | <small>Lost communications before orbital insertion.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 27
+| rowspan="2" |  ''[[Mars Global Surveyor]]''
+| {{dts|7 November 1996}}
+| {{flagicon|USA}} [[NASA]]
+| [[Delta II|Delta II 7925]]
+| ''Mars Global Surveyor''
+| Orbiter
+| {{Success}}
+|- 
+| colspan="6" | <small>Operated for ten years.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="6" | 28
+| rowspan="6" | [[Mars 96]]
+| rowspan="5" | {{dts|16 November 1996}}
+| rowspan="5" | {{flagicon|RUS}} [[Roscosmos]]
+| rowspan="5" | [[Proton-K]] / [[Blok D-2|D-2]]
+| M1 No.520<small>(Mars-8)</small><ref name="researchgate chronology" />
+| Orbiter
+| {{failure|Launch failure}}
+|-
+| Mars 96 lander (A)
+| Lander
+| {{failure|Precluded}}
+|-
+| Mars 96 lander (B)
+| Lander
+| {{failure|Precluded}}
+|-
+| Mars 96 penetrator (A)
+| Penetrator
+| {{failure|Precluded}}
+|-
+| Mars 96 penetrator (B)
+| Penetrator
+| {{failure|Precluded}}
+|- 
+| colspan="6" | <small>Never left [[Low Earth orbit]]. Two small landers and penetrators were to have been deployed by the Mars 96 orbiter.<ref>{{Cite web |title=Mars-96 |url=https://www.russianspaceweb.com/mars96.html |access-date=2026-03-09 |website=www.russianspaceweb.com}}</ref></small>
+|-
+| rowspan="3" | 29
+| rowspan="3" | ''[[Mars Pathfinder]]''
+| rowspan="2" | {{dts|4 December 1996}}
+| rowspan="2" | {{flagicon|USA}} [[NASA]]
+| rowspan="2" | [[Delta II|Delta II 7925]]
+| ''Mars Pathfinder''
+| Lander
+| {{Success}}
+|-
+| ''[[Sojourner (rover)|Sojourner]]''
+| Rover
+| {{Success}}
+|-
+| colspan="6" | <small>Landed at 19.13°N 33.22°W on 4 July 1997,<ref name="name">{{cite web|url=http://mars.jpl.nasa.gov/MPF/rover/name.html|title=Pathfinder Rover Gets Its Name |date=20 December 2017 }}</ref> last contact on 27 September 1997.<ref>{{cite web | url=http://mpfwww.jpl.nasa.gov/MPF/science/geology.html | title=Mars Pathfinder Science Results | work=NASA | access-date=20 September 2015 | archive-url=https://web.archive.org/web/20120402035943/http://mpfwww.jpl.nasa.gov/MPF/science/geology.html | archive-date=2 April 2012 | url-status=dead }}</ref> ''Sojourner'' was the '''first rover to operate on another planet.''' Operated for 84 days<ref name="sol86">{{Cite web|last=|first=|date=1 October 1997|title=Mars Pathfinder Welcome to Mars Sol 86 (1 October 1997) Images|url=https://mars.nasa.gov/MPF/ops/sol86.html|access-date=12 February 2021|website=}}</ref></small>
+|-
+| rowspan="2" | 30
+| rowspan="2" | ''[[Nozomi (spacecraft)|Nozomi]]''
+| {{dts|3 July 1998}}
+| {{flagicon|JPN|1868}} [[Institute of Space and Astronautical Science|ISAS]]
+| [[M-V]]
+| ''PLANET-B''
+| Orbiter
+| {{no2|Spacecraft failure}}
+|- 
+| colspan="6" | <small>Performed a Mars flyby. Later contact lost due to loss of fuel. However, it provided crucial information about the deep space environment.<ref>{{Cite web |title=Nozomi - NASA Science |url=https://science.nasa.gov/mission/nozomi/ |access-date=2024-01-10 |website=science.nasa.gov |date=5 December 2017 |language=en}}</ref></small>
+|-
+| rowspan="2" | 31
+| rowspan="2" | [[Mars Surveyor '98|Mars Surveyor '98 Orbiter]]
+| {{dts|11 December 1998}}
+| {{flagicon|USA}} [[NASA]]
+| [[Delta II|Delta II 7425]]
+| [[Mars Climate Orbiter]]
+| Orbiter
+| {{no2|Spacecraft failure}}
+|- 
+| colspan="6" | <small>Approached Mars too closely during orbit insertion attempt due to a [[Software bug#Interfacing|software interface bug]] involving different units for [[impulse (physics)|impulse]] and either burned up in the atmosphere or entered solar orbit.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="4" | 32
+| rowspan="4" | [[Mars Surveyor '98|Mars Surveyor '98 Lander]]
+| rowspan="3" | {{dts|3 January 1999}}
+| rowspan="3" | {{flagicon|USA}} [[NASA]]
+| rowspan="3" | [[Delta II|Delta II 7425]]
+| [[Mars Polar Lander]]
+| Lander
+| {{no2|Spacecraft failure}}
+|-
+| [[Deep Space 2]] (A)
+| Penetrator
+| {{no2|Spacecraft failure}}
+|-
+| Deep Space 2 (B)
+| Penetrator
+| {{no2|Spacecraft failure}}
+|-
+| colspan="6" | <small>Failed to function after landing. No data transmitted from Deep Space 2 after deployment from MPL.{{citation needed|date=March 2026}}</small>
+|- id="2000"
+| rowspan="2" | 33
+| rowspan="2" | ''[[2001 Mars Odyssey]]''
+| {{dts|7 April 2001}}
+| {{flagicon|USA}} [[NASA]]
+| [[Delta II|Delta II 7925]]
+| Mars Odyssey
+| Orbiter
+| {{Success}}
+|- 
+| colspan="6" | <small>Entered orbit on 24 October 2001. Operated for 8930 sols.<ref>{{Cite web |date=2017-12-04 |title=Mars Odyssey - NASA Science |url=https://science.nasa.gov/mission/odyssey/ |access-date=2026-03-14 |language=en-US}}</ref></small>
+|-
+| rowspan="3" | 34
+| rowspan="3" | ''[[Mars Express]]''
+| rowspan="2" | {{dts|2 June 2003}}
+| rowspan="2" | [[File:European_Space_Agency_logo.svg|23px]] [[European Space Agency|ESA]]<br /><!-- please do not add EU flag here; ESA is not an EU body.  Per Talk page discussion. -->
+| rowspan="2" | [[Soyuz-FG]] / [[Fregat]]
+| ''Mars Express Orbiter''
+| Orbiter
+| {{Operational}}
+|-
+| ''[[Beagle 2]]''
+| Lander
+| {{no2|Spacecraft failure}}
+|- 
+| colspan="6" | <small>Enough fuel to remain operational until 2035.{{citation needed|date=March 2026}} No communications received after release from Mars Express. Orbital images of landing site suggest a successful landing, but two solar panels failed to deploy, obstructing its communications.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 35
+| rowspan="2" | ''[[Spirit rover|Spirit]]''
+| {{dts|10 June 2003}}
+| {{flagicon|USA}} [[NASA]]
+| [[Delta II|Delta II 7925]]
+| ''Spirit'' <small>(MER-A)</small>
+| Rover
+| {{Success}}
+|- 
+| colspan="6" | <small>Landed on 4 January 2004. Operated for 2208 sols.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 36
+| rowspan="2" | ''[[Opportunity rover|Opportunity]]''
+| {{dts|8 July 2003}}
+| {{flagicon|USA}} [[NASA]]
+| [[Delta II|Delta II 7925H]]
+| ''Opportunity'' <small>(MER-B)</small>
+| Rover
+| {{Success}}
+|- 
+| colspan="6" | <small>Landed on 25 January 2004. Operated for 5351 sols.{{citation needed|date=March 2026}}</small>
+|- style="background-color:#cccccc;"
+| rowspan="3" | –
+| rowspan="3" | Cornerstone 9
+| rowspan="2" | {{dts|2 March 2004}}
+| rowspan="2" | [[File:European_Space_Agency_logo.svg|23px]] [[European Space Agency|ESA]]<br /><!-- please do not add EU flag here; ESA is not an EU body.  Per Talk page discussion. -->
+| rowspan="2" | [[Ariane 5|Ariane 5G+]]
+| ''[[Rosetta (spacecraft)|Rosetta]]''
+| Flyby <small>(Gravity assist)</small>
+| {{Success}}
+|- style="background-color:#cccccc;"
+| ''[[Philae (spacecraft)|Philae]]''
+| Flyby <small>(Gravity assist)</small>
+| {{Success}}
+|- style="background-color:#cccccc;"
+| colspan="6" | <small>Flyby in February 2007 en route to [[67P/Churyumov–Gerasimenko]].<ref name=mars>{{cite web|url=http://www.esa.int/SPECIALS/Rosetta/SEMUDT70LYE_0.html |title=ESA - Beautiful new images from Rosetta's approach to Mars: OSIRIS UPDATE |publisher=Esa.int |date=24 February 2007 |access-date=16 January 2012}}</ref></small>
+|-
+| rowspan="2" | 37
+| rowspan="2" | [[Mars Reconnaissance Orbiter]]
+| {{dts|12 August 2005}}
+| {{flagicon|USA}} [[NASA]]
+| [[Atlas V|Atlas V 401]]
+| Mars Reconnaissance Orbiter
+| Orbiter
+| {{Operational}}
+|- 
+| colspan="6" | <small>Entered orbit on 10 March 2006.{{citation needed|date=March 2026}}</small>
+|-
+| rowspan="2" | 38
+| rowspan="2" | ''[[Phoenix (spacecraft)|Phoenix]]''
+| {{dts|4 August 2007}}
+| {{flagicon|USA}} [[NASA]]
+| [[Delta II|Delta II 7925]]
+| ''Phoenix''
+| Lander
+| {{Success}}
+|- 
+| colspan="6" | <small>Landed on 25 May 2008. End of mission 2 November 2008.{{citation needed|date=March 2026}}</small>
+|- style="background-color:#cccccc;"
+| rowspan="2" | –
+| rowspan="2" | ''[[Dawn (spacecraft)|Dawn]]''
+| {{dts|27 September 2007}}
+| {{flagicon|USA}} [[NASA]]
+| [[Delta II|Delta II 7925H]]
+| ''Dawn''
+| Flyby <small>(Gravity assist)</small>
+| {{Success}}
+|- style="background-color:#cccccc;"
+| colspan="6" | <small>Flyby in February 2009 en route to [[4 Vesta]] and [[Ceres (dwarf planet)|Ceres]].{{citation needed|date=March 2026}}</small>
+|- id="2010"
+| rowspan="3" | 39
+| rowspan="3" | China-Russia joint Mars mission
+| rowspan="2" | {{dts|8 November 2011}}
+| {{flagicon|RUS}} [[Roscosmos]]
+| rowspan="2" | [[Zenit-2M]]
+| [[Fobos-Grunt]]
+| Sample return (Phobos)
+| {{failure|Launch failure}}
+|- 
+| {{flagicon|CHN}} [[China National Space Administration|CNSA]]
+| ''[[Yinghuo-1]]''
+| Orbiter
+| {{failure|Precluded}}
+|- 
+| colspan="6" | <small>Never left [[Low Earth orbit]] (intended to depart under own power). Yinghuo-1 was to have been deployed by Fobos-Grunt.{{citation needed|date=March 2026}}</small>
+|- 
+| rowspan="2" | 40
+| rowspan="2" | ''[[Mars Science Laboratory]]''
+| {{dts|26 November 2011}}
+| {{flagicon|USA}} [[NASA]]
+|  [[Atlas V|Atlas V 541]]
+| ''[[Curiosity rover|Curiosity]]''
+| Rover
+| {{Operational}}
+|- 
+| colspan="6" | <small>Landed on 6 August 2012.{{citation needed|date=March 2026}}</small>
+|- 
+| rowspan="2" | 41
+| rowspan="2" | [[Mars Orbiter Mission]]
+| {{dts|5 November 2013}}
+| {{flagicon|IND}} [[Indian Space Research Organisation|ISRO]]
+| [[PSLV|PSLV-XL]]
+| ''MOM''
+| Orbiter
+| {{Success}}
+|- 
+| colspan="6" | <small>Entered orbit on 24 September 2014. Mission extended to 2022, where the mission concluded on September 27, 2022, after contact was lost.<ref>{{Cite news|last=Ray|first=Kalyan|date=8 February 2017|title=Isro-Mars orbiter mission life extended up to 2020|work=[[Deccan Herald]]|url=https://www.deccanherald.com/content/595344/isro-mars-orbiter-mission-life.html|access-date=12 February 2021}}</ref></small>
+|- 
+| rowspan="2" | 42
+| rowspan="2" | [[MAVEN]]
+| {{dts|18 November 2013}}
+| {{flagicon|USA}} [[NASA]]
+| [[Atlas V|Atlas V 401]]
+| ''MAVEN''
+| Orbiter
+| {{Success}}
+|- 
+| colspan="6" | <small>Orbit insertion on 22 September 2014.<ref name="NASA-20140921">{{cite web |last1=Brown |first1=Dwayne |last2=Neal-Jones |first2=Nancy |last3=Zubritsky |first3=Elizabeth |title=NASA's Newest Mars Mission Spacecraft Enters Orbit around Red Planet |url=http://www.jpl.nasa.gov/news/news.php?release=2014-318 |date=21 September 2014 |work=[[NASA]] |access-date=22 September 2014 }}</ref> Last contact on 6 December 2025.<ref name="NASA-20260603">{{cite press release
+| author1= J. Taveau
+| title= NASA Says Farewell to MAVEN Mars Mission, Hosts Media Call Today
+| url= https://www.nasa.gov/news-release/nasa-says-farewell-to-maven-mars-mission-hosts-media-call-today/
+| website= www.nasa.gov
+| publisher= [[NASA]]
+| date= 2026-06-03
+| access-date= 2026-06-04 }} {{PD-notice}}
+</ref></small>
+|-
+| rowspan="3" | 43
+| rowspan="3" | [[ExoMars]]
+| rowspan="2" | {{dts|14 March 2016}}
+| {{flagicon|RUS}} [[Roscosmos]] / [[File:European_Space_Agency_logo.svg|23px]] [[European Space Agency|ESA]] <!-- please do not add EU flag here; ESA is not an EU body.  Per Talk page discussion. -->
+| rowspan="2" | [[Proton-M]] / [[Briz-M]]
+| [[Trace Gas Orbiter]]
+| Orbiter
+| {{Operational}}
+|- 
+| [[File:European_Space_Agency_logo.svg|23px]] ESA <!-- please do not add EU flag here; ESA is not an EU body.  Per Talk page discussion. -->
+| [[Schiaparelli EDM|''Schiaparelli'' EDM]]
+| Lander
+| {{no2|Spacecraft failure}}
+|- 
+| colspan="6" | <small>Entered orbit on 19 October 2016.{{citation needed|date=March 2026}} ''Schiaparelli'' EDM lander was Carried by the Orbiter. Although the lander crashed,<ref name="exomars-failure-review">{{cite news |last=Clark |first= Stephen |title=Probe into crash of ESA lander recommends more checks on ExoMars descent craft |url=https://spaceflightnow.com/2017/05/24/probe-into-crash-of-esa-mars-lander-recommends-more-checks-on-exomars-descent-craft/ |date=24 May 2017 |work=Spaceflight Now |access-date=21 November 2018}}</ref><ref name="spaceflight101-exomars">{{cite news |title=Weak Simulations, Inadequate Software & Mismanagement caused Schiaparelli Crash Landing|url=http://spaceflight101.com/exomars/esa-completes-schiaparelli-failure-investigation/|date=24 May 2017 |work=Spaceflight101 |access-date=21 November 2018}}</ref> engineering data on the first five minutes of entry was successfully retrieved.<ref name="NYT-20161020">{{cite news |last=Chan |first=Sewell |title=No Signal From Mars Lander, but European Officials Declare Mission a Success |url=https://www.nytimes.com/2016/10/21/science/space/no-signal-from-mars-lander-but-european-officials-declare-mission-a-success.html |date=20 October 2016 |work=[[New York Times]] |access-date=20 October 2016}}</ref><ref name="space.com34471">{{cite news |last=Wall |first=Mike |url=http://www.space.com/34471-exomars-mission-96-percent-successful-esa.html |title=ExoMars '96 Percent' Successful Despite Lander Crash: ESA |work=Space.com |date=21 October 2016 |access-date=21 October 2016 }}</ref></small>
+|- 
+| rowspan="4" | 44
+| rowspan="4" | Discovery 12
+| rowspan="3" | {{dts|5 May 2018}}
+| rowspan="3" | {{flagicon|USA}} [[NASA]]
+| rowspan="3" | [[Atlas V]] 401
+| ''[[InSight]]''
+| Lander
+| {{Success}}
+|-
+| [[Mars Cube One|MarCO-A]]
+| Flyby
+| {{Success}}
+|-
+| MarCO-B
+| Flyby
+| {{Success}}
+|- 
+| colspan="6" | <small>''InSight'' landed on 26 November 2018. Last contact 15 December 2022. MarCO A and B relay cubesats which were used to test communications, flew by Mars on 26 November 2018 with last contact on 4 January 2019.<ref>{{Cite web |title=NASA InSight – Dec. 19, 2022 – Mars InSight |url=https://blogs.nasa.gov/insight/2022/12/19/nasa-insight-dec-19-2022/ |access-date=2022-12-20 |website=blogs.nasa.gov |date=19 December 2022 |language=en-US}}</ref><ref name="Reprieve">{{cite news |last=Clark |first=Stephen |title=InSight Mars lander escapes cancellation, aims for 2018 launch |url=https://spaceflightnow.com/2016/03/09/insight-mars-lander-escapes-cancellation-aims-for-2018-launch/ |work=Spaceflight Now |date=9 March 2016 |access-date=9 March 2016 }}</ref><ref name="NYT_20160309-kc">{{cite news |last=Chang |first=Kenneth |title=NASA Reschedules Mars InSight Mission for May 2018 |url=https://www.nytimes.com/2016/03/10/science/nasa-reschedules-mars-insight-mission-for-may-2018.html |date=9 March 2016 |work=[[New York Times]] |access-date=9 March 2016 }}</ref></small>
+|- id="2020"
+| rowspan="2" | 45
+| rowspan="2" | [[Emirates Mars Mission]]
+| {{dts|19 July 2020}}
+| {{flagicon|UAE}} [[Mohammed Bin Rashid Space Centre|MBRSC]]
+| [[H-IIA]]
+| ''Hope''
+| Orbiter
+| {{Operational}}
+|- 
+| colspan="6" | <small>Entered orbit on 9 February 2021.<ref name="PHYSORG20210207">{{cite web|url=https://phys.org/news/2021-02-uae-probe-trio-mars-missions.html|title=UAE's 'Hope' probe to be first in trio of Mars missions|publisher=Phys.Org|date=7 February 2021|access-date=8 February 2021}}</ref><ref>{{Cite web|date=2021-02-09|title=UAE's Hope Probe on its Way to Glory|url=https://crosslink.ae/uaes-hope-probe-on-its-way-to-glory/|access-date=2021-03-03|language=en-US}}</ref><ref name="CNNCOM20210209">{{cite web|url=https://www.cnn.com/2021/02/09/world/uae-hope-probe-mars-mission-orbit-scn-trnd/index.html|title=The UAE's Hope Probe has successfully entered orbit around Mars|publisher=cnn.com|date=9 February 2021|access-date=9 February 2021}}</ref><ref name="SFN20200714">{{cite web|url=https://spaceflightnow.com/2020/07/14/h-2a-emirates-mars-mission-mission-status-center/|title=Live coverage: Launch of Emirates Mars Mission rescheduled for Sunday|publisher=Spaceflight Now|date=14 July 2020|access-date=19 July 2020}}</ref></small>
+|-
+| rowspan="6" | 46
+| rowspan="6" | [[Tianwen-1]]
+| rowspan="5" | {{dts|23 July 2020}}
+| rowspan="5" | {{flagicon|CHN}} [[China National Space Administration|CNSA]]
+| rowspan="5" | [[Long March 5]]
+| Tianwen-1 orbiter
+| Orbiter
+| {{Operational}}
+|-
+| Tianwen-1 lander <!--Is the Tianwen-1 lander still active? It is inactive as firstly the rover may have driven away from the reaches of the lander, secondly it has no instruments and is im-mobile and so no need to be kept active and lastly it has no solar panels and had just enough energy to power the rover to remain alive till the deployment of rover's panels which might have exhausted by now so its inactive. So it is shown as a completed mission. If wrong then discuss in talk page.-->
+| Lander
+| {{Success}}
+|-
+| ''[[Zhurong (rover)|Zhurong]]'' 
+| Rover
+| {{Success}}
+|-
+| Tianwen-1 Remote Camera <!-- This is NOT the deployable camera that photographed the orbiter. This was an independent spacecraft deployed from the Zhurong rover that photographed both the Zhurong  rover and the Tianwen-1 lander. --> 
+| Camera
+| {{Success}}
+|-
+| Tianwen-1 Deployable Camera 2 <!-- This is not the camera deployed while en route to Mars, this was a second camera deployed December 31st 2021 while in Mars orbit. -->
+| Camera
+| {{Success}}
+|- 
+| colspan="6" | <small>Entered orbit on 10 February 2021.<ref name="BBC23July2020">{{Cite news|last=Amos|first=Jonathan|date=23 July 2020|title=China's Mars rover rockets away from Earth|language=en-GB|work=BBC News|url=https://www.bbc.com/news/science-environment-53504797|access-date=23 July 2020}}</ref><ref>{{Cite web|title=天外送祝福，月圆迎华诞——天问一号以"自拍国旗"祝福祖国71华诞|url=http://mp.weixin.qq.com/s?__biz=MzA3OTA2ODgxMQ==&mid=2649795427&idx=1&sn=7ef1ec1c2beb3e5a383e0f509cdf34d8&chksm=87bd2087b0caa9910166cd41bf8af32d88628c0cbaa232cb5aa93e5a4fee9913c0765b18a916#rd|access-date=1 October 2020|website=Weixin Official Accounts Platform}}</ref> Tianwen-1 lander landed on 14 May 2021 and deployed ''Zhurong'' rover. Rover became inactive on 20 May 2022.<ref>{{Cite web|date=14 May 2021|title=CGNT on twitter|url=https://twitter.com/CGTNOfficial/status/1393365096609435648|access-date=14 May 2021|quote=China's Tianwen-1 probe lands on}}</ref> Remote Camera was deployed by the Tianwen-1 lander on 22 May 2021.<ref>{{Cite web|title=The scientific image map was unveiled, and it was a one-time tour! my country's first Mars exploration mission was a complete success|url=https://mp.weixin.qq.com/s/w_3t4yp7pGjSMl7CTJ1-Gw|access-date=6 June 2021|quote=The picture of the "touring group photo" shows the rover traveling about 10 meters south of the landing platform, releasing the separate camera installed at the bottom of the vehicle, and then retreating to the vicinity of the landing platform.}}</ref>  Deployable Camera 2 entered orbit on 10 February 2021, deployed 31 December 2021.<ref>{{Cite web|date=1 January 2022|title=New Year's Day greetings-China National Space Administration releases the images returned by the Tianwen-1 probe|url=https://mp.weixin.qq.com/s/hUJHZD10VONAulzIXnfFtA}}</ref></small>
+|- 
+| rowspan="3" | 47
+| rowspan="3" | [[Mars 2020]]
+| rowspan="2" | {{dts|30 July 2020}}
+| rowspan="2" | {{flagicon|USA}} [[NASA]]
+| rowspan="2" | [[Atlas V]] 541
+| ''[[Perseverance (rover)|Perseverance]]''
+| Rover
+| {{Operational}}
+|-
+| ''[[Ingenuity (helicopter)|Ingenuity]]''
+| Helicopter
+| {{Success}}
+|- 
+| colspan="6" | <small>Landed on 18 February 2021.<ref>{{Cite web|title=Nasa Mars rover: Perseverance launches from Florida|url=https://www.bbc.co.uk/news/live/science-environment-53567859|access-date=30 July 2020|website=BBC News|date=30 July 2020 |language=en-gb}}</ref><ref>{{Cite web|last=mars.nasa.gov|title=Mars 2020 Perseverance Rover|url=https://mars.nasa.gov/mars2020/|access-date=30 July 2020|website=mars.nasa.gov|date=5 December 2017 |language=en}}</ref> ''Ingenuity'' took the '''first aerodynamic flight on another planet.''' Landed with ''Perseverance'' rover on 18 February 2021.<ref name="helicopter">{{cite web|title=Mars Helicopter|url=https://mars.nasa.gov/technology/helicopter/|access-date=30 July 2020|website=NASA Mars|quote=A technology demonstration to test the first powered flight on Mars.}}</ref> Deployed from rover on 3 April 2021. First flight achieved on 3 April 2021.<ref name="Ginny-flight">{{cite AV media|url=https://www.youtube.com/watch?v=p1KolyCqICI|title=First Flight of the Ingenuity Mars Helicopter: Live from Mission Control|publisher=NASA|via=YouTube |date=19 April 2021|access-date=19 April 2021}}</ref> Retired on 25 January 2024 due to sustained rotor blade damage.{{citation needed|date=March 2026}}</small>
+|- style="background-color:#cccccc;"
+| rowspan="2" | –
+| rowspan="2" | Discovery 14
+| {{dts|13 October 2023}}
+| {{flagicon|USA}} [[NASA]]
+| [[Falcon Heavy]]
+| ''[[Psyche (spacecraft)|Psyche]]''
+| Flyby <small>(Gravity assist)</small>
+| {{Success}}
+|- style="background-color:#cccccc;"
+| colspan="6" | <small>Gravity assist en route to [[16 Psyche]] in May 2026<ref>{{cite web | url=https://www.cnn.com/2023/10/13/world/psyche-metal-asteroid-nasa-launch-scn/index.html | title=NASA launches a spacecraft to visit Psyche, an unseen metal world | website=[[CNN]] | date=October 13, 2023 }}</ref></small>
+|- style="background-color:#cccccc;"
+| rowspan="2" | –
+| rowspan="2" | [[Space Safety Programme|S2P]]
+| {{dts|7 October 2024}}
+| [[File:European_Space_Agency_logo.svg|23px]] ESA <!-- please do not add EU flag here; ESA is not an EU body.  Per Talk page discussion. -->
+| [[Falcon 9]]
+| ''[[Hera (spacecraft)|Hera]]''
+| Flyby <small>(Gravity assist)</small>
+| {{Success}}
+|- style="background-color:#cccccc;"
+| colspan="6" | <small>Flyby in March 2025 en route to [[65803 Didymos]].</small><ref>{{Cite web |title=Hera asteroid mission spies Mars’s Deimos moon |url=https://www.esa.int/Space_Safety/Hera/Hera_asteroid_mission_spies_Mars_s_Deimos_moon |access-date=2026-05-10 |website=www.esa.int |language=en}}</ref>
+|- style="background-color:#cccccc;"
+| rowspan="2" | –
+| rowspan="2" | [[Europa Clipper]]
+| {{dts|14 October 2024}}
+| {{flagicon|USA}} [[NASA]]
+| [[Falcon Heavy]]
+| ''Europa Clipper''
+| Flyby <small>(Gravity assist)</small>
+| {{Success}}
+|- style="background-color:#cccccc;"
+| colspan="6" | <small>Flyby in March 2025 en route to [[Jupiter]] and [[Europa (moon)|Europa]].</small><ref>{{Cite web |date=2025-04-29 |title=Europa Clipper Mission Timeline |url=https://science.nasa.gov/mission/europa-clipper/mission-timeline/ |access-date=2026-05-10 |language=en-US}}</ref>
+|-
+| rowspan="3" | 48
+| rowspan="3" | [[ESCAPADE]]
+| rowspan="2" | {{dts|13 November 2025}}
+| rowspan="2" | {{flagicon|USA}} [[NASA]] / [[Space Sciences Laboratory|UC Berkeley]]
+| rowspan="2" | [[New Glenn]]
+| ESCAPADE ''Blue''
+| Orbiter
+| {{usually|Enroute}}
+|-
+| ESCAPADE ''Gold''
+| Orbiter
+| {{usually|Enroute}}
+|-
+| colspan="6" | <small>Twin spacecraft; Mars orbit insertion expected in September 2027.<ref>{{Cite web|url=https://escapade.ssl.berkeley.edu/mission-design/|title=Mission Design|website=[[Space Sciences Laboratory|UC Berkeley Space Sciences Laboratory]]|access-date=14 February 2026}}</ref></small>
+|-
+| rowspan="3" | 49
+| rowspan="3" | [[Martian Moons eXploration|Martian Moons eXploration (MMX)]]
+| rowspan="2" | {{dts|19 October 2026}}
+| rowspan="2" | {{flagicon|Japan}} [[Japan Aerospace Exploration Agency|JAXA]]
+| rowspan="2" | [[H3 (rocket)|H3-24L]]
+| MMX
+| Orbiter / Sample return
+| {{usually|Enroute}}
+|-
+| [[Idefix (rover)|IDEFIX]]
+| Rover
+| {{usually|Enroute}}
+|-
+| colspan="6" | <small>Japanese robotic mission led by JAXA to explore Phobos and Deimos. Carries the [[Idefix (rover)|IDEFIX rover]], developed by CNES and DLR. The mission aims to take samples from Phobos and return them to the Earth in 2031.</small>
+|}
+
+== Landing locations ==
+{{Clear}}
+[[File:PIA24320-MarsLandingSites-20201216.jpg|thumb|center|600px|<div align="center">NASA's Mars landing sites (16 December 2020)</div>]]
+{{Clear}}
+
+In 1999, [[Mars Climate Orbiter]] accidentally entered Mars's atmosphere and either burnt up or left Mars's orbit on an unknown trajectory.{{Citation needed|date=February 2021}}
+
+There are a number of derelict spacecraft orbiting Mars whose location is not known precisely. There is a proposal to use the Optical Navigation Camera on the ''[[Mars Reconnaissance Orbiter]]'' to search for small moons, dust rings and old orbiters.<ref>{{Cite web|last1=Adler|first1=Mark|last2=Owen|first2=W.|last3=Riedel|first3=J.|date=|title=Concepts and Approaches for Mars Exploration (2012)|url=https://www.lpi.usra.edu/meetings/marsconcepts2012/pdf/4337.pdf|access-date=12 February 2021|website=}}</ref> As of 2016, there were believed to be eight derelict spacecraft in orbit around Mars (barring unforeseen event).<ref>{{Cite web|last=|first=|date=|title=A Chronology of Mars Exploration|url=https://history.nasa.gov/marschro.htm|access-date=12 February 2021|website=[[NASA]]}}</ref> The Viking 1 orbiter was not expected to decay until at least 2019.<ref>{{Cite web|last=|first=|date=|title=Viking 1 Orbiter|url=https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-075A|access-date=12 February 2021|website=[[NASA]]}}</ref> [[Mariner 9]], which entered Mars orbit in 1971, was expected to remain in orbit until approximately 2022, when it was projected to enter the Martian atmosphere and either burn up, or crash into the planet's surface.<ref>[https://web.archive.org/web/20130514043808/http://www.nasa.gov/offices/oce/appel/ask-academy/issues/volume4/ata_4-9_mariner_9_prt.htm NASA - This Month in NASA History: Mariner 9], 29 November 2011 – Vol. 4, Issue 9</ref> 
+{{see also|List of Mars orbiters}}
+
+=== Timeline ===
+{{Timeline of Mars landers and rovers}}
+
+==Missions to the moons of Mars==
+[[File:Stickney mro.jpg|thumb|Phobos' [[Stickney (crater)|Stickney Crater]]]]
+[[File:Gaspra Phobos Deimos.jpg|thumb|200px|Deimos (lower left) and Phobos (lower right) compared with the asteroid [[951 Gaspra]]]]
+[[File:Phobosmgs.gif|thumb|210px|Phobos by Mars Global Surveyor in 1998<ref>{{Cite web|url=http://www.jpl.nasa.gov/releases/98/mgsphobos.html|title = JPL| website=[[Jet Propulsion Laboratory]] }}</ref>]]
+
+There were multiple missions proposed to explore the two [[moons of Mars]], [[Phobos (moon)|Phobos]] and [[Deimos (moon)|Deimos]].
+
+; Ongoing missions
+Japanese mission [[Martian Moons eXploration]] (MMX),<ref name="MMX">{{cite web |url=http://www.isas.jaxa.jp/j/isasnews/backnumber/2016/ISASnews418.pdf#page=3 |title=ISASニュース 2016.1 No.418 |publisher=[[Institute of Space and Astronautical Science]] |format=PDF |date=22 January 2016 |access-date=4 February 2016 |language=ja}}</ref> built on JAXA's expertise gained through the [[Hayabusa2]] and [[Smart Lander for Investigating Moon|SLIM]] missions,<ref>{{cite news |last=Torishima |first=Shinya |date=19 June 2015 |title=JAXAの「火星の衛星からのサンプル・リターン」計画とは |url=http://news.mynavi.jp/series/jaxa_mars/001/ |language=ja |newspaper=Mynavi News |access-date=6 October 2015 }}</ref> was launched on 19 October 2026.<ref>{{Cite web |last=Davenport |first=Justin |date=2026-10-19 |title=Japanese MMX mission launches to study Martian moons |url=https://www.nasaspaceflight.com/2026/10/mmx-launch/ |access-date=2026-10-19 |website=NASASpaceFlight.com}}</ref> The mission includes a lander, a Phobos rover, [[Idefix (rover)|Idefix]], and a sample return.
+
+{| class="wikitable sortable" style="margin-left: 1em; margin-right: 0;"
+! Planned mission !! Target || Reference 
+|-
+| [[Martian Moons eXploration]] (MMX) ||Phobos and Deimos || <ref name="MMX"/> 
+|}
+
+; Past missions
+There have been three unsuccessful dedicated missions launched by the Soviet Union and Russia. 
+
+{| class="wikitable sortable" style="margin-left: 1em; margin-right: 0;"
+! Mission 
+! Target 
+! Outcome
+! Reference 
+|-
+| [[Phobos 1]] || Phobos || {{no|{{hs|1}} Spacecraft failure}} ||
+|-
+| [[Phobos 2]] || Phobos || {{no|{{hs|1}} Spacecraft failure}} ||
+|-
+| [[Fobos-Grunt]] || Phobos || {{no|{{hs|0}}Launch failure}} ||
+|}
+
+; Past proposals
+There have been at least three proposals in NASA's [[Discovery Program]], including PADME, PANDORA, and MERLIN.<ref name=tps/> The ESA has also considered a sample return mission, like Martian Moon Sample Return (MMSR).<ref name="adsabs.harvard.edu">{{Cite journal|last1=Michel|first1=P.|last2=Agnolon|first2=D.|last3=Brucato|first3=J.|last4=Gondet|first4=B.|last5=Korablev|first5=O.|last6=Koschny|first6=D.|last7=Schmitz|first7=N.|last8=Willner|first8=K.|last9=Zacharov|first9=A.|date=2 October 2011|title=MMSR - a study for a Martian Moon Sample Return mission|url=https://ui.adsabs.harvard.edu/abs/2011epsc.conf..849M/abstract|access-date=12 February 2021|journal=[[Astrophysics Data System]]|volume=2011|page=849|bibcode=2011epsc.conf..849M}}</ref>
+
+Osiris-Rex 2 was a proposal to make OR a double mission, with the other one collecting samples from the two Mars moons.<ref>{{Cite web|last=Elifritz|first=T.L|date=|title=OSIRIS-REx II to Mars - Mars Sample Return from Phobos and Deimos - A Mars Mission Proposal|url=https://www.lpi.usra.edu/meetings/marsconcepts2012/pdf/4017.pdf|access-date=12 February 2021|website=[[Universities Space Research Association]]}}</ref> In 2012, it was considered the quickest and least expensive way to get samples from the moons.<ref name=":2" />
+
+The "Red Rocks Project", a part of Lockheed Martin's "Stepping Stones to Mars" program,  proposed to explore Mars robotically from Deimos.<ref name="footstepstomars">Larry Page [http://www.nasa.gov/pdf/604658main_5%20-%20Orion_MPCV_-_Human_Space_Exploration_Workshop_-_San_Diego1%201.pdf Deep Space Exploration - Stepping Stones] builds up to "Red Rocks : Explore Mars from Deimos"</ref><ref>{{Cite web|last=David|first=Leonard|date=20 April 2011|title=One Possible Small Step Toward Mars Landing: A Martian Moon|url=https://www.space.com/11437-mars-moons-exploration-astronauts-red-rocks.html|access-date=12 February 2021|website=[[Space.com]]}}</ref>
+
+{| class="wikitable sortable" style="margin-left: 1em; margin-right: 0;"
+! Proposal !! Target || Reference 
+|-
+| Aladdin || Phobos and Deimos ||<ref>{{Cite web|last=|first=|date=|title=ALADDIN: PHOBOS-DEIMOS SAMPLE RETURN|url=https://www.lpi.usra.edu/meetings/lpsc97/pdf/1113.PDF|access-date=12 February 2021|website=[[Universities Space Research Association]]}}</ref>
+|-
+| [[Deimos and Phobos Interior Explorer|DePhine]] || Phobos and Deimos || <ref name="Proposal 2016">[https://reader.elsevier.com/reader/sd/pii/S027311771730916X?token=96D2A63B8BA88FA521AB2571F4B5E1BCB03637AAA6079592C3C0475018F424223E3D005763ADF32673283239255A09CB DePhine: The Deimos and Phobos Interior Explorer]. (PDF)  Jurgen Oberst, Kai Wickhusen, Konrad Willner, Klaus Gwinner, Sofya Spiridonova, Ralph Kahle, Andrew Coates, Alain Herique, Dirk Plettemeier, Marina Dıaz-Michelena, Alexander Zakharo, Yoshifumi Futaana, Martin Patzold, Pascal Rosenblatt, David J. Lawrence, Valery Lainey, Alison Gibbings, Ingo Gerth.  ''Advances in Space Research''. Volume 62, Issue 8. pp: 2220-2238. 15 October 2018. {{doi|10.1016/j.asr.2017.12.028}}</ref> 
+|-
+| DSR || Deimos ||<ref>{{Cite web|last=Renton|first=D.C|date=26 April 2005|title=SMALL BODY SAMPLE RETURN TO DEIMOS|url=https://sci.esa.int/web/future-missions-department/-/37067-small-body-sample-return-to-deimos|access-date=12 February 2021|website=[[European Space Agency|ESA]]}}</ref>
+|-
+| Gulliver || Deimos ||<ref>{{Cite web|last=Britt|first=D.|date=|title=The Gulliver Mission: Sample Return from Deimos|url=https://meetings.copernicus.org/epsc2010/abstracts/EPSC2010-463.pdf|access-date=12 February 2021|website=[[European Planetary Science Congress]]}}</ref>
+|-
+| Hall || Phobos and Deimos ||<ref>{{Cite web|url=http://www.marsinstitute.info/rd/docs/plee/1633.pdf|archiveurl=https://web.archive.org/web/20120729042044/http://www.marsinstitute.info/rd/docs/plee/1633.pdf|url-status=dead|title=P. Lee, et al. - Hall: A Phobos and Deimos Sample Return Mission|archivedate=29 July 2012}}</ref> 
+|-
+| M-PADS ||| Phobos and Deimos ||<ref>[http://oro.open.ac.uk/10715/1/Mars_Phobos_and_Deimos_Survey_revised2.pdf Mars Phobos and Deimos Survey (M-PADS)–A Martian Moons Orbiter and Phobos Lander] (Ball, Andrew J.; Price, Michael E.; Walker, Roger J.; Dando, Glyn C.; Wells, Nigel S. and Zarnecki,
+John C. (2009). Mars Phobos and Deimos Survey (M-PADS)–A Martian Moons Orbiter and Phobos Lander. Advances in Space Research, 43(1), pp. 120–127.)</ref>
+|-
+| Merlin || Phobos and Deimos ||<ref>{{cite journal| doi=10.1016/j.actaastro.2012.10.014 | volume=93 | title=MERLIN: Mars-Moon Exploration, Reconnaissance and Landed Investigation | year=2014 | journal=Acta Astronautica | pages=475–482 | last1 = Murchie | first1 = S. | last2 = Eng | first2 = D. | last3 = Chabot | first3 = N. | last4 = Guo | first4 = Y. | last5 = Arvidson | first5 = R. | last6 = Yen | first6 = A. | last7 = Trebi-Ollennu | first7 = A. | last8 = Seelos | first8 = F. | last9 = Adams | first9 = E. | last10 = Fountain | first10 = G.| bibcode = 2014AcAau..93..475M }}</ref>
+|-
+| MMSR || Phobos or Deimos || <ref name="adsabs.harvard.edu"/>
+|-
+| OSIRIS-REx 2 || Phobos or Deimos ||<ref name=":2">{{Cite journal|last=Elifritz|first=T.L|title=OSIRIS-REx II to Mars — Mars Sample Return from Phobos and Deimos|url=https://ui.adsabs.harvard.edu/abs/2012LPICo1679.4017E/abstract|access-date=12 February 2021|journal=[[Astrophysics Data System]]|year=2012|volume=1679|page=4017|bibcode=2012LPICo1679.4017E}}</ref>
+|-
+| Pandora || Phobos and Deimos || <ref name=tps>[http://www.planetary.org/blogs/guest-blogs/van-kane/20150810-merlin-proposal-to-explore-the-martian-moons.html MERLIN: The Creative Choices Behind a Proposal to Explore the Martian Moons] (Merlin and PADME info also)</ref>
+|-
+| PCROSS || Phobos ||<ref>[http://adsabs.harvard.edu/abs/2012LPICo1679.4180C PCROSS], Phobos Close {{sic|Rendevous}} Observation Sensing Satellite, Colaprete, A, et al.</ref>
+|-
+| [[Phobos Surveyor]] || Phobos ||<ref>{{Cite web|last=Fischer|first=Maria|date=16 January 2013|title=Mothership and her Hedgehogs: New Concept for Exploring Phobos|url=http://www.spacesafetymagazine.com/space-exploration/deep-space/mothership-hedgehogs-concept-exploring-phobos/|access-date=12 February 2021|website=Space Safety Magazine}}</ref>
+|-
+| PRIME || Phobos ||<ref>{{Cite web|url=http://www.marsinstitute.info/docs/PRIME.Poster.061018.pdf|archiveurl=https://web.archive.org/web/20080510140554/http://www.marsinstitute.info/docs/PRIME.Poster.061018.pdf|url-status=dead|title=PRIME|archivedate=10 May 2008}}</ref>
+|-
+| [[Fobos-Grunt#Repeat mission|Fobos-Grunt 2]] || Phobos ||<ref>{{Cite web|last=Pultarova|first=Tereza|date=22 October 2012|title=Phobos-Grunt 2 Bound for Launch in 2020, Russians Confirmed While Celebrating Sputnik|url=http://www.spacesafetymagazine.com/space-debris/phobos-grunt/phobos-grunt-2-bound-launch-2020-russians-confirmed-celebrating-sputnik/|access-date=12 February 2021|website=Space Safety Magazine}}</ref>
+|-
+| [[Phootprint]] || Phobos || <ref name="Airbus 2014">{{cite conference |last1=Barraclough |first1=Simon |last2=Ratcliffe |first2=Andrew |last3=Buchwald |first3=Robert |last4=Scheer |first4=Heloise |last5=Chapuy |first5=Marc |last6=Garland |first6=Martin |title=Phootprint: A European Phobos Sample Return Mission |url=http://solarsystem.nasa.gov/docs/03_Phootprint_A%20European%20Phobos%20Sample%20Return%20Mission_Ratcliffe.pdf |conference=11th International Planetary Probe Workshop |publisher=Airbus Defense and Space |date=16 June 2014 |access-date=22 December 2015 |archive-url=https://web.archive.org/web/20160129204028/http://solarsystem.nasa.gov/docs/03_Phootprint_A%20European%20Phobos%20Sample%20Return%20Mission_Ratcliffe.pdf |archive-date=29 January 2016 |url-status=dead }}</ref><ref name="COSPAR 2014">{{cite journal |title=Phootprint - A Phobos sample return mission study |volume=40 |pages=B0.4–9–14 |last1=Koschny |first1=Detlef |last2=Svedhem |first2=Håkan |first3=Denis |last3=Rebuffat |journal=ESA |date= 2 August 2014 |bibcode=2014cosp...40E1592K}}</ref> 
+|-
+| [[Phobos And Deimos & Mars Environment|PADME]] || Phobos and Deimos ||<ref name="lpsc 2014">{{cite conference |last1=Lee |first1=Pascal |last2=Bicay |first2=Michael |last3=Colapre |first3=Anthony |last4=Elphic |first4=Richard |title=Phobos And Deimos & Mars Environment (PADME): A LADEE-Derived Mission to Explore Mars's Moons and the Martian Orbital Environment. |url=http://www.hou.usra.edu/meetings/lpsc2014/pdf/2288.pdf |conference=45th Lunar and Planetary Science Conference (2014) |conference-url=http://www.hou.usra.edu/meetings/lpsc2014/ |date= 17–21 March 2014 }}</ref><ref name="Reyes 2014">{{cite news |last=Reyes |first=Tim |url=http://www.universetoday.com/114871/making-the-case-for-a-mission-to-the-martian-moon-phobos/ |title=Making the Case for a Mission to the Martian Moon Phobos |work=Universe Today |date=1 October 2014 |access-date=5 October 2014 }}</ref>
+|}
+
+== Statistics ==
+=== Summary ===
+[[File:PIA24838-NASA-MarsMissions-20210928.jpg|thumb|left|NASA missions to Mars (as of 2021): Perseverance rover/Ingenuity Mars Helicopter; InSight lander; Mars Reconnaissance Orbiter; Mars Odyssey orbiter; Curiosity rover; MAVEN orbiter]]
+
+{{Bar graph
+| title = Launches to Mars
+| float = right
+| bar_width = 16
+| width_units = em
+| data_max = 14
+| label_type = Decade
+| data_type = #
+| label1 = [[#1960|1960s]]
+| data1 = 12
+| label2 = [[#1970s|1970s]]
+| data2 = 11
+| label3 = [[#1980|1980s]]
+| data3 = 2
+| label4 = [[#1990s|1990s]]
+| data4 = 7
+| label5 = [[#2000s|2000s]]
+| data5 = 6 
+| label6 = [[#2010s|2010s]]
+| data6 = 6
+| label7 = [[#2020|2020s]]
+| data7 = 5
+}}
+{{Clear}}
+
+===Mission milestone by country===
+;Legend
+{{legend inline|#9EFF9E|Achieved|outline=silver}}<br /> 
+{{legend inline|#FFC7C7|Failed attempt|outline=silver}}<br />
+† First to achieve
+
+{| class="wikitable sortable"
+|+ Mars missions
+!Country/Agency
+!Flyby
+!Orbit
+!Impact
+!Lander
+!Rover
+!Drone
+!Sample return
+!Crewed Landing
+|-
+|{{Flagicon|USA}} [[United States]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="1" | [[Mariner 4|Mariner 4, 1965]] †
+|style="background:#9EFF9E; text-align:center;" data-sort-value="1" | [[Mariner 9|Mariner 9, 1971]] †
+|style="background:#9EFF9E; text-align:center;" data-sort-value="2" | [[Mars Polar Lander|Mars Polar Lander, 1999]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="2" | [[Viking 1|Viking 1, 1976]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="1" | [[Sojourner (rover)|Sojourner, 1997]] †
+|style="background:#9EFF9E; text-align:center;" data-sort-value="1"| [[Ingenuity (helicopter)|Ingenuity, 2021]] †
+|style="background:#ECECEC; text-align:center;" data-sort-value="1" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="1" | —
+|-
+|{{flagicon|China}} [[China]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="8"| [[Tianwen-1|Tianwen-1, 2021]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="7" | Tianwen-1, 2021
+|style="background:#ECECEC; text-align:center;" data-sort-value="6" | —
+|style="background:#9EFF9E; text-align:center;" data-sort-value="3" | Tianwen-1, 2021
+|style="background:#9EFF9E; text-align:center;" data-sort-value="2" | [[Zhurong (rover)|Zhurong, 2021]]
+|style="background:#ECECEC; text-align:center;" data-sort-value="2" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="2" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="2" | —
+|-
+|{{flagicon|USSR}} [[Soviet Union]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="2" | [[Mars 2|Mars 2, 1971]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="2" | Mars 2, 1971
+|style="background:#9EFF9E; text-align:center;" data-sort-value="1" | Mars 2 Lander, 1971 †
+|style="background:#9EFF9E; text-align:center;" data-sort-value="1" | [[Mars 3|Mars 3, 1971]] †
+|style="background:#FFC7C7; text-align:center;" data-sort-value="3" | [[PrOP-M|PrOP-M, 1971]]
+|style="background:#ECECEC; text-align:center;" data-sort-value="3" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="3" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="3" | —
+|-
+|[[File:European_Space_Agency_logo.svg|23px]] [[ESA]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="4" | [[Mars Express|Mars Express, 2003]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="3" | Mars Express, 2003
+|style="background:#9EFF9E; text-align:center;" data-sort-value="4" | [[Schiaparelli EDM|Schiaparelli EDM, 2016]]
+|style="background:#FFC7C7; text-align:center;" data-sort-value="5" | Schiaparelli EDM, 2016
+|style="background:#ECECEC; text-align:center;" data-sort-value="4" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="4" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="4" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="4" | —
+|-
+|{{flagicon|UK}} [[United Kingdom]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="5" | [[Beagle 2|Beagle 2, 2003]]
+|style="background:#ECECEC; text-align:center;" data-sort-value="9" | —
+|style="background:#9EFF9E; text-align:center;" data-sort-value="3" | Beagle 2, 2003
+|style="background:#FFC7C7; text-align:center;" data-sort-value="4" | Beagle 2, 2003{{efn|While Beagle 2 had landed intact, it failed to establish communication.}}
+|style="background:#ECECEC; text-align:center;" data-sort-value="8" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="8" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="8" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="8" | —
+|-
+|{{flagicon|India}} [[India]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="6" | [[Mars Orbiter Mission|MOM, 2014]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="4" | MOM, 2014
+|style="background:#ECECEC; text-align:center;" data-sort-value="7" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="7" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="6" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="6" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="6" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="6" | —
+|-
+|{{flagicon|Russia}} [[Russia]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="7" | TGO, 2016
+|style="background:#9EFF9E; text-align:center;" data-sort-value="5" | TGO, 2016
+|style="background:#FFC7C7; text-align:center;" data-sort-value="5" | [[Mars 96|Mars 96, 1996]]
+|style="background:#FFC7C7; text-align:center;" data-sort-value="6" | Mars 96, 1996
+|style="background:#ECECEC; text-align:center;" data-sort-value="5" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="5" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="5" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="5" | —
+|-
+|{{Flagicon|UAE}} [[United Arab Emirates|UAE]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="9" | [[Emirates Mars Mission|Hope, 2021]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="6" | Hope, 2021
+|style="background:#ECECEC; text-align:center;" data-sort-value="8" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="8" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="7" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="7" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="7" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="7" | —
+|-
+|{{flagicon|Japan|1947}} [[Japan]]
+|style="background:#9EFF9E; text-align:center;" data-sort-value="3" | [[Nozomi (spacecraft)|Nozomi, 1998]]
+|style="background:#FFC7C7; text-align:center;" data-sort-value="8" | Nozomi, 1998
+|style="background:#ECECEC; text-align:center;" data-sort-value="9" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="9" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="9" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="9" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="9" | —
+|style="background:#ECECEC; text-align:center;" data-sort-value="9" | —
+|-
+|}
+
+{| class="wikitable sortable"
+|+ Phobos missions
+!Country/Agency
+!Impact
+!Lander
+!Rover
+!Sample return
+|-
+|{{flagicon|USSR}} [[Soviet Union]]
+|style="background:#FFC7C7; text-align:center;" data-sort-value="1" |[[Phobos 1|Phobos 1, 1988]]
+|style="background:#FFC7C7; text-align:center;" data-sort-value="1" | Phobos 1, 1988
+|style="background:#FFC7C7; text-align:center;" data-sort-value="1" | Phobos 1, 1988
+|style="background:#ECECEC; text-align:center;" data-sort-value="2" | —
+|-
+|{{flagicon|Russia}} [[Russia]]
+|style="background:#FFC7C7; text-align:center;" data-sort-value="2" | [[Fobos-Grunt|Fobos-Grunt, 2011]]
+|style="background:#FFC7C7; text-align:center;" data-sort-value="2"| Fobos-Grunt, 2011
+|style="background:#ECECEC; text-align:center;" data-sort-value="2" | —
+|style="background:#FFC7C7; text-align:center;" data-sort-value="1" | Fobos-Grunt, 2011
+|-
+|{{flagicon|Japan}} [[Japan]]
+|style="background:#ECECEC; text-align:center;" | —
+|style="background:#C7DFFF; text-align:center;" | [[Martian Moons eXploration|Martian Moons eXploration (MMX)]]
+|style="background:#C7DFFF; text-align:center;" | [[Idefix (rover)|IDEFIX]]
+|style="background:#C7DFFF; text-align:center;" | [[Martian Moons eXploration|Martian Moons eXploration (MMX)]]
+|}
+
+===Missions by organization/company===
+{| class="wikitable sortable"
+!Country
+!{{nowrap|Agency or company}}
+!Successful
+!Partial failure
+!Failure
+!Operational
+![[Gravity assist]]
+!Total
+|-
+|{{flag|United States}}
+|[[NASA]]
+|13
+| -
+|5
+|5
+|1
+|24
+|-
+|{{flagicon|USSR}} [[Soviet Union]]
+|[[Energia (corporation)|Energia]]
+|1
+|6
+|10
+| -
+| -
+|17
+|-
+|{{flagicon|Russia}} [[Russia]]
+|[[Roscosmos]]
+| -
+|1
+|2
+| -
+| -
+|3
+|-
+| {{Collapsible list|titlestyle = background:transparent;text-align:left;font-weight:normal;
+ |title = 23 member states 
+ |{{flagu|Austria}}
+ |{{flagu|Belgium}}
+ |{{flagu|Czechia}}
+ |{{flagu|Denmark}}
+ |{{flagu|Estonia}}
+ |{{flagu|Finland}}
+ |{{flagu|France}}
+ |{{flagu|Germany}}
+ |{{flagu|Greece}}
+ |{{flagu|Hungary}}
+ |{{flagu|Ireland}}
+ |{{flagu|Italy}}
+ |{{flagu|Luxembourg}}
+ |{{flagu|Netherlands}}
+ |{{flagu|Norway}}
+ |{{flagu|Poland}}
+ |{{flagu|Portugal}}
+ |{{flagu|Romania}}
+ |{{flagu|Slovenia}}
+ |{{flagu|Spain}}
+ |{{flagu|Sweden}}
+ |{{flagu|Switzerland}}
+ |{{flagu|United Kingdom}}
+}}
+|[[European Space Agency|ESA]]
+| -
+|2
+| -
+| -
+|1
+|3
+|-
+|{{flag|China}}
+|[[China National Space Administration|CNSA]]
+| 1
+| -
+| 1
+|1
+| -
+|2
+|-
+|{{flag|India}}
+|[[ISRO]]
+| 1
+| -
+| -
+| -
+| -
+|1
+|-
+|{{nowrap|{{Flag|United Arab Emirates}}}}
+|[[United Arab Emirates Space Agency|UAESA]]
+| 1
+| -
+| -
+|1
+| -
+|1
+|-
+|{{flag|Japan}}
+|[[Japan Aerospace Exploration Agency|JAXA]]
+| -
+| -
+| 1
+| 1
+| -
+| 2
+|-
+|{{flag|United Kingdom}}
+|[[British National Space Centre|NSC]]
+| -
+| -
+|1
+| -
+| -
+|1
+|}
+
+==Future missions==
+===Under development===
+{| class="wikitable sortable"
+! Mission
+! Organisation
+! Proposed <br />launch date 
+! Type
+! Status
+|-
+| [[Rosalind Franklin (rover)|''Rosalind Franklin'']]
+| [[File:European_Space_Agency_logo.svg|23px]] [[European Space Agency|ESA]] (with [[NASA]])<ref>{{cite web |title=ExoMars Rosalind Franklin (RFM) |url=https://explorationscience.esa.int/project/exomars-rosalind-franklin-rfm/ |publisher=European Space Agency |access-date=23 October 2026}}</ref>
+| NET October 2028
+| Rover
+| style="background:#ECECEC" | under development<ref>{{cite web |url=https://www.nextspaceflight.com/launches/details/8226/ |title=ExoMars Rosalind Franklin Rover {{!}} Falcon Heavy |website=nextspaceflight.com |access-date=7 November 2026}}</ref>
+|-
+| [[Tianwen-3]]
+| {{flagicon|China}} [[China National Space Administration|CNSA]]
+| NET 2028
+| Mars sample return mission
+| style="background:#ECECEC" | under development <ref>{{Cite web |last=Jones |first=Andrew |date=20 June 2022 |title=China aims to bring Mars samples to Earth 2 years before NASA, ESA mission |url=https://spacenews.com/china-aims-to-bring-mars-samples-to-earth-2-years-before-nasa-esa-mission/ |access-date=5 September 2024 |website=SpaceNews}}</ref>
+|-
+| [[Relativity Space#Interplanetary missions|Relativity Space Mars science orbiter]]
+| {{flagicon|USA}} [[Relativity Space]] / [[NASA]]
+| 2028 (planned)
+| Orbiter carrying NASA's Aeolus atmospheric science instrument suite
+| style="background:#ECECEC" | under development<ref name="NASA-Aeolus2026">{{cite web |title=NASA Announces Public-Private Partnership to Advance Mars Science |url=https://www.nasa.gov/news-release/nasa-announces-public-private-partnership-to-advance-mars-science/ |publisher=NASA |date=17 June 2026 |access-date=23 October 2026}}</ref>
+|-
+| [[Mars Lander Mission]]
+| {{flagicon|India}} [[Indian Space Research Organisation|ISRO]]
+| 2031
+| Orbiter, lander, rover, aircraft
+| style="background:#ECECEC" | under development <ref>{{Cite web|title=Unmanned helicopter likely to join India's second space odyssey to Mars |date=5 March 2024 |url=https://www.rfi.fr/en/science-and-technology/20240305-unmanned-helicopter-likely-to-join-india-s-second-space-odyssey-to-mars |publisher=rfi}}</ref>
+|}
+
+===Proposed missions===
+{{sticky header}}
+{| class="wikitable sortable sticky-header"
+|-
+! Mission
+! Organisation
+! Proposed<br />launch
+! Type
+|-
+| [[Mars Telecommunications Network]]
+| {{flagicon|USA}} NASA
+| TBA
+| Orbiter
+
+|-
+| [[Space Reactor‑1 Freedom]] 
+| {{Flagicon|USA}} NASA
+| NET 2028
+| The "first nuclear powered interplanetary spacecraft" and several Ingenuity-class helicopters<ref>{{Cite web|url=https://www.nasa.gov/news-release/nasa-unveils-initiatives-to-achieve-americas-national-space-policy/|title=NASA Unveils Initiatives to Achieve America’s National Space Policy - NASA}}</ref>
+|-
+|[[SkyFall (helicopter)|SkyFall]]
+|{{Flagicon|USA}} NASA
+|NET 2028
+|Three helicopters, additional payload on SR-1 Freedom spacecraft.
+|-
+| [[Tera-hertz Explorer|TEREX]]
+| {{Flagicon|Japan}} [[National Institute of Information and Communications Technology|NICT]]
+| Mid 2020s
+| Orbiter<ref>{{cite web |url=http://www.soumu.go.jp/main_content/000462914.pdf |script-title=ja:惑星資源探査 ⼩型テラヘルツ探査機 |publisher=[[National Institute of Information and Communications Technology]] |date=25 January 2017|language=ja |access-date=13 May 2017}}</ref>
+
+|-
+| [[Fobos-Grunt#Repeat mission|Fobos-Grunt 2]] and [[Mars-Grunt]]
+| {{flagicon|Russia}} [[Roscosmos]]
+| 2030s<ref name="tass-20230902">{{cite web |url=https://tass.com/russia/1668971 |title=Russia may launch mission to deliver soil from Mars moon after 2030 |work=[[TASS]] |date=2 September 2023 |access-date=6 August 2024}}</ref>
+| Orbiter, lander, ascent vehicle, [[sample-return]]
+
+|-
+| [[M-MATISSE]]
+| [[File:European_Space_Agency_logo.svg|23px]] [[ESA]]
+| 2037<ref>{{Cite web|url=https://sites.google.com/view/m-matisse-workshop/the-mission|title=M-MATISSE Workshop - The Mission|website=sites.google.com}}</ref>
+| Two orbiters<ref>{{cite web |url=https://www.esa.int/Science_Exploration/Space_Science/Final_three_for_ESA_s_next_medium_science_mission |publisher=ESA |title=Final three for ESA's next medium science mission |date= 8 November 2023}}</ref>
+|}
+
+==Unrealized missions==<!-- "Undeveloped" is not the correct word; many of these were developed for several years -->
+
+=== 1970s ===
+* ''[[Mars 4NM]]'' and ''[[Mars 5NM]]'' – Projects intended by the Soviet Union for heavy [[Marsokhod]] (in 1973 according to initial plan of 1970) and [[Mars sample return mission|Mars sample return]] (planned for 1975). The missions were to be launched on the failed [[N1 (rocket)|N1]] rocket.<ref>[http://www.novosti-kosmonavtiki.ru/content/numbers/213/50.shtml Советский грунт с Марса] {{in lang|ru}}. novosti-kosmonavtiki.ru {{webarchive |url=https://web.archive.org/web/20051126224924/http://www.novosti-kosmonavtiki.ru/content/numbers/213/50.shtml |date=26 November 2005 }}</ref>
+* ''[[Mars 5M|Mars 5M (Mars-79)]]'' – Double Soviet sample return mission planned to 1979 but cancelled due to complexity and technical problems
+* ''[[Voyager program (Mars)|Voyager-Mars]]'' – USA, 1970s – Two orbiters and two landers, launched by a single [[Saturn V]] rocket.
+
+=== 1990s ===
+* ''[[Vesta (spacecraft)|Vesta]]'' – A multi-purpose Soviet mission developed in cooperation with various European nations, set for 1991–1994 but canceled due to Soviet Union dissolution. The mission included a flyby of Mars, small landers or penetrator probes, delivery of the [[Mars Aerostat]], and flybys of [[1 Ceres]] or [[4 Vesta]] and other [[asteroid]]s.
+* ''[[Mars Aerostat]]'' – Russian/French balloon for the cancelled Vesta mission and then for the failed [[Mars 96]] mission,<ref>C. Tarrieu, "Status of the Mars 96 Aerostat Development", Paper IAF-93-Q.3.399, 44th Congress of the International Astronautical Federation, 1993.</ref> originally planned for the 1992 launch window, postponed to 1994 and then to 1996 before being ultimately cancelled.<ref>P.B. de Selding, "Planned French Balloon May Be Dropped", Space News, 17–23 April 1995, pp. 1, 20</ref>
+* Mars Together – Combined U.S. and Russian mission study in the 1990s. To be launched by a Molniya with possible U.S. orbiter or lander.<ref>{{cite web|url=http://mars.nasa.gov/MPF//martianchronicle/martianchron5/marstog5.html|title=Mars Together Update|website=nasa.gov|access-date=9 February 2017}}</ref><ref>{{cite web|url=http://mars.nasa.gov/MPF//martianchronicle/martianchron3/marschro34.html|title=Mars Together: An Update|website=nasa.gov|access-date=9 February 2017}}</ref>
+* ''[[Mars Environmental Survey]]'' – A set of 16 landers planned for 1999–2009
+* ''[[Mars-98]]'' – Russian mission including an orbiter, lander, and rover, planned for 1998 launch opportunity as repeat of failed [[Mars 96]] mission; cancelled due to lack of funding.<ref>{{cite web |url=https://epizodsspace.airbase.ru/01/2u/solnthe/ams/N_P_sol/m-98/m-98.html |title=Mars-98 |website=epizodsspace.airbase.ru}}</ref>
+
+=== 2000s ===
+* ''[[Mars Surveyor 2001 Lander]]'' – 2001 lander (refurbished, became Phoenix lander)
+* ''Kitty Hawk'' – Mars aircraft micro-mission, proposed in 2003, the centennial of the Wright brothers' first flight.<ref>Oliver Morton in ''To Mars, En Masse'', pp. 1103–04, Science (Magazine) vol. 283, 19 February 1999, {{ISSN|0036-8075}}</ref>  Its funding was eventually given to the 2003 [[Mars Network]] project.<ref>[https://web.archive.org/web/20110410092809/http://www.marsnews.com/missions/airplane/ MIT Mars Airplane Project]. Marsnews.com. Retrieved on 14 August 2012.</ref>
+* ''[[NetLander]]'' – 2007 Mars landers
+* ''[[Beagle 3]]'' – 2009 British lander mission meant to search for life, past or present
+* ''[[Mars Telecommunications Orbiter]]'' – 2009 orbiter concept for telecommunications
+
+=== 2010s–2020s ===
+* ''[[Mars One]]'' – Crewed Mars Mission concept originally announced in 2012. Infamous for its proposal of a 'One-way' mission where the crew- once they arrived on Mars- would be left there with no way to return home. Originally planned to land a demo lander on Mars by 2016, and a crewed landing to follow by 2023. These dates were delayed multiple times and the project was eventually cancelled, with the company announcing bankruptcy in 2019.
+* ''[[Sky-Sailor]]''  – Swiss aircraft to take detailed pictures of Mars' surface.
+* ''[[Mars Astrobiology Explorer-Cacher]]'' – Early concept for Mars Sample Return, originally intended as part of the 2018 rover concept, cancelled due to budget cuts in 2011. Sample cache goal later moved to [[Mars 2020]] rover.<ref>{{Cite web|last=O'Rourke|first=Joseph|date=9 September 2014|title=Instruments selected for Mars 2020, NASA's latest rover|url=https://astrobites.org/2014/09/09/mars-2020/|access-date=12 February 2021|website=[[Astrobites.org]]}}</ref>
+* ''[[SpaceX Red Dragon|Red Dragon]]'' – A SpaceX proposal featuring a derivative of the [[SpaceX Dragon 2|Dragon 2]] capsule, designed to land with the use of [[aerobraking]] and [[Retrorocket|retro-propulsion.]]First planned for 2018, then for 2020. Later canceled in favor of the [[SpaceX Starship|Starship]] system.
+* ''Tumbleweed'' rover, wind-propelled sphere<ref>[http://www.jpl.nasa.gov/news/features.cfm?feature=486 Exploring Mars: Blowing in the Wind?] {{Webarchive|url=https://web.archive.org/web/20210416003224/https://www.jpl.nasa.gov/news/features.cfm?feature=486 |date=16 April 2021 }} Jpl.nasa.gov (10 August 2001). Retrieved on 2012-08-14.</ref>
+* [[MELOS]] – Japanese rover and aircraft concept
+* [[Icebreaker Life]] – Astrobiology lander concept
+* [[Next Mars Orbiter]] – Orbiter, communication satellite<ref>{{cite news |last=Stephen |first=Clark |url=http://spaceflightnow.com/2015/03/03/nasa-eyes-ion-engines-for-mars-orbiter-launching-in-2022/ |title=NASA eyes ion engines for Mars orbiter launching in 2022 |work=Space Flight Now |date=3 March 2015 |access-date=5 March 2015 }}</ref>
+* [[Mars MetNet]] – Atmospheric probes concept
+* [[Mars Geyser Hopper]] – Lander mission, mission to Mars geysers
+* [[Mars Micro Orbiter]] – Small satellites as part of [[SIMPLEx]] program
+* [[Biological Oxidant and Life Detection]] – Impactor
+* [[SatRevolution]] – [[Small satellite|Nano-satellite]] mission.
+* [[NASA-ESA Mars Sample Return]]<ref>{{Cite web|url=https://www.science.org/content/article/nasa-s-mars-sample-return-mission-dead|title=NASA's Mars Sample Return mission is dead|website=www.science.org}}</ref>
+* Commercial Mission to Mars by [[Relativity Space]] and [[Impulse Space]] in 2026<ref>{{Cite web |last=Foust |first=Jeff |date=24 May 2023 |title=Impulse and Relativity target 2026 for launch of first Mars lander mission |url=https://spacenews.com/impulse-and-relativity-target-2026-for-launch-of-first-mars-lander-mission/ |access-date=27 January 2024 |website=SPACENEWS}}</ref>
+* [[International Mars Ice Mapper Mission]] by [[NASA]]<ref name="IceMapper">{{cite news |last1= Foust |first1= Jeff |title=White House requests $26 billion for NASA for 2023 |url=https://spacenews.com/white-house-requests-26-billion-for-nasa-for-2023/ |access-date=1 April 2022 |work=spacenews.com |date=28 March 2022 }}</ref> [[Canadian Space Agency]], [[Italian Space Agency]] and [[JAXA]], proposed for 2030s<ref>{{Cite journal|url=https://meetingorganizer.copernicus.org/EPSC2024/EPSC2024-1074.html|title=International Mars Ice Mapper Mission: The combined scientific potential of Synthetic Aperture Radar, Very High Frequency (VHF) Sounding, Submillimeter Sounding, and High-Resolution Imaging for Climatology, Geology, Habitability and Human Exploration|first1=Eleonora|last1=Ammannito|first2=Marilena|last2=Amoroso|first3=Enrico|last3=Flamini|first4=Michelle A.|last4=Viotti|first5=Raffaele|last5=Mugnuolo|first6=Timothy|last6=Haltigin|first7=Etienne|last7=Boulais|first8=Sebastien|last8=Lafrance|first9=Tomohiro|last9=Usui|first10=David M. Hollibaugh|last10=Baker|first11=Richard M.|last11=Davis|first12=Michael S.|last12=Kelley|first13=Robert B.|last13=Collom|journal=European Planetary Science Congress |date=3 July 2024|via=meetingorganizer.copernicus.org|doi=10.5194/epsc2024-1074|bibcode=2024EPSC...17.1074A |doi-access=free }}</ref> NASA later withdrew from the project which led to program cancellation.
+* [[Mars Life Explorer]] by NASA, originally set to occur in the 2030s – Not selected <ref>{{Cite web|url=https://science.nasa.gov/wp-content/uploads/2023/10/mars-life-explorer.pdf |publisher=NASA |title=Mars Life Explorer |year=2021 }}</ref><ref>{{cite arXiv|last1=Rizzo |first1=Gabriella |last2=Spacek |first2=Jan |title=Enhancing Mars Life Explorer (MLE) with True Agnostic Life Detection Capabilities |date=2025 |class=astro-ph.IM |eprint=2507.16866}}</ref><ref>{{cite web |title=NASA's Mars Life Explorer mission would dig deep to hunt for Red Planet life |website=[[Space.com]] |date=11 July 2022 |url=https://www.space.com/nasa-mars-life-explorer-concept-mission}}</ref> . 
+* [[Mars Aerial and Ground Global Intelligent Explorer|MAGGIE]] [[Mars aircraft|Unmanned aircraft]] design for Mars – Not selected.
+
+==See also==
+{{div col|colwidth=20em}}
+* [[Exploration of Mars]]
+** [[Mars flyby]]
+** [[List of Mars orbiters]]
+** [[Mars landing]]
+** [[Mars rover]]
+** [[List of artificial objects on Mars]]
+** [[Comparison of embedded computer systems on board the Mars rovers]]
+** [[Human mission to Mars]]
+* [[Timeline of Solar System exploration]]
+** [[List of artificial objects on extraterrestrial surfaces]]
+** [[List of missions to Venus]]
+** [[List of missions to the Moon]]
+** [[List of missions to minor planets]]
+** [[List of missions to the outer planets]]
+** [[List of missions to comets]]
+{{div col end}}
+
+== Notes ==
+{{notelist}}
+
+==References==
+{{Reflist|30em}}
+
+{{Spacecraft by destination}}
+{{NASA planetary exploration programs}}
+{{Mars spacecraft}} 
+{{Mars}}
+{{Portal bar|Solar System|Space|Spaceflight}}
+
+[[Category:Exploration of Mars|*]]
+[[Category:Missions to Mars| ]]
+[[Category:Lists of space missions|Mars]]
+[[Category:Missions to the planets|Mars]]

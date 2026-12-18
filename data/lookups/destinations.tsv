@@ -1,0 +1,115 @@
+# Destination réelle des charges utiles héliocentriques, pour le classement exploration.
+# Source : listes Wikipedia EN (copies brutes dans data/destinations/), noms tels que dans deepcat.tsv (colonne Name).
+# Une charge non listée reste « Soleil » (HCO) ou « Lune » (Luna), comme dans le GCAT.
+Name	Localite	Source
+AMS Mars	Mars	Wikipedia EN, List of missions to Mars
+Mariner 3	Mars	Wikipedia EN, List of missions to Mars
+Mariner 4	Mars	Wikipedia EN, List of missions to Mars
+Mariner 6	Mars	Wikipedia EN, List of missions to Mars
+Mariner 7	Mars	Wikipedia EN, List of missions to Mars
+Mariner 9	Mars	Wikipedia EN, List of missions to Mars
+Zond-2	Mars	Wikipedia EN, List of missions to Mars
+Mars-2	Mars	Wikipedia EN, List of missions to Mars
+Mars-3	Mars	Wikipedia EN, List of missions to Mars
+Mars-4	Mars	Wikipedia EN, List of missions to Mars
+Mars-5	Mars	Wikipedia EN, List of missions to Mars
+Mars-6	Mars	Wikipedia EN, List of missions to Mars
+Mars-7	Mars	Wikipedia EN, List of missions to Mars
+PROP-M	Mars	Wikipedia EN, List of missions to Mars
+Mars Observer	Mars	Wikipedia EN, List of missions to Mars
+Mars Global Surveyor	Mars	Wikipedia EN, List of missions to Mars
+Sagan Memorial Station	Mars	Wikipedia EN, List of missions to Mars
+MPF Cruise Stage	Mars	Wikipedia EN, List of missions to Mars
+Sojourner	Mars	Wikipedia EN, List of missions to Mars
+Mars Climate Orbiter	Mars	Wikipedia EN, List of missions to Mars
+Mars Polar Lander	Mars	Wikipedia EN, List of missions to Mars
+DS2 Scott Probe	Mars	Wikipedia EN, List of missions to Mars
+DS2 Amundsen Probe	Mars	Wikipedia EN, List of missions to Mars
+Mars Odyssey	Mars	Wikipedia EN, List of missions to Mars
+Mars Express	Mars	Wikipedia EN, List of missions to Mars
+Beagle 2	Mars	Wikipedia EN, List of missions to Mars
+Spirit Rover	Mars	Wikipedia EN, List of missions to Mars
+Columbia Memorial Station	Mars	Wikipedia EN, List of missions to Mars
+Opportunity Rover	Mars	Wikipedia EN, List of missions to Mars
+Challenger Memorial Station	Mars	Wikipedia EN, List of missions to Mars
+Mars Reconnaissance Orbiter	Mars	Wikipedia EN, List of missions to Mars
+Phoenix	Mars	Wikipedia EN, List of missions to Mars
+Mars Orbiter Mission	Mars	Wikipedia EN, List of missions to Mars
+MAVEN	Mars	Wikipedia EN, List of missions to Mars
+Mars InSight Lander	Mars	Wikipedia EN, List of missions to Mars
+MarCO-A	Mars	Wikipedia EN, List of missions to Mars
+MarCO-B	Mars	Wikipedia EN, List of missions to Mars
+Mars InSight Cruise Stage	Mars	Wikipedia EN, List of missions to Mars
+Misabar Al'Amal	Mars	Wikipedia EN, List of missions to Mars
+Tianwen-1 Orbiter	Mars	Wikipedia EN, List of missions to Mars
+Tianwen-1 Lander	Mars	Wikipedia EN, List of missions to Mars
+Zhurong	Mars	Wikipedia EN, List of missions to Mars
+Perseverance	Mars	Wikipedia EN, List of missions to Mars
+Ingenuity	Mars	Wikipedia EN, List of missions to Mars
+Curiosity	Mars	Wikipedia EN, List of missions to Mars
+ExoMars Trace Gas Orbiter	Mars	Wikipedia EN, List of missions to Mars
+Schiaparelli	Mars	Wikipedia EN, List of missions to Mars
+Fobos-1	Phobos	Wikipedia EN, List of missions to Mars (Phobos)
+Fobos-2	Phobos	Wikipedia EN, List of missions to Mars (Phobos)
+MMX RM	Phobos	Wikipedia EN, List of missions to Mars (Phobos)
+MMX EM	Phobos	Wikipedia EN, List of missions to Mars (Phobos)
+MMX PM	Phobos	Wikipedia EN, List of missions to Mars (Phobos)
+MMX SRC	Phobos	Wikipedia EN, List of missions to Mars (Phobos)
+AMS Venera	Vénus	Wikipedia EN, List of missions to Venus
+Zond	Vénus	Wikipedia EN, List of missions to Venus
+Mariner 2	Vénus	Wikipedia EN, List of missions to Venus
+Mariner 5	Vénus	Wikipedia EN, List of missions to Venus
+Venera-2	Vénus	Wikipedia EN, List of missions to Venus
+Venera-3	Vénus	Wikipedia EN, List of missions to Venus
+Venera-4	Vénus	Wikipedia EN, List of missions to Venus
+Venera-5	Vénus	Wikipedia EN, List of missions to Venus
+Venera-6	Vénus	Wikipedia EN, List of missions to Venus
+Venera-7	Vénus	Wikipedia EN, List of missions to Venus
+Venera-8	Vénus	Wikipedia EN, List of missions to Venus
+Venera-9	Vénus	Wikipedia EN, List of missions to Venus
+Venera-10	Vénus	Wikipedia EN, List of missions to Venus
+Venera-11	Vénus	Wikipedia EN, List of missions to Venus
+Venera-12	Vénus	Wikipedia EN, List of missions to Venus
+Venera-13	Vénus	Wikipedia EN, List of missions to Venus
+Venera-14	Vénus	Wikipedia EN, List of missions to Venus
+Venera-15	Vénus	Wikipedia EN, List of missions to Venus
+Venera-16	Vénus	Wikipedia EN, List of missions to Venus
+Pioneer Venus Orbiter	Vénus	Wikipedia EN, List of missions to Venus
+Pioneer Venus Multiprobe	Vénus	Wikipedia EN, List of missions to Venus
+Vega-1	Vénus	Wikipedia EN, List of missions to Venus
+Vega-2	Vénus	Wikipedia EN, List of missions to Venus
+Magellan	Vénus	Wikipedia EN, List of missions to Venus
+Venus Express	Vénus	Wikipedia EN, List of missions to Venus
+Akatsuki	Vénus	Wikipedia EN, List of missions to Venus
+Ikaros	Vénus	Wikipedia EN, List of missions to Venus
+Shi'nen	Vénus	Wikipedia EN, List of missions to Venus
+Mariner 10	Mercure	Wikipedia EN, List of missions to Mercury
+Messenger	Mercure	Wikipedia EN, List of missions to Mercury
+BepiColombo MPO	Mercure	Wikipedia EN, List of missions to Mercury
+Mio	Mercure	Wikipedia EN, List of missions to Mercury
+Hayabusa	Astéroïde	Wikipedia EN, List of missions to the outer planets (asteroids, comets)
+Hayabusa 2	Astéroïde	Wikipedia EN, List of missions to the outer planets (asteroids, comets)
+NEAR Shoemaker	Astéroïde	Wikipedia EN, List of missions to the outer planets (asteroids, comets)
+Psyche	Astéroïde	Wikipedia EN, List of missions to the outer planets (asteroids, comets)
+Lucy	Astéroïde	Wikipedia EN, List of missions to the outer planets (asteroids, comets)
+DART	Astéroïde	Wikipedia EN, List of missions to the outer planets (asteroids, comets)
+LICIACube	Astéroïde	Wikipedia EN, List of missions to the outer planets (asteroids, comets)
+Dawn	Cérès	Wikipedia EN, List of missions to the outer planets (asteroids)
+Giotto	Comète	Wikipedia EN, List of missions to Venus and the outer planets (comets)
+Suisei	Comète	Wikipedia EN, List of missions to Venus and the outer planets (comets)
+Sakigake	Comète	Wikipedia EN, List of missions to Venus and the outer planets (comets)
+Rosetta	Comète	Wikipedia EN, List of missions to Venus and the outer planets (comets)
+Stardust	Comète	Wikipedia EN, List of missions to Venus and the outer planets (comets)
+Contour	Comète	Wikipedia EN, List of missions to Venus and the outer planets (comets)
+DIF	Comète	Wikipedia EN, List of missions to Venus and the outer planets (comets)
+DI Impactor	Comète	Wikipedia EN, List of missions to Venus and the outer planets (comets)
+Pioneer 10	Jupiter	Wikipedia EN, List of missions to the outer planets
+Galileo	Jupiter	Wikipedia EN, List of missions to the outer planets
+Juno	Jupiter	Wikipedia EN, List of missions to the outer planets
+JUICE	Jupiter	Wikipedia EN, List of missions to the outer planets
+Europa Clipper	Jupiter	Wikipedia EN, List of missions to the outer planets
+Pioneer 11	Saturne	Wikipedia EN, List of missions to the outer planets
+Voyager 1	Saturne	Wikipedia EN, List of missions to the outer planets
+Cassini	Saturne	Wikipedia EN, List of missions to the outer planets
+Voyager 2	Neptune	Wikipedia EN, List of missions to the outer planets
+New Horizons	Pluton	Wikipedia EN, List of missions to the outer planets

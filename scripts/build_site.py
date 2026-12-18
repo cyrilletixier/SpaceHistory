@@ -58,7 +58,7 @@ from sitebuild.constants import (
     SITE_URL,
 )
 from sitebuild.countries import build_country_pages
-from sitebuild.exploration import EXPLORATION_CARD, build_exploration_rankings
+from sitebuild.exploration import EXPLORATION_CARD, attach_exploration, build_exploration_rankings
 from sitebuild.families import build_family_pages
 from sitebuild.periods import VIEWS, periods_of
 from sitebuild.gcat import Translator, read_gcat_tsv
@@ -121,6 +121,11 @@ def main() -> int:
     payloads = read_payloads(data_dir, translator)
     attach_payloads(launches, payloads)
     end_counts = attach_end_of_activity(payloads, data_dir)
+    # Classement exploration : points par nation sur les missions lunaires et
+    # héliocentriques de deepcat.tsv (voir sitebuild/exploration.py). Calculé ici
+    # pour que chaque charge utile reçoive ses points avant les pages.
+    exploration, exploration_skipped = build_exploration_rankings(data_dir, translator)
+    print(f"points d'exploration : {attach_exploration(payloads, exploration['by_satcat'])} charge(s) utile(s)")
     print(
         "fin d'activité des charges utiles : "
         f"{end_counts['donnee']} donnée(s), {end_counts['estimation']} estimation(s), "
@@ -261,11 +266,13 @@ def main() -> int:
         root="../", page_path="classements/", active="rankings",
         rankings=RANKINGS, extra_rankings=[EXPLORATION_CARD], **base,
     )
-    # Classement exploration : points par nation sur les missions lunaires et
-    # héliocentriques de deepcat.tsv (voir sitebuild/exploration.py).
-    exploration, exploration_skipped = build_exploration_rankings(data_dir, translator)
     for reason, count in sorted(exploration_skipped.items()):
         print(f"classement exploration : {reason} — {count} charge(s) utile(s)")
+    print(
+        f"classement exploration : destination précisée (destinations.tsv) pour "
+        f"{exploration['precise_targets']} mission(s), destination GCAT par défaut pour "
+        f"{exploration['gcat_targets']}"
+    )
     render(
         env, "rankings_exploration.html", out_dir / "classements" / "exploration.html",
         root="../", page_path="classements/exploration.html", active="rankings",
@@ -472,6 +479,8 @@ def main() -> int:
                     **({"ea": item["end_label"], "es": item["end_source"],
                         "en": item["end_note"]} if item["end_label"] else {}),
                     **({"a": item["aliases"]} if item["aliases"] else {}),
+                    **({"xp": round(item["exploration"]["points"], 1)}
+                       if item["exploration"] else {}),
                 }
                 for item in payloads
             ],
