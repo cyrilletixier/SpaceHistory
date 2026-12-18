@@ -149,6 +149,17 @@ jobs:
             || { echo "points d'exploration absents de data/charges-utiles.json" ; exit 1 ; }
           grep -q 'Points gagnés' _site/charges/cu-s00938.html \
             || { echo "section Exploration absente de la fiche Mariner 4" ; exit 1 ; }
+          # Colonne Points, filtre Pays (propriétaire rattaché à un pays via
+          # proprietaires.tsv) et pas d'ascenseur interne sur le tableau.
+          grep -q 'data-sort="points"' _site/charges-utiles.html \
+            || { echo "colonne Points absente de charges-utiles.html" ; exit 1 ; }
+          grep -q 'id="f-country"' _site/charges-utiles.html \
+            || { echo "filtre Pays absent de charges-utiles.html" ; exit 1 ; }
+          grep -q '"pa":' _site/data/charges-utiles.json \
+            || { echo "pays des charges utiles absent de data/charges-utiles.json" ; exit 1 ; }
+          if grep -q 'data-sort="year"' _site/charges-utiles.html ; then
+            echo "colonne Année encore présente dans charges-utiles.html" ; exit 1
+          fi
           # Les pages de détail par lanceur sont rendues au build : si le
           # regroupement par LV_Type casse, l'explorateur publierait des liens
           # morts et le classement des lanceurs des liens vides.

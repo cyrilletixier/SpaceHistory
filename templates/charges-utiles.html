@@ -25,6 +25,10 @@
         <select id="f-orbit"><option value="">toutes</option></select>
       </label>
       <label class="field">
+        <span>Pays</span>
+        <select id="f-country"><option value="">tous</option></select>
+      </label>
+      <label class="field">
         <span>Année min</span>
         <input id="f-year-min" type="number" min="1957" max="2100" placeholder="1957" inputmode="numeric">
       </label>
@@ -90,18 +94,17 @@
       </span>
     </div>
 
-    <div class="table-wrap" id="table-wrap">
+    <div class="table-wrap flat" id="table-wrap">
       <table class="data-table">
         <thead>
           <tr>
             <th><button type="button" data-sort="name">Charge utile</button></th>
             <th><button type="button" data-sort="vol">Vol</button></th>
-            <th class="num"><button type="button" data-sort="year">Année</button></th>
             <th class="num"><button type="button" data-sort="mass">Masse</button></th>
             <th><button type="button" data-sort="orbit">Destination</button></th>
             <th><button type="button" data-sort="owner">Propriétaire</button></th>
-            <th><button type="button" data-sort="status">Statut</button></th>
-            <th><button type="button" data-sort="end">Fin d'activité</button></th>
+            <th><button type="button" data-sort="end">Statut et fin d'activité</button></th>
+            <th class="num"><button type="button" data-sort="points">Points</button></th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -122,6 +125,14 @@
       utiles elle porte.
       Destination : famille d'orbite déduite de <code>OpOrbit</code>, le code brut restant
       accessible au survol. Propriétaires nommés d'après <code>orgs.tsv</code>.
+    </p>
+
+    <p class="note">
+      <strong>Pays</strong> : pays de rattachement du propriétaire, d'après la table
+      <code>data/lookups/proprietaires.tsv</code> ; à défaut, le champ <code>State</code> de la
+      charge utile. Affiché sous le propriétaire et filtrable.
+      <strong>Points</strong> : points d'exploration de la charge (classement exploration des
+      nations), vides pour les charges qui n'ont pas de mission d'exploration.
     </p>
 
     <p class="note">

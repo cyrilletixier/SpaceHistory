@@ -26,9 +26,10 @@
    est le total des points du classement exploration, filtrable à part. */
 
 const fmt = new Intl.NumberFormat('fr-FR');
+const fmtPoints = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
 
 const state = {
-  q: '', vol: '', orbit: '', crewed: '', yMin: null, yMax: null, status: '', end: '',
+  q: '', vol: '', orbit: '', country: '', crewed: '', yMin: null, yMax: null, status: '', end: '',
   explo: '', sort: 'year', dir: -1, page: 1, pageSize: 50,
 };
 
@@ -53,11 +54,13 @@ function statusOf(item) {
   return statuses[item.sc] || item.sc;
 }
 
-/* Fin d'activité : provenance → libellé, classe de couleur, explication. */
+/* Fin d'activité : provenance → libellé, classe de couleur, explication.
+   Couleur de la date : bleu si donnée du GCAT, gris si estimée, vert si encore
+   en service, rouge pour une charge perdue au lancement (voir endCell). */
 const END_SOURCES = {
   donnee: { label: 'donnée', cls: 'end-d', tip: 'Date fournie par le GCAT' },
-  estimation: { label: 'estimation', cls: 'end-e', tip: 'Estimation d\'après des charges comparables' },
-  conception: { label: 'conception', cls: 'end-c', tip: 'Durée de vie de conception publiée par le constructeur' },
+  estimation: { label: 'estimation', cls: 'end-g', tip: 'Estimation d\'après des charges comparables' },
+  conception: { label: 'conception', cls: 'end-g', tip: 'Durée de vie de conception publiée par le constructeur' },
   aujourdhui: { label: 'en service', cls: 'end-a', tip: 'Encore en service : date du build' },
 };
 
@@ -78,6 +81,7 @@ function sortValue(item, key) {
     case 'mass': return item.m || -1;
     case 'orbit': return (item.o || '').toLowerCase();
     case 'owner': return (item.ow || '').toLowerCase();
+    case 'points': return item.xp || 0;
     case 'crewed': return item.cr || 0;
     case 'status': return statusOf(item);
     case 'end': return item.ea || '';
@@ -89,6 +93,7 @@ function matches(item) {
   if (state.yMin && (!item.y || item.y < state.yMin)) return false;
   if (state.yMax && (!item.y || item.y > state.yMax)) return false;
   if (state.orbit && item.o !== state.orbit) return false;
+  if (state.country && item.pa !== state.country) return false;
   if (state.crewed === '1' && !item.cr) return false;
   if (state.crewed === '0' && item.cr) return false;
   if (state.status && statusOf(item) !== state.status) return false;
@@ -232,15 +237,31 @@ function aliasLine(item) {
   return `<span class="alias">${esc(item.a.join(' · '))}</span>`;
 }
 
-/* Date de fin d'activité, colorée selon sa provenance. Le libellé de
-   provenance reste écrit à côté de la date (lisibilité sans la couleur). */
+/* Date de fin d'activité, colorée selon sa provenance : bleu (donnée), gris
+   (estimation ou conception), vert (en service), rouge (charge perdue au
+   lancement). Le libellé de provenance reste écrit à côté de la date
+   (lisibilité sans la couleur). */
 function endCell(item) {
   if (!item.ea) {
     return '<span class="dim" title="Aucune donnée ni charge comparable pour l\'estimer">—</span>';
   }
-  const src = END_SOURCES[item.es] || { label: '', cls: '', tip: '' };
+  const src = item.f
+    ? { label: 'échec', cls: 'end-x', tip: 'Charge perdue lors du lancement' }
+    : (END_SOURCES[item.es] || { label: '', cls: '', tip: '' });
   const tip = [src.tip, item.en].filter(Boolean).join(' — ');
   return `<span class="end ${src.cls}" title="${esc(tip)}">${esc(item.ea)}<small>${esc(src.label)}</small></span>`;
+}
+
+/* Statut et fin d'activité dans une seule cellule : le statut au-dessus, la
+   date de fin dessous. */
+function statusEndCell(item) {
+  return `<div class="se-status">${statusCell(item)}</div><div class="se-end">${endCell(item)}</div>`;
+}
+
+/* Points d'exploration (vides pour une charge sans mission d'exploration). */
+function pointsCell(item) {
+  if (!item.xp) return '<span class="dim">—</span>';
+  return `<span title="Points du classement exploration des nations">${fmtPoints.format(item.xp)}</span>`;
 }
 
 /* Pastille de statut. Le code `Status` brut et la date de fin de phase
@@ -264,12 +285,11 @@ function render() {
       <td class="name"${item.ty ? ` title="Type GCAT : ${esc(item.ty)}"` : ''}>${nameCell(item)}${crewBadge(item)}${aliasLine(item)}</td>
       <td><a class="pill mono" href="charges-utiles.html?vol=${encodeURIComponent(item.t)}"
              title="Voir les charges utiles de ce vol">${esc(item.t)}</a></td>
-      <td class="num">${item.y ? fmt.format(item.y) : '<span class="dim">—</span>'}</td>
       <td class="num">${item.m ? `${fmt.format(item.m)}\u00a0kg` : '<span class="dim">—</span>'}</td>
       <td${item.r ? ` title="Code GCAT : ${esc(item.r)}"` : ''}>${esc(item.o) || '<span class="dim">—</span>'}</td>
-      <td class="dim">${esc(item.ow) || '—'}</td>
-      <td>${statusCell(item)}</td>
-      <td>${endCell(item)}</td>
+      <td class="dim">${esc(item.ow) || '—'}${item.pa ? `<span class="country">${esc(item.pa)}</span>` : ''}</td>
+      <td class="se">${statusEndCell(item)}</td>
+      <td class="num">${pointsCell(item)}</td>
     </tr>`).join('');
 
   $('count').textContent = `${fmt.format(view.length)} charge${view.length > 1 ? 's' : ''} utile${view.length > 1 ? 's' : ''}`;
@@ -294,6 +314,11 @@ function fillControls() {
     .sort((a, b) => a.localeCompare(b, 'fr'));
   const select = $('f-orbit');
   for (const orbit of orbits) select.append(new Option(orbit, orbit));
+
+  const countries = [...new Set(payloads.map((item) => item.pa).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'fr'));
+  const countrySelect = $('f-country');
+  for (const country of countries) countrySelect.append(new Option(country, country));
 }
 
 function bind() {
@@ -323,6 +348,12 @@ function bind() {
 
   $('f-year-max').addEventListener('input', (event) => {
     state.yMax = Number(event.target.value) || null;
+    state.page = 1;
+    apply();
+  });
+
+  $('f-country').addEventListener('change', (event) => {
+    state.country = event.target.value;
     state.page = 1;
     apply();
   });
@@ -359,9 +390,10 @@ function bind() {
 
   $('f-reset').addEventListener('click', () => {
     Object.assign(state, {
-      q: '', vol: '', orbit: '', crewed: '', yMin: null, yMax: null, status: '', end: '',
+      q: '', vol: '', orbit: '', country: '', crewed: '', yMin: null, yMax: null, status: '', end: '',
       explo: '', page: 1,
     });
+    $('f-country').value = '';
     $('f-end').value = '';
     $('f-explo').value = '';
     $('f-query').value = '';
@@ -380,7 +412,7 @@ function bind() {
       if (state.sort === key) state.dir = -state.dir;
       else {
         state.sort = key;
-        state.dir = ['year', 'mass', 'crewed'].includes(key) ? -1 : 1;
+        state.dir = ['year', 'mass', 'crewed', 'points'].includes(key) ? -1 : 1;
       }
       state.page = 1;
       apply();
