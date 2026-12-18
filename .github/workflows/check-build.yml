@@ -147,8 +147,19 @@ jobs:
             || { echo "filtre « Exploration » absent de charges-utiles.html" ; exit 1 ; }
           grep -q '"xp":' _site/data/charges-utiles.json \
             || { echo "points d'exploration absents de data/charges-utiles.json" ; exit 1 ; }
-          grep -q 'Points gagnés' _site/charges/cu-s00938.html \
+          grep -q 'Cible retenue' _site/charges/cu-s00938.html \
             || { echo "section Exploration absente de la fiche Mariner 4" ; exit 1 ; }
+          # Fiche d'Artemis II (S68538) : le total d'exploration est dans le
+          # bandeau, ses événements comptés (lancement, injection, orbite) sont
+          # listés avec leurs points, et l'équipage est nommé (data/astronautes/).
+          grep -q "Points d'exploration" _site/charges/cu-s68538.html \
+            || { echo "total d'exploration absent du bandeau de la fiche Artemis II" ; exit 1 ; }
+          grep -q 'Mission en orbite' _site/charges/cu-s68538.html \
+            || { echo "événements d'exploration absents de la fiche Artemis II" ; exit 1 ; }
+          grep -q 'Reid Wiseman' _site/charges/cu-s68538.html \
+            || { echo "équipage absent de la fiche Artemis II" ; exit 1 ; }
+          test -s data/astronautes/rides.tsv && test -s data/astronautes/missions.tsv \
+            || { echo "données d'équipage absentes de data/astronautes/" ; exit 1 ; }
           # Colonne Points, filtre Pays (propriétaire rattaché à un pays via
           # proprietaires.tsv) et pas d'ascenseur interne sur le tableau.
           grep -q 'data-sort="points"' _site/charges-utiles.html \

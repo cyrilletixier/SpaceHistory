@@ -211,30 +211,70 @@ def read_missions(data_dir: Path, translator: Translator) -> tuple[list[dict], C
     return missions, skipped
 
 
+# Libellés des activités, tels qu'ils apparaissent sur les fiches de charge utile.
+ACTIVITY_LABEL = {
+    "St": "Lancement",
+    "I": "Injection vers la cible",
+    "O": "Mission en orbite (première année)",
+    "Oc": "Mission en orbite (année suivante)",
+}
+
+
+# Ordre d'affichage des activités à même date : lancement, puis injection.
+ACTIVITY_ORDER = {"St": 0, "I": 1, "O": 2, "Oc": 3}
+
+
+def _fr(value: float) -> str:
+    """Nombre à la française, pour le détail d'un calcul : 4,45 ; 15 ; 1,0 pour une activité."""
+    text = f"{value:.2f}".rstrip("0").rstrip(".")
+    return text.replace(".", ",")
+
+
 def mission_entries(mission: dict) -> list[dict]:
-    """Lignes de points d'une mission, une par activité et par année : `{year, points, code}`."""
+    """Lignes de points d'une mission, une par activité et par année.
+
+    Chaque ligne : `year`, `code`, `points`, puis `label` (libellé de l'activité),
+    `date` (jour ou intervalle, au format ISO), `day` (jour de tri), `detail`
+    (le calcul, tel qu'affiché sur la fiche de la charge utile).
+    """
     entries: list[dict] = []
     earth = locality_coef("Terre")
     target = locality_coef(mission["target"])
     mass, success = mission["mass_factor"], mission["success"]
     start, end = mission["start"], mission["end"]
     launch_year = start.year
+    success_note = "" if success == 1 else f" × réussite {_fr(success)}"
 
-    def add(year: int, code: str, coef_loc: float, weeks: float = 1.0) -> None:
+    def add(year: int, code: str, coef_loc: float, day: date, date_label: str,
+            weeks: float | None = None) -> None:
         # Un événement compte 1 fois son coefficient ; une durée compte ses
         # semaines dans l'année × son coefficient.
         activity = ACTIVITY[code]
-        points = (activity["coef"] * weeks * coef_loc * mass + activity["bonus"]) * success
-        entries.append({"year": year, "code": code, "points": points})
+        points = (activity["coef"] * (weeks or 1.0) * coef_loc * mass + activity["bonus"]) * success
+        factors = [_fr(activity["coef"])]
+        if weeks is not None:
+            factors.append(f"{_fr(weeks)} sem.")
+        factors += [f"localité {_fr(coef_loc)}", f"log10(masse) {_fr(mass)}"]
+        detail = " × ".join(factors)
+        if activity["bonus"]:
+            detail += f" + bonus {activity['bonus']}"
+        detail += success_note
+        entries.append({
+            "year": year, "code": code, "points": points,
+            "label": ACTIVITY_LABEL[code], "date": date_label, "day": day,
+            "detail": detail,
+        })
 
-    add(launch_year, "St", earth)
-    add(launch_year, "I", target)
+    add(launch_year, "St", earth, start, start.isoformat())
+    add(launch_year, "I", target, start, start.isoformat())
     for year in range(start.year, end.year + 1):
         weeks = _weeks_in_year(start, end, year)
         if weeks <= 0:
             continue
         code = "O" if year == start.year else "Oc"
-        add(year, code, target, weeks=weeks)
+        first = max(start, date(year, 1, 1))
+        last = min(end, date(year, 12, 31))
+        add(year, code, target, first, f"{first.isoformat()} → {last.isoformat()}", weeks=weeks)
     return entries
 
 
@@ -341,6 +381,9 @@ def attach_exploration(payloads: list[dict], by_satcat: dict[str, dict]) -> int:
                 "target": found["target"],
                 "target_precise": found["target_precise"],
                 "years": sorted(found["years"].items()),
+                # Les événements qui comptent pour les points, du plus ancien au
+                # plus récent : c'est la liste affichée sur la fiche.
+                "events": sorted(found["entries"], key=lambda e: (e["day"], ACTIVITY_ORDER[e["code"]])),
             }
             count += 1
     return count

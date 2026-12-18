@@ -77,13 +77,46 @@
         <strong class="kpi-value">{{ payload.end_label or '—' }}</strong>
         <span class="kpi-note">{% if payload.end_label %}{{ {'donnee': 'donnée GCAT', 'estimation': 'estimation', 'conception': 'durée de conception', 'aujourdhui': 'encore en service'}.get(payload.end_source, payload.end_source) }}{% else %}aucune date disponible{% endif %}</span>
       </div>
+      <div class="kpi">
+        <span class="kpi-label">Points d'exploration</span>
+        <strong class="kpi-value num">{% if payload.exploration %}{{ payload.exploration.points | round | int_fr }}{% else %}—{% endif %}</strong>
+        <span class="kpi-note">{% if payload.exploration %}classement exploration des nations{% else %}hors classement exploration{% endif %}</span>
+      </div>
     </div>
 
     <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
       <p class="kicker" style="margin:0">Événements</p>
       <span class="mono dim" style="font-size:11px;letter-spacing:.14em">du plus ancien au plus récent</span>
     </div>
-    {% if events %}
+    {% if events and payload.exploration %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Événement qui compte pour les points</th>
+            <th class="num">Points</th>
+            <th>Calcul</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for event in events %}
+          <tr>
+            <td class="mono">{{ event.date or '—' }}</td>
+            <td>{{ event.label }}</td>
+            <td class="num">{{ "%.1f" | format(event.points) | replace('.', ',') }}</td>
+            <td class="dim mono">{{ event.note }}</td>
+          </tr>
+          {% endfor %}
+          <tr>
+            <th colspan="2">Total</th>
+            <th class="num">{{ "%.1f" | format(payload.exploration.points) | replace('.', ',') }}</th>
+            <th class="dim">somme des lignes, arrondie</th>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {% elif events %}
     <div class="table-wrap">
       <table class="data-table">
         <thead>
@@ -117,11 +150,6 @@
     </div>
     <div class="kpis">
       <div class="kpi">
-        <span class="kpi-label">Points gagnés</span>
-        <strong class="kpi-value num">{{ payload.exploration.points | round(1) | int_fr }}</strong>
-        <span class="kpi-note">lancement, injection et années en orbite, d'après le classement</span>
-      </div>
-      <div class="kpi">
         <span class="kpi-label">Cible retenue</span>
         <strong class="kpi-value">{{ payload.exploration.target }}</strong>
         <span class="kpi-note">{% if payload.exploration.target_precise %}liste de destinations (Wikipédia){% else %}destination GCAT par défaut{% endif %}</span>
@@ -148,7 +176,40 @@
     <p class="note">
       Points de la charge utile dans le <a href="{{ root }}classements/exploration.html">classement exploration des nations</a>,
       comptés l'année où ils se produisent. Ils viennent de la mission deepcat.tsv liée à cette charge
-      (numéro SATCAT).
+      (numéro SATCAT). Formule : lancement (coef Terre), injection (+ bonus 10), puis une année en orbite
+      par année de mission, chacun multiplié par le coefficient de la localité et par log10 de la masse.
+    </p>
+    {% endif %}
+
+    {% if payload.crew %}
+    <div class="section-head" style="margin-top:clamp(30px,4vw,48px)">
+      <p class="kicker" style="margin:0">Équipage</p>
+      <span class="mono dim" style="font-size:11px;letter-spacing:.14em">vol {{ payload.launch }}</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Rôle</th>
+            <th>Employeur</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for person in payload.crew %}
+          <tr>
+            <td>{{ person.name }}</td>
+            <td class="dim">{{ person.role }}</td>
+            <td class="dim mono">{{ person.employer }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Équipage du vol, d'après les listes de McDowell (<span class="mono">data/astronautes/</span>).
+      Il est rattaché au vol entier : sur un vol qui emporte aussi d'autres charges, elles
+      portent le même équipage.
     </p>
     {% endif %}
 
@@ -166,7 +227,7 @@
           <tr><th>Masse retenue</th><td class="num">{{ payload.mass_corrected | mass }}</td></tr>
           <tr><th>Masse du champ Mass</th><td class="num">{{ payload.mass_gcat | mass }}</td></tr>
           <tr><th>Destination</th><td>{{ payload.orbit or '—' }}{% if payload.orbit_code %} <span class="dim mono">({{ payload.orbit_code }})</span>{% endif %}</td></tr>
-          <tr><th>Vol habité</th><td>{{ 'oui' if payload.crewed else 'non' }}</td></tr>
+          <tr><th>Vol habité</th><td>{{ 'oui' if (payload.crewed or payload.crew) else 'non' }}</td></tr>
           <tr><th>Statut</th><td>{{ payload.status or '—' }}{% if payload.status_code %} <span class="dim mono">({{ payload.status_code }})</span>{% endif %}</td></tr>
         </tbody>
       </table>

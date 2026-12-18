@@ -59,6 +59,7 @@ from sitebuild.constants import (
 )
 from sitebuild.countries import build_country_pages
 from sitebuild.exploration import EXPLORATION_CARD, attach_exploration, build_exploration_rankings
+from sitebuild.crew import attach_crew
 from sitebuild.families import build_family_pages
 from sitebuild.periods import VIEWS, periods_of
 from sitebuild.gcat import Translator, read_gcat_tsv
@@ -130,6 +131,9 @@ def main() -> int:
     # pour que chaque charge utile reçoive ses points avant les pages.
     exploration, exploration_skipped = build_exploration_rankings(data_dir, translator)
     print(f"points d'exploration : {attach_exploration(payloads, exploration['by_satcat'])} charge(s) utile(s)")
+    # Équipage des vols habités (data/astronautes/), voir sitebuild/crew.py.
+    for label, count in sorted(attach_crew(payloads, data_dir).items()):
+        print(f"équipage : {label} — {count}")
     print(
         "fin d'activité des charges utiles : "
         f"{end_counts['donnee']} donnée(s), {end_counts['estimation']} estimation(s), "
