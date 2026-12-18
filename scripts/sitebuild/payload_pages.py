@@ -122,6 +122,28 @@ def payload_events(payload: dict, launch: dict | None = None) -> list[dict]:
     return events
 
 
+def exploration_events(payload: dict) -> list[dict]:
+    """Événements d'exploration d'une charge utile : ceux qui comptent pour ses points.
+
+    Quand la charge a des points d'exploration, la liste des événements de la
+    fiche est exactement celle-ci : lancement, injection et années en orbite,
+    chacun avec ses points et son calcul. Les autres événements du GCAT (fin de
+    phase, fin d'activité) ne comptent pas pour les points et ne sont pas listés.
+    """
+    exploration = payload.get("exploration") or {}
+    events = []
+    for item in exploration.get("events", []):
+        events.append({
+            "day": item["day"],
+            "date": item["date"],
+            "label": item["label"],
+            "source": "classement exploration",
+            "note": item["detail"],
+            "points": item["points"],
+        })
+    return events
+
+
 def mass_note(payload: dict) -> str:
     """Précision sur la masse affichée : correction NSSDCA, ou rien."""
     override = orbital_mass_override(payload.get("name", ""))
@@ -160,7 +182,8 @@ def build_payload_pages(
             tab="charges-utiles",
             payload=payload,
             launch=launch,
-            events=payload_events(payload, launch),
+            events=(exploration_events(payload) if payload.get("exploration")
+                    else payload_events(payload, launch)),
             mass_note=mass_note(payload),
             **base,
         )
