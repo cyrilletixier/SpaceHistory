@@ -1,5 +1,5 @@
 #Site	Code	UCode	Type	StateCode	TStart	TStop	ShortName	Name	Location	Longitude	Latitude	Error	Parent	ShortEName	EName	Group	UName
-# Updated 2026 Dec 14 0010:54
+# Updated 2026 Dec 20 2212:54
 OCEAN	-	OCEAN	LS	EARTH	-	-	Ocean	Ocean launch sites	-	-	-	0.0000 	-	Ocean	-	-	Ocean launch sites
 A51	-	A51	LS	US	1968	1972	Area 51	Groom Lake Air Force Base, Area 51, Nevada	Groom Lake, Nevada	   -115.8000 	   37.2300 	0.1000 	NRO	-	-	-	Groom Lake Air Force Base, Area 51, Nevada
 AAAF	-	HADC	LS	US	1941 Apr 13	1949 Dec  2	Alamagordo	Alamagordo Army Air Field	-	   -106.1030 	   32.8496 	0.0001 	USAF	-	-	WS	Alamagordo Army Air Field
@@ -280,6 +280,8 @@ NOSSET	-	NOSSET	LS	RU	2008	2008	N Ossetia	North Ossetia? Possible Iskander launc
 NOTS	-	NOTS	LS	US	1958	1958	China Lake	Naval Ordnance Test Station, China Lake, California	-	   -117.1700 	   35.5800 	0.0200 	USN	-	-	-	Naval Ordnance Test Station, China Lake, California
 NOUA	-	NOUA	LS	MR	1973 Jun 30	1973 Jun 30	Nouadhibou	Nouadhibou, Dakhlet Nouadhibou, Mauritanie	-	    -17.0314 	   20.9208 	0.0002 	KPNO	-	-	-	Nouadhibou, Dakhlet Nouadhibou, Mauritanie
 NOVOSY	-	NOVOSY	LS	SU	1969	1969	Novosysoyevka	Novosysoyevka missile base	-	    133.3600 	   44.2400 	0.2000 	RVSN	-	-	-	Novosysoyevka missile base
+NSWRM	-	NSWRM	LS	AU	2020?	-	NSW Rocketry	NSW Rocketry Launch Site, Mulalley, New South Wales	-	    149.7000 	  -31.7000 	0.1000 	NSWRA	-	-	-	NSW Rocketry Launch Site, Mulalley, New South Wales
+NSWRW	-	NSWRW	LS	AU	2020?	-	NSW Rocketry	NSW Rocketry Launch Site, Whalan, New South Wales	-	    150.7974 	  -33.7605 	0.0003 	NSWRA	-	-	-	NSW Rocketry Launch Site, Whalan, New South Wales
 NTAG	-	NTAG	LS	SU	1960s	1990s	Ninzhniy Tagil	Nizhniy Tagil missile base, Russia  (Verhknaya Salda)	-	     60.3640 	   58.0960 	0.0100 	RVSN	-	-	-	Nizhniy Tagil missile base, Russia  (Verhknaya Salda)
 NTRURO	-	NTRURO	LS	US	1969 Nov	1970 Feb	N Truro	North Truro Air Force Station	-	    -70.0500 	   42.0300 	0.0100 	USAF	-	-	-	North Truro Air Force Station
 NTS	-	NTS	LS	US	1958	*	NTS	Nevada Test Site	-	   -116.1100 	   36.7500 	0.0400 	DOE	-	-	-	Nevada Test Site
@@ -319,6 +321,7 @@ RIZE	-	RIZE	LS	TR	2022	-	Rize-Artvin	Rize-Artvin Havalimani	-	     40.8289 	   4
 RLAKE	-	RLAKE	LS	CA	1979 Feb 26	1979 Feb 27	Red Lake	Red Lake, Chukuni Range, Ontario, Canada	-	    -93.4700 	   50.8800 	0.2000 	NRCC	-	-	-	Red Lake, Chukuni Range, Ontario, Canada
 ROBI	-	ROBI	LS	US	-	-	Robins AFB	Robins AFB, Georgia	-	    -83.5920 	   32.6400 	0.0100 	USAF	-	                                -	-	Robins AFB, Georgia
 ROTH	-	ROTH	LS	BAT	1998	1998	Rothera	Rothera, British Antarctic Territory	-	    -68.1170 	  -67.5670 	0.0100 	BAS	-	-	-	Rothera, British Antarctic Territory
+RSLS	-	RSLS	LS	AU	2025	-	Red Sands	Red Sands Launch Site, White Cliffs, New South Wales	-	    143.1930 	  -30.6710 	0.0050 	ENDA	-	-	-	Red Sands Launch Site, White Cliffs, NSA
 RYO	-	RYO	LS	J	1970 Apr	*	Ryori	Ryori, Sanrikucho, Japan	-	    141.8300 	   39.0300 	0.0200 	JMA	-	-	-	Ryori, Sanrikucho, Japan
 RYONPO	-	RYONPO	LS	KP	2019	-	Ryonpo	Ryonpo, Hamju County	-	    127.5330 	   39.7900 	0.0050 	CMIK	-	-	-	Ryonpo, Hamju County
 RYOKPO	-	RYOKPO	LS	KP	2026	-	Ryokpo	Ryokpo County launch site, Pyongyang, CMIK	-	    125.8300 	   38.9300 	0.1000 	CMIK	-	-	-	Ryokpo launch site, CMIK

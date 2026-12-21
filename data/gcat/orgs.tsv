@@ -1,5 +1,5 @@
 #Code	UCode	StateCode	Type	Class	TStart	TStop	ShortName	Name	Location	Longitude	Latitude	Error	Parent	ShortEName	EName	UName
-# Updated 2026 Dec 14 0010:54
+# Updated 2026 Dec 20 2212:54
 EARTH	EARTH	EARTH	AP	C	-	-	Earth	Earth	Earth	-	-	0.0200 	-	Earth (Terra)	Earth	Earth
 LUNA	LUNA	LUNA	AP	C	-	-	Luna	Luna	Luna	-	-	0.0200 	-	Moon	Moon	Luna
 SSYS	SSYS	SSYS	AP	C	-	-	Solar System	Solar System natural celestial objects	Sol	-	-	0.0200 	-	Solar System	Solar System natural celestial objects	Solar System
@@ -1291,6 +1291,7 @@ EMBRM	EMBR	BR	O	C	1998	2003	Embratel	Embratel (Empresa Brasileira de Telecomunic
 EMBRT	EMBR	BR	-	C	2003	-	Embratel	Embratel (Empresa Brasileira de Telecomunicacoes) Satellite Div	Rio de Janeiro	    -43.2000 	  -22.9100 	0.0200 	TELMX	-	-	Embratel, Empresa Brasileira de Telecomunicações S/A.
 EMST	SPARM	CA	PL	B	1999	2005	EMS Tech.	EMS Technologies (Canada)	Montreal:St-Anne-de-Bellevue, Quebec	    -73.9500 	   45.4000 	0.0200 	-	-	-	EMS Technologies (Canada)
 EMTECH	EMTECH	GR	O/PL	B	2008	-	Emtech	Emtech Space S.A.	Athens:Metamorfosi	     23.7100 	   37.9900 	0.0200 	-	-	-	Emtech Space S.A.
+ENDA	ENDA	AU	LV	B	2023	-	Endeavour Aero	Endeavour Aerospace Pty Ltd	Sydney, New South Wales	    151.2100 	  -33.8700 	0.0200 	-	-	-	Endeavour Aerospace Pty Ltd
 ENDUR	ENDUR	BGN	O/PL	B	2015 Jan	-	Endurosat	EnduroSat Trading EOOD	Sofia	     23.3300 	   42.7000 	0.0200 	-	-	-	EnduroSat Trading EOOD
 ENEA1	ENEA	I	O	C	1982	1991	ENEA	Energia Nucleare ed Energie Alternative	Roma	     12.4900 	   41.8900 	0.0200 	-	-	Atomic Energy and Alternative Energy	ENEA
 ENEA	ENEA	I	O	C	1991	-	ENEA	Ente per le nuove tecnologie, l'energia e l'ambienta	Roma	     12.4900 	   41.8900 	0.0200 	-	-	Agency for New Technologies, Energy and Environment	Agenzia nazionale per le nuove tecnologie, l'energia e lo sviluppo economico sostenibile
@@ -2643,6 +2644,7 @@ NSTAR	NSTAR	CA	O	B	2012	-	NorthStar	NorthStar Earth and Space	Montreal	    -73.9
 NSWCCR	NSWCCR	US	S	D	1941	-	NSWC Crane	Naval Surface Warfare Center Crane Division	Crane, Indiana	    -86.8300 	   38.8700 	0.0200 	USN	-	-	Naval Surface Warfare Center Crane Division
 NSWCPH	NSWCPH	US	S	D	1963	-	NSWC PHD	Naval Surface Warfare Center Port Hueneme	Port Hueneme, California	   -119.1900 	   34.1600 	0.0200 	USN	-	-	Naval Surface Warfare Center Port Hueneme
 NSWCWS	NSWCWS	US	S	D	1963	-	NSWC PHD-WS	Naval Surface Warfare Center Port Hueneme, White Sands Det.	White Sands, New Mexico	   -106.3800 	   32.4000 	0.0200 	USN	-	-	Naval Surface Warfare Center Port Hueneme, White Sands Det.
+NSWRA	NSWRA	AU	LA	A	1997	-	NSWRA	NSW Rocketry Association Inc.	Whalan, NSW	    150.7974 	  -33.7605 	0.0003 	-	-	-	NSW Rocketry Association Inc.
 NTNF	NTNF	N	O/LA/PL	C	1946	1993 Jan  1	NTNF	Norges Teknisk-Naturvitenskapelige Forskningsrad	Oslo	     10.7300 	   59.9200 	0.0200 	-	-	Norwegian Technical Research Council	Norges Teknisk-Naturvitenskapelige Forskningsrad
 NTNU	NTNU	N	O/PL	A	1996	*	NTNU	Norges teknisk-naturvitenskapelige universitet	Trondheim	     10.4000 	   63.4200 	0.0200 	-	-	Norwegian U of Science and Technology	Norges teknisk-naturvitenskapelige universitet
 NTOU	NTOU	TW	O/PL	A	1953	-	NTOU	Guoli Taiwan Haiyang Daxue	Zhongzheng, Keelung	    121.7800 	   25.1500 	0.0200 	-	-	National Taiwan Ocean University	國立臺灣海洋大學
@@ -3474,6 +3476,7 @@ SUD	SUD	F	LV/PL/E/S	B	1957 Mar  1	1970 Jan  1	Sud	Sud Aviation	Cannes	      7.01
 SUDC	SNCASO	F	-	B	1957 Mar  1	1970 Jan  1	Sud	Sud Aviation, Ch. Courbevoie  (SEREB)	Paris:Courbevoie	      2.2500 	   48.9000 	0.0200 	-	-	-	Sud Aviation, Ch. Courbevoie  (SEREB)
 SUEL	SPER	US	LV/PL	B	1956	1960	SUEL	Sperry Utah Engineering Labs	Salt Lake City, Utah	   -111.8800 	   40.7500 	0.0200 	-	-	-	Sperry Utah Engineering Labs
 SUI	SUI	US	O/LA/LV/PL/LS/S	A	1847	1964	SUI	State University of Iowa (Iowa University)	Iowa City, Iowa	    -91.5400 	   41.6600 	0.0200 	-	-	-	State University of Iowa (Iowa University)
+SUNB	SUNB	AU	LV	B	2024 Nov	-	Sunburnt	Sunburnt Space Co.	Brookvale, New South Wales	    151.3000 	  -33.8000 	0.0200 	-	-	-	Sunburnt Space Co.
 SUPA	SUPA	PK	O/LA/LV/PL/LS/S	C	1961 Sep	-	SUPARCO	Space and Upper Atmosphere Research Commission	Islamabad	     73.0700 	   33.7200 	0.0200 	-	-	-	خلائی و بالائی فضائی تحقیقاتی مأموریہ
 SUPAER	SUPAER	F	PL	A	1909	2007	SUPAERO	Ecole Nationale Superieure de l'aeronautique et de l'espace	Toulouse	      1.4400 	   43.6000 	0.0200 	-	-	National Higher School of Aeronautics and Space	École nationale supérieure de l'aéronautique et de l'espace
 SUPSAT	SUPSAT	LK	-	B	2012	-	SupremeSat	SupremeSAT (Pvt) Ltd.	Colombo?	    -79.8400 	    6.9300 	0.0200 	-	-	-	SupremeSAT (Pvt) Ltd.
